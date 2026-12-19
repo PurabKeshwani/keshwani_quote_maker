@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.taste-skill/
+supabase/.temp/
+.env*
+!.env.example
+*.log
+.test-results/

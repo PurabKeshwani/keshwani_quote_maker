@@ -1,0 +1,6106 @@
+{
+  "presets": [
+    {
+      "id": "A17",
+      "name": "Core 2 Duo",
+      "group": "Intel",
+      "source": "A4:D17",
+      "alias": "core 2 deo",
+      "items": [
+        [
+          "Core 2 duo+ fan",
+          600,
+          1
+        ],
+        [
+          "Mb h41 ZEBRO d3",
+          2100,
+          1
+        ],
+        [
+          "4gb ram",
+          750,
+          1
+        ],
+        [
+          "Hdd 500gb",
+          1100,
+          0
+        ],
+        [
+          "Ssd 256gb evm",
+          1200,
+          1
+        ],
+        [
+          "Cabinet",
+          1300,
+          1
+        ],
+        [
+          "Led 15.4 led",
+          2500,
+          1
+        ],
+        [
+          "Key mouse",
+          450,
+          1
+        ],
+        [
+          "Max secure antivirus",
+          300,
+          1
+        ],
+        [
+          "Wifi",
+          250,
+          1
+        ],
+        [
+          "Ups",
+          1900,
+          0
+        ],
+        [
+          "Speaker 2.0",
+          300,
+          0
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A32",
+      "name": "Core i5 2nd Gen",
+      "group": "Intel",
+      "source": "A21:D32",
+      "alias": "i5/ 2100",
+      "items": [
+        [
+          "I5 2nd GENRATION+ fa",
+          1500,
+          1
+        ],
+        [
+          "Mb h61",
+          2000,
+          1
+        ],
+        [
+          "8gb 3 evm",
+          1600,
+          1
+        ],
+        [
+          "Ssd 256gb sata",
+          3500,
+          1
+        ],
+        [
+          "CABINET zebronics",
+          3900,
+          1
+        ],
+        [
+          "Led 32\"",
+          11500,
+          1
+        ],
+        [
+          "Key mouse RGB",
+          750,
+          1
+        ],
+        [
+          "WIFI",
+          200,
+          0
+        ],
+        [
+          "NET P",
+          300,
+          0
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A49",
+      "name": "Core i7 4th Gen",
+      "group": "Intel",
+      "source": "A36:D49",
+      "alias": "",
+      "items": [
+        [
+          "Procc i7 4th GEN WITH FAN",
+          3500,
+          1
+        ],
+        [
+          "Mb zebro h81",
+          2700,
+          1
+        ],
+        [
+          "8GB DDR3 RAM evm",
+          2000,
+          1
+        ],
+        [
+          "SSD 256GB SATA foxin",
+          3500,
+          1
+        ],
+        [
+          "Cabinet WHITE zebro smps ANT",
+          3000,
+          1
+        ],
+        [
+          "LED INTEX 24\"",
+          6500,
+          1
+        ],
+        [
+          "KEY MOUSE WIRELESS LAPCARE",
+          800,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A66",
+      "name": "Core i5 6th Gen · basic",
+      "group": "Intel",
+      "source": "A52:D66",
+      "alias": "i5 4100",
+      "items": [
+        [
+          "I5 6th with fan",
+          2200,
+          1
+        ],
+        [
+          "MB ZEBRONICS Z310",
+          5100,
+          1
+        ],
+        [
+          "RAM 8GB4 CONSISTENT",
+          4500,
+          1
+        ],
+        [
+          "Ssd 256gb sata FOXIN PRO",
+          2900,
+          0
+        ],
+        [
+          "CABINET ant esports",
+          2500,
+          1
+        ],
+        [
+          "KEY MOSUE ZEBRO WLESS",
+          850,
+          0
+        ],
+        [
+          "USB WIFI",
+          200,
+          0
+        ],
+        [
+          "LED ZEBSTER 19''",
+          2500,
+          0
+        ]
+      ],
+      "checks": [
+        [
+          "A58",
+          "Sheet amount ₹850 differs from rate × quantity."
+        ],
+        [
+          "D66",
+          "Sheet total ₹15150. Recalculated total ₹14300."
+        ]
+      ]
+    },
+    {
+      "id": "A83",
+      "name": "Core i5 4th Gen",
+      "group": "Intel",
+      "source": "A70:D83",
+      "alias": "",
+      "items": [
+        [
+          "I5 4TH With fan",
+          2600,
+          1
+        ],
+        [
+          "Mb intex /lapcare H81",
+          2900,
+          1
+        ],
+        [
+          "Ram 8gb ddr3 evm",
+          1700,
+          1
+        ],
+        [
+          "Ssd 256gb sata",
+          2900,
+          1
+        ],
+        [
+          "Cabinet zebroincs and smps otek",
+          1800,
+          1
+        ],
+        [
+          "LED 22\" zebronics./enter /",
+          5400,
+          1
+        ],
+        [
+          "KEY MOUSE zebro",
+          400,
+          1
+        ],
+        [
+          "USB WIFI",
+          200,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A101",
+      "name": "Core i3 7th Gen · DDR3",
+      "group": "Intel",
+      "source": "A87:D101",
+      "alias": "",
+      "items": [
+        [
+          "I3 7th gen with fan",
+          1500,
+          1
+        ],
+        [
+          "Mb zebronics h110 d3",
+          4700,
+          1
+        ],
+        [
+          "8GB D3",
+          2100,
+          1
+        ],
+        [
+          "Ssd 256gb sata",
+          3400,
+          1
+        ],
+        [
+          "Cabinet fingers",
+          2400,
+          1
+        ],
+        [
+          "LED LAPCARE/frontech 19\"",
+          2500,
+          1
+        ],
+        [
+          "Key mouse HP",
+          800,
+          1
+        ],
+        [
+          "Wifi",
+          200,
+          1
+        ],
+        [
+          "Net p",
+          300,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A119",
+      "name": "Core i5 6th Gen · DDR3",
+      "group": "Intel",
+      "source": "A105:D119",
+      "alias": "",
+      "items": [
+        [
+          "I5 6th Gen with fan",
+          2000,
+          1
+        ],
+        [
+          "Motherboard zebroZ310",
+          4900,
+          1
+        ],
+        [
+          "8GB RAM DDR4",
+          3600,
+          1
+        ],
+        [
+          "SSD 512GB NVME",
+          4500,
+          1
+        ],
+        [
+          "Cabinet WHITE WITH SMPS",
+          3100,
+          1
+        ],
+        [
+          "GRAPHICS 4GB",
+          4100,
+          1
+        ],
+        [
+          "Wifi + BT",
+          350,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A139",
+      "name": "Core i5 7th Gen · H110",
+      "group": "Intel",
+      "source": "A125:D139",
+      "alias": "",
+      "items": [
+        [
+          "I5 7TH WITH FAN",
+          2600,
+          1
+        ],
+        [
+          "Mb zebronics H110",
+          5100,
+          1
+        ],
+        [
+          "8gb3 ram",
+          1700,
+          2
+        ],
+        [
+          "Ssd 256gb sata",
+          2900,
+          1
+        ],
+        [
+          "Ant cabinet with artis smps",
+          4000,
+          1
+        ],
+        [
+          "Key mouse dell",
+          700,
+          1
+        ],
+        [
+          "USB WIFI",
+          200,
+          1
+        ],
+        [
+          "HDD 500GB",
+          1950,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A157",
+      "name": "Core i7-12700K",
+      "group": "Intel",
+      "source": "A145:D157",
+      "alias": "i7 12th",
+      "items": [
+        [
+          "I7 12th 12700k",
+          30500,
+          1
+        ],
+        [
+          "MB ASUS 790 m plus d4",
+          20900,
+          1
+        ],
+        [
+          "8gb xpg d4 3200 rgb",
+          2500,
+          2
+        ],
+        [
+          "Ssd WD 500gb blud nvme",
+          3100,
+          1
+        ],
+        [
+          "Cabinet Ant Esport Gaming",
+          3500,
+          1
+        ],
+        [
+          "1050ti GRAPHIC Asus 4gb",
+          13200,
+          1
+        ],
+        [
+          "POW SUP 650W COOLER MS",
+          5500,
+          1
+        ],
+        [
+          "Hyper 212 spectrum v3",
+          2600,
+          1
+        ],
+        [
+          "Hard disc 2tb wd",
+          4900,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A179",
+      "name": "Core i7-12700F · Gigabyte",
+      "group": "Intel",
+      "source": "A167:D179",
+      "alias": "i7 12th",
+      "items": [
+        [
+          "I7 12th 12700f",
+          23000,
+          1
+        ],
+        [
+          "MB gigabyte prime b760ma d4",
+          9300,
+          1
+        ],
+        [
+          "16gb corssair d4 3200",
+          3900,
+          2
+        ],
+        [
+          "Ssd WD 1000gb blud nvme",
+          11700,
+          1
+        ],
+        [
+          "Cabinet Ant Esport Gaming",
+          3500,
+          1
+        ],
+        [
+          "Rtx 3050 GRAPHIC Asus 6gb",
+          21500,
+          1
+        ],
+        [
+          "POW SUP 650W COOLER MS",
+          5500,
+          1
+        ],
+        [
+          "Led samsung 24\"",
+          8500,
+          1
+        ],
+        [
+          "Wifi",
+          250,
+          1
+        ],
+        [
+          "Net protector",
+          300,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A196",
+      "name": "Core i7 12th Gen F · ASUS",
+      "group": "Intel",
+      "source": "A183:D196",
+      "alias": "i7 12th",
+      "items": [
+        [
+          "I7 12th f procc",
+          21200,
+          1
+        ],
+        [
+          "MB ASUS 760 mcs d4",
+          11300,
+          1
+        ],
+        [
+          "8gb4 xpg d4 d30",
+          3400,
+          1
+        ],
+        [
+          "Ssd 512gb nvme crucial",
+          3700,
+          1
+        ],
+        [
+          "Cabinet antec elite 360",
+          3600,
+          1
+        ],
+        [
+          "Hdd 1tb wd blue",
+          4500,
+          1
+        ],
+        [
+          "Power supply 550wt coolerms",
+          4300,
+          1
+        ],
+        [
+          "Led hp 24f",
+          10900,
+          1
+        ],
+        [
+          "Key mosuse rgb ant/zebro",
+          1300,
+          1
+        ],
+        [
+          "Usb wifi n300 fingers/artis",
+          450,
+          1
+        ],
+        [
+          "Net pro",
+          300,
+          1
+        ],
+        [
+          "Graphics 4gb 1650 asus dual",
+          13600,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A226",
+      "name": "Core i5 9th Gen · ASRock",
+      "group": "Intel",
+      "source": "A212:D226",
+      "alias": "",
+      "items": [
+        [
+          "Procc i5 9th gen with fan",
+          6500,
+          1
+        ],
+        [
+          "Mb asrock H370",
+          5500,
+          1
+        ],
+        [
+          "8gb4 EVM",
+          4200,
+          2
+        ],
+        [
+          "Ssd 256gb sata",
+          3500,
+          1
+        ],
+        [
+          "CABINET ant/FINGURES",
+          2500,
+          1
+        ],
+        [
+          "Led intex 24\"\"",
+          6200,
+          0
+        ],
+        [
+          "Key mouse dell",
+          850,
+          0
+        ],
+        [
+          "Wifi",
+          250,
+          0
+        ],
+        [
+          "ANTIVIRUS",
+          300,
+          0
+        ],
+        [
+          "Graphic card 6500 4gb",
+          11900,
+          0
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A243",
+      "name": "Dell server & office bundle",
+      "group": "Other",
+      "source": "A232:D243",
+      "alias": "",
+      "items": [
+        [
+          "DELL DESKTOP SERVER T150",
+          84500,
+          1
+        ],
+        [
+          "DELL DESKTOP VOSTRO I312TH/8GBRAM/512GB SSD/20\"LED WIN11",
+          41000,
+          3
+        ],
+        [
+          "EPSON TMT82 PRINTER",
+          11000,
+          3
+        ],
+        [
+          "TSC 244 PRO LABLE PRINTER",
+          12900,
+          1
+        ],
+        [
+          "HONNEYWELL HF680 BARCODE SCANNER",
+          6500,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A268",
+      "name": "Dell Vostro & printers",
+      "group": "Other",
+      "source": "A258:D268",
+      "alias": "",
+      "items": [
+        [
+          "Dell Vostro DT 3710 with 20-inch monitor — I5-12/8GB / 512 GB SSD W11+ MSO/03 YRS",
+          56200,
+          1
+        ],
+        [
+          "Dell Vostro DT 3710 with 20-inch monitor — I3-12/8GB / 512 GB SSD W11+ MSO/03 YRS",
+          41200,
+          3
+        ],
+        [
+          "EPSON TMT82 THERMAL PRINTER",
+          11000,
+          3
+        ],
+        [
+          "TSC LABLE PRINTER 244 PRO",
+          12900,
+          1
+        ],
+        [
+          "HF 680 HONNEYWELL 2D SCANNER",
+          8300,
+          3
+        ]
+      ],
+      "checks": [
+        [
+          "A260",
+          "Sheet amount ₹124500 differs from rate × quantity."
+        ],
+        [
+          "D268",
+          "Sheet total ₹251500. Recalculated total ₹250600."
+        ]
+      ]
+    },
+    {
+      "id": "A286",
+      "name": "Core i5 10th Gen · ASRock",
+      "group": "Intel",
+      "source": "A274:D286",
+      "alias": "",
+      "items": [
+        [
+          "Procc i5 10th gen with fan",
+          10500,
+          1
+        ],
+        [
+          "Mb ASROCK 410",
+          5000,
+          1
+        ],
+        [
+          "8gb ram ddr4 crucial 3200mhz",
+          2300,
+          1
+        ],
+        [
+          "SSD evm 500GB NVME",
+          4000,
+          1
+        ],
+        [
+          "Cabinet fingers",
+          2500,
+          0
+        ],
+        [
+          "USB WIFI",
+          250,
+          1
+        ],
+        [
+          "ANTIVIRUS",
+          300,
+          1
+        ],
+        [
+          "LED ZEBRONICS 24\"",
+          6100,
+          0
+        ],
+        [
+          "KEY MOUSE DELL",
+          850,
+          0
+        ],
+        [
+          "SMPS COOLER MASTER",
+          3400,
+          0
+        ],
+        [
+          "HYPERX COOLER MASTER",
+          2300,
+          0
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A308",
+      "name": "Core i5 8th Gen",
+      "group": "Intel",
+      "source": "A294:D308",
+      "alias": "",
+      "items": [
+        [
+          "Mb zebronics H310",
+          5100,
+          1
+        ],
+        [
+          "8GB RAM DDR4",
+          4800,
+          1
+        ],
+        [
+          "SSD 512gb sata PNY",
+          6200,
+          1
+        ],
+        [
+          "CABINET fingures/artis",
+          2500,
+          1
+        ],
+        [
+          "LED DELL 22\"",
+          6600,
+          1
+        ],
+        [
+          "KEY MOUSE dell",
+          800,
+          1
+        ],
+        [
+          "WIFI zebro",
+          250,
+          1
+        ],
+        [
+          "NET P",
+          300,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A331",
+      "name": "Core i5 6th Gen · Z110",
+      "group": "Intel",
+      "source": "A317:D331",
+      "alias": "",
+      "items": [
+        [
+          "I5 6th gen with fan",
+          2600,
+          1
+        ],
+        [
+          "Mb zebronics z110",
+          4300,
+          1
+        ],
+        [
+          "8gb DDR3",
+          1800,
+          1
+        ],
+        [
+          "Ssd 256gb sata",
+          3500,
+          1
+        ],
+        [
+          "Cabinet zebro",
+          1500,
+          1
+        ],
+        [
+          "LED Zebronics 25\"",
+          6500,
+          1
+        ],
+        [
+          "Key mouse HP",
+          800,
+          1
+        ],
+        [
+          "Wifi",
+          250,
+          1
+        ],
+        [
+          "Net p",
+          300,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A353",
+      "name": "Core i5 12th Gen · with monitor",
+      "group": "Intel",
+      "source": "A339:D353",
+      "alias": "",
+      "items": [
+        [
+          "I5 12TH GEN WITH FAN",
+          15600,
+          1
+        ],
+        [
+          "Mb ASus 610",
+          6500,
+          1
+        ],
+        [
+          "8gb ram ddr4 hikvision 3200mhz",
+          1900,
+          2
+        ],
+        [
+          "NVME 500GB SSD xpg",
+          3600,
+          1
+        ],
+        [
+          "Cabinet fingures/artis",
+          2500,
+          1
+        ],
+        [
+          "Usb wifi",
+          250,
+          1
+        ],
+        [
+          "Net protector",
+          300,
+          1
+        ],
+        [
+          "Led enter 24\"",
+          5500,
+          1
+        ],
+        [
+          "Key mouse hp",
+          800,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A382",
+      "name": "Core i3 7th Gen · H310",
+      "group": "Intel",
+      "source": "A368:D382",
+      "alias": "",
+      "items": [
+        [
+          "I3 7TH GEN WITH FAN intel",
+          1400,
+          1
+        ],
+        [
+          "Mb zebro h310",
+          4500,
+          1
+        ],
+        [
+          "8gb DDR4 evm / hik",
+          4200,
+          1
+        ],
+        [
+          "SSD 128 NVME ACER",
+          3500,
+          1
+        ],
+        [
+          "Cabinet FINGURES",
+          2500,
+          1
+        ],
+        [
+          "Key mouse hp",
+          800,
+          1
+        ],
+        [
+          "Anti virus",
+          300,
+          1
+        ],
+        [
+          "Wifi",
+          200,
+          1
+        ],
+        [
+          "LED LAPCARE 19\"",
+          2500,
+          1
+        ],
+        [
+          "Hdd 500 gb",
+          2400,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A400",
+      "name": "Core i5 11th Gen",
+      "group": "Intel",
+      "source": "A387:D400",
+      "alias": "i5 11 TH",
+      "items": [
+        [
+          "I5 11th gen inbuild graphic",
+          12200,
+          1
+        ],
+        [
+          "MB ASUS H510 D4",
+          6500,
+          1
+        ],
+        [
+          "16GB DDR4 (8gbx2pcs)",
+          7800,
+          1
+        ],
+        [
+          "SSD 256 foxin sata",
+          3100,
+          1
+        ],
+        [
+          "Cabinet rgb fingures",
+          2500,
+          1
+        ],
+        [
+          "Key mouse hp",
+          800,
+          1
+        ],
+        [
+          "Wifi",
+          250,
+          1
+        ],
+        [
+          "LED zebronics 25\"",
+          6100,
+          1
+        ],
+        [
+          "Hdd consistant 1tb",
+          5400,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "A421",
+      "name": "Core i5 10th Gen · with monitor",
+      "group": "Intel",
+      "source": "A406:D421",
+      "alias": "",
+      "items": [
+        [
+          "Procc i5 10th gen with fan",
+          12700,
+          1
+        ],
+        [
+          "Mb msi 410",
+          6900,
+          1
+        ],
+        [
+          "8gb ram ddr4 HIKVISION/evm",
+          4800,
+          1
+        ],
+        [
+          "Ssd 500gb SATA COLOURFUL",
+          6000,
+          1
+        ],
+        [
+          "CABINET fingures",
+          2500,
+          1
+        ],
+        [
+          "Led dell 22\"",
+          6400,
+          1
+        ],
+        [
+          "Key mouse dell",
+          850,
+          1
+        ],
+        [
+          "Wifi",
+          250,
+          1
+        ],
+        [
+          "ANTIVIRUS",
+          300,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "F18",
+      "name": "Core i5 12th Gen",
+      "group": "Intel",
+      "source": "F4:I18",
+      "alias": "i5 12th",
+      "items": [
+        [
+          "INTEL I5 12TH INBUILD",
+          15500,
+          1
+        ],
+        [
+          "Mb asus h610 d4",
+          6500,
+          1
+        ],
+        [
+          "SSD 500GB SATA",
+          6100,
+          1
+        ],
+        [
+          "8gbddr4 evm 3200mhz",
+          4600,
+          1
+        ],
+        [
+          "Cabinet fingers",
+          2500,
+          1
+        ],
+        [
+          "Usb wifi",
+          200,
+          1
+        ],
+        [
+          "Key mouse hp wired",
+          850,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "F32",
+      "name": "Core i7 14th Gen · RTX 5060 Ti",
+      "group": "Intel",
+      "source": "F21:I32",
+      "alias": "i7 14th",
+      "items": [
+        [
+          "I7 14th F",
+          34100,
+          1
+        ],
+        [
+          "MB MSI B760 D5 WIFI 4 RAM",
+          15300,
+          1
+        ],
+        [
+          "16GB DDR5 CORSAIR 6000mhz",
+          30500,
+          1
+        ],
+        [
+          "Ssd nvme wd blue 1tb gen",
+          16900,
+          1
+        ],
+        [
+          "Cabinet ant x7",
+          5100,
+          1
+        ],
+        [
+          "Graphics 5060ti GIGABYTE 16GB",
+          97000,
+          1
+        ],
+        [
+          "Smps coolermaster 850wt gold",
+          10900,
+          1
+        ],
+        [
+          "AIO DEEPCOOL LE360 V2",
+          6900,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "F48",
+      "name": "Ryzen 5 5500",
+      "group": "Ryzen",
+      "source": "F35:I48",
+      "alias": "",
+      "items": [
+        [
+          "RYZEN 5 5500",
+          9800,
+          1
+        ],
+        [
+          "MB MSI A520",
+          5400,
+          1
+        ],
+        [
+          "8gb evm ram ddr4",
+          4300,
+          2
+        ],
+        [
+          "SSD 512GB COLORFUL SATA",
+          6200,
+          1
+        ],
+        [
+          "CABINET RGB WITH 500WT SMPS",
+          4500,
+          1
+        ],
+        [
+          "GRAPHICS 4GB 1050TI NEXTRAN",
+          14300,
+          1
+        ],
+        [
+          "Usb wifi",
+          200,
+          1
+        ],
+        [
+          "NET PRO PRO",
+          300,
+          1
+        ],
+        [
+          "Key mouse dell",
+          850,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "F64",
+      "name": "Core Ultra 9 · Gaming",
+      "group": "Intel",
+      "source": "F52:I64",
+      "alias": "",
+      "items": [
+        [
+          "CORE 9 285K",
+          56500,
+          1
+        ],
+        [
+          "MB ASUS B890 prime wifi d5",
+          28500,
+          1
+        ],
+        [
+          "Ram XPG RIPJAWS S5 48gb D5 5200mhz",
+          11100,
+          1
+        ],
+        [
+          "Cabinet MSI 120",
+          3800,
+          1
+        ],
+        [
+          "SSD Crucial 1tb p3 plus",
+          5600,
+          1
+        ],
+        [
+          "Smps ant 850wt gold",
+          7100,
+          1
+        ],
+        [
+          "Grphics msi rtx 4060ti 16gb d6",
+          53500,
+          1
+        ],
+        [
+          "AIO MSI M240 LIQUID COOLER",
+          5900,
+          1
+        ]
+      ],
+      "checks": [
+        [
+          "F53",
+          "Sheet amount ₹58500 differs from rate × quantity."
+        ],
+        [
+          "I64",
+          "Sheet total ₹202000. Recalculated total ₹172000."
+        ]
+      ]
+    },
+    {
+      "id": "F89",
+      "name": "Refurbished Core i3 4th Gen",
+      "group": "Refurbished",
+      "source": "F77:I89",
+      "alias": "",
+      "items": [
+        [
+          "I3 4th gen",
+          1000,
+          1
+        ],
+        [
+          "Zebro h81 mb",
+          2300,
+          1
+        ],
+        [
+          "8gb ram EVM",
+          1100,
+          1
+        ],
+        [
+          "Ssd evm 256gb",
+          1400,
+          1
+        ],
+        [
+          "Net pro",
+          300,
+          1
+        ],
+        [
+          "Key mouse zebro",
+          400,
+          1
+        ],
+        [
+          "Wifi dongle",
+          250,
+          1
+        ],
+        [
+          "Cabinet evm",
+          1400,
+          1
+        ],
+        [
+          "Monitor frontech 19\"",
+          2600,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "F105",
+      "name": "Core i5 14th Gen F",
+      "group": "Intel",
+      "source": "F94:I105",
+      "alias": "i5 (14th gen)",
+      "items": [
+        [
+          "I5 14TH F",
+          16900,
+          1
+        ],
+        [
+          "MB ASUS H610",
+          6300,
+          1
+        ],
+        [
+          "16gb ddr4 EVM",
+          7600,
+          1
+        ],
+        [
+          "SSD NVME ACER 512GB",
+          7500,
+          1
+        ],
+        [
+          "CABINET RGB 3/4 FAN",
+          3500,
+          1
+        ],
+        [
+          "SMPS 55O WT COOLERMASTER",
+          4400,
+          1
+        ],
+        [
+          "GRAPHICS msi 4 hdmi",
+          9500,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "F125",
+      "name": "Core i5 6th Gen · Z310",
+      "group": "Intel",
+      "source": "F111:I125",
+      "alias": "",
+      "items": [
+        [
+          "I5 6th Gen with fan",
+          2400,
+          1
+        ],
+        [
+          "Motherboard zebro Z310 d4",
+          5000,
+          1
+        ],
+        [
+          "8GB RAM DDR4 evm",
+          4600,
+          1
+        ],
+        [
+          "Ssd 256gbevmSATA",
+          2900,
+          1
+        ],
+        [
+          "Cabinet fingures/ant",
+          2500,
+          1
+        ],
+        [
+          "Key mouse HP",
+          800,
+          1
+        ],
+        [
+          "Net Pro Antivirus",
+          300,
+          1
+        ],
+        [
+          "Wifi",
+          250,
+          1
+        ],
+        [
+          "HDD 1TB CONSISTENT",
+          4900,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "F140",
+      "name": "Core i7 12th Gen F · MSI",
+      "group": "Intel",
+      "source": "F128:I140",
+      "alias": "i7 12700th",
+      "items": [
+        [
+          "I7 12th F",
+          32800,
+          1
+        ],
+        [
+          "Mb msi b760d4",
+          8400,
+          1
+        ],
+        [
+          "16gb d4 hikvision 3200mhz",
+          9200,
+          1
+        ],
+        [
+          "SSD 480GB NVME CRUCIAL",
+          6800,
+          1
+        ],
+        [
+          "CABINET ZEBRONICS 3 RGB FAN",
+          3800,
+          1
+        ],
+        [
+          "POWER SUPPLY COOLERMASTER 750WT",
+          6600,
+          1
+        ],
+        [
+          "CPU FAN COOLERMASTER SINGLE",
+          2400,
+          1
+        ],
+        [
+          "GRAPHICS 8GB 5060 MSI",
+          35700,
+          1
+        ],
+        [
+          "KEY MECHNICAL HP",
+          1900,
+          1
+        ],
+        [
+          "LED BENQ 2791",
+          9700,
+          1
+        ],
+        [
+          "Mouse hp wired",
+          280,
+          1
+        ]
+      ],
+      "checks": [
+        [
+          "F137",
+          "Sheet amount ₹2500 differs from rate × quantity."
+        ],
+        [
+          "I140",
+          "Sheet total ₹118180. Recalculated total ₹117580."
+        ]
+      ]
+    },
+    {
+      "id": "F157",
+      "name": "Core i5 12th Gen F · RX 550",
+      "group": "Intel",
+      "source": "F144:I157",
+      "alias": "i5 12 TH",
+      "items": [
+        [
+          "I5 12th f gen",
+          14500,
+          1
+        ],
+        [
+          "MB ASUS H610 D4",
+          6000,
+          1
+        ],
+        [
+          "8GB DDR4 EVM 3200MHZ",
+          4800,
+          1
+        ],
+        [
+          "SSD 256GB SATA SSD",
+          4200,
+          1
+        ],
+        [
+          "Cabinet rgb",
+          2500,
+          1
+        ],
+        [
+          "SMPS 500 WT ARTIS",
+          2000,
+          1
+        ],
+        [
+          "Hdd 500gb",
+          2500,
+          1
+        ],
+        [
+          "LED zebronics 25\"",
+          6000,
+          1
+        ],
+        [
+          "4GB ASROCK RX550",
+          9700,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "F174",
+      "name": "Ryzen 5 5500GT",
+      "group": "Ryzen",
+      "source": "F162:I174",
+      "alias": "R5 5000 SERIES",
+      "items": [
+        [
+          "RYZEN 5 5500gt",
+          17000,
+          1
+        ],
+        [
+          "MB asus a520",
+          5600,
+          1
+        ],
+        [
+          "8gb4 evm",
+          4600,
+          1
+        ],
+        [
+          "Ssd foxin/evm/colourfull 512gb",
+          6000,
+          1
+        ],
+        [
+          "CABINET fingures",
+          3500,
+          1
+        ],
+        [
+          "Key mouse dell",
+          850,
+          1
+        ],
+        [
+          "Wifi",
+          250,
+          1
+        ],
+        [
+          "ANTIVIRUS",
+          300,
+          1
+        ],
+        [
+          "Artis gaming smps",
+          1300,
+          1
+        ],
+        [
+          "Led 27\" frontech curved",
+          8900,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "F195",
+      "name": "PC upgrade",
+      "group": "Other",
+      "source": "F184:I195",
+      "alias": "",
+      "items": [
+        [
+          "4gb ram",
+          750,
+          1
+        ],
+        [
+          "Ssd crucial 500gb",
+          2700,
+          1
+        ],
+        [
+          "Cabinet RGB",
+          2500,
+          1
+        ],
+        [
+          "Graphics 4gb 730 MSI",
+          6500,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "F220",
+      "name": "Core i3 10th Gen · Crucial SSD",
+      "group": "Intel",
+      "source": "F207:I220",
+      "alias": "i3 10 th",
+      "items": [
+        [
+          "I3 10th",
+          7900,
+          1
+        ],
+        [
+          "Unnamed item",
+          5500,
+          1
+        ],
+        [
+          "8gb crucial ram 3200mhz",
+          1700,
+          1
+        ],
+        [
+          "SSD crucial 500GB CRUCIAL",
+          3400,
+          1
+        ],
+        [
+          "ARTIS VIP GOLD SMPS",
+          2100,
+          1
+        ],
+        [
+          "CABINET ANTESPORTS",
+          2800,
+          1
+        ]
+      ],
+      "checks": [
+        [
+          "F209",
+          "The sheet has a priced line with no item name."
+        ]
+      ]
+    },
+    {
+      "id": "F239",
+      "name": "Core i7 12th Gen F · DDR5",
+      "group": "Intel",
+      "source": "F227:I239",
+      "alias": "i7 12th",
+      "items": [
+        [
+          "I7 12F",
+          22500,
+          1
+        ],
+        [
+          "ASUS B760 D5 WIFI",
+          11700,
+          1
+        ],
+        [
+          "16GB ram CORSAIR D5 5200mhz",
+          16500,
+          1
+        ],
+        [
+          "SSD GIGABYTE 500GB NVME",
+          5800,
+          1
+        ],
+        [
+          "CABINET MSI 3 RGB FAN",
+          3700,
+          1
+        ],
+        [
+          "SMPS 550 WT COOLERMASTER",
+          4400,
+          1
+        ],
+        [
+          "GRAPHICS MSI 6GB 3050",
+          16900,
+          1
+        ],
+        [
+          "CPUCOOLER MASTER",
+          2100,
+          1
+        ],
+        [
+          "HDD 2TBDESKTOP WD/TOSHIBA",
+          8700,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "F257",
+      "name": "Intel 14th Gen · KF build",
+      "group": "Intel",
+      "source": "F245:I257",
+      "alias": "i5 14th",
+      "items": [
+        [
+          "I5 14700 KF No Fan",
+          28500,
+          1
+        ],
+        [
+          "B790MA WIFI D5",
+          19900,
+          1
+        ],
+        [
+          "16GB ram XPG LANCER D5 6000mhz",
+          6200,
+          1
+        ],
+        [
+          "SSD P3 PLUS CRUCIAL 1TB NVME",
+          5500,
+          1
+        ],
+        [
+          "CABINET ANT gaming",
+          5500,
+          1
+        ],
+        [
+          "SMPS COOLERMASTER 750WT BROWNGE",
+          6900,
+          1
+        ],
+        [
+          "GRAPHICS GIGABYTE 8GB 4060",
+          28750,
+          1
+        ],
+        [
+          "COOLANT ANT LS 520",
+          4500,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "F282",
+      "name": "Core i5 10th Gen · starter",
+      "group": "Intel",
+      "source": "F271:I282",
+      "alias": "",
+      "items": [
+        [
+          "Procc i5 10TH GEN INBUILD GRP",
+          11500,
+          1
+        ],
+        [
+          "MB ASUS H510",
+          5900,
+          1
+        ],
+        [
+          "RAM 8GB CRUCIAL 3200MHZ",
+          1700,
+          1
+        ],
+        [
+          "Ssd crucial nvme 500gb p3",
+          3400,
+          1
+        ],
+        [
+          "CABINET fingers/artis",
+          2500,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "F310",
+      "name": "Core Ultra 5 245K",
+      "group": "Intel",
+      "source": "F295:I310",
+      "alias": "",
+      "items": [
+        [
+          "INTEL ULTRA 5 245K",
+          22100,
+          1
+        ],
+        [
+          "MB GIGA GAMING D5 WIFI",
+          15100,
+          1
+        ],
+        [
+          "16GB RAM DDR5 CORSAIR 6000MHZ",
+          19200,
+          1
+        ],
+        [
+          "GRAPHICS GIGA 6GB 3050",
+          17800,
+          1
+        ],
+        [
+          "SSD GIGABYTE 500GB NVM",
+          6100,
+          1
+        ],
+        [
+          "SMPS COOLERMASTER 650 WT",
+          5600,
+          1
+        ],
+        [
+          "COOLERMASTER HYPER 620S",
+          3700,
+          1
+        ],
+        [
+          "HDD BARACUDA 2TB",
+          8900,
+          1
+        ],
+        [
+          "CYSTAL X7 ANT",
+          5100,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "F327",
+      "name": "Core i5 12th Gen F · starter",
+      "group": "Intel",
+      "source": "F315:I327",
+      "alias": "i5 12th inbuild",
+      "items": [
+        [
+          "I5 12th procc F SERIES",
+          10900,
+          1
+        ],
+        [
+          "MB Asus h610",
+          6200,
+          1
+        ],
+        [
+          "16gb d4 XPG",
+          2800,
+          1
+        ],
+        [
+          "Ssd 1TB CRUCIAL nvm P3 PLUS",
+          5400,
+          0
+        ],
+        [
+          "Cabinet fingers/artis",
+          2500,
+          0
+        ],
+        [
+          "LED DELL 24\" BORDERLESS",
+          11100,
+          0
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "F342",
+      "name": "HP 24-inch All-in-One & printer",
+      "group": "Other",
+      "source": "F335:I342",
+      "alias": "",
+      "items": [
+        [
+          "HP all in one desktop 24-cr0271in (Shell White):-- — AMD Ryzen 5 7520U, 16 GB DDR5 RAM, 512 GB SSD, UMA Graphics, USB C type, USB Type A, 1 HDMI Out, 24” Antiglare IPS FHD display, IR web camera, HP White Wireless keyboard + Mouse, Windows 11 Home Basic, MS Office H&S 2024, 1 year warranty.",
+          80000,
+          2
+        ],
+        [
+          "PRINTER CANON 6030",
+          14200,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "F382",
+      "name": "Label printer, UPS & battery",
+      "group": "Other",
+      "source": "F368:I382",
+      "alias": "",
+      "items": [
+        [
+          "TSC 244 PRO",
+          13500,
+          1
+        ],
+        [
+          "TVS BSL 100",
+          2150,
+          1
+        ],
+        [
+          "MICROTEK 1550VA",
+          6800,
+          1
+        ],
+        [
+          "SOLATUBLAR EXIDE 200AH",
+          16500,
+          2
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K19",
+      "name": "Ryzen 7 5700G",
+      "group": "Ryzen",
+      "source": "K5:N19",
+      "alias": "",
+      "items": [
+        [
+          "RYZEN 7 5700G",
+          21600,
+          1
+        ],
+        [
+          "MB MSI B550 D4 2 RAM SLOT",
+          6600,
+          1
+        ],
+        [
+          "CABINET FINGERS",
+          1800,
+          1
+        ],
+        [
+          "16GB D4 XPG ADATA 3200MHZ",
+          13400,
+          1
+        ],
+        [
+          "SMPS 550 WT COOLERMASTER",
+          4400,
+          1
+        ],
+        [
+          "SSD 500 GB PNY SATA",
+          6000,
+          1
+        ],
+        [
+          "LED DELL 24\"IPS",
+          8600,
+          1
+        ],
+        [
+          "KEY MOUSE DELL WIRED",
+          850,
+          1
+        ],
+        [
+          "USB WIFI DLINK",
+          650,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K32",
+      "name": "Core 2 Duo · with monitor",
+      "group": "Intel",
+      "source": "K22:N32",
+      "alias": "",
+      "items": [
+        [
+          "C2D + FAN",
+          600,
+          1
+        ],
+        [
+          "Mb 412",
+          2300,
+          1
+        ],
+        [
+          "4gb ram ddr 3",
+          1250,
+          1
+        ],
+        [
+          "HDD 500GB",
+          1350,
+          1
+        ],
+        [
+          "Cabinet",
+          1350,
+          1
+        ],
+        [
+          "LED 19\" ZABION",
+          4800,
+          1
+        ],
+        [
+          "Key mouse",
+          700,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K47",
+      "name": "Core i5 6th Gen · H110",
+      "group": "Intel",
+      "source": "K36:N47",
+      "alias": "",
+      "items": [
+        [
+          "I5 6th Procc",
+          4000,
+          1
+        ],
+        [
+          "MB zebro h110",
+          3700,
+          1
+        ],
+        [
+          "8gb ram ddr4",
+          1600,
+          1
+        ],
+        [
+          "SSD 256gb",
+          1700,
+          1
+        ],
+        [
+          "Cabinet fingures/artis",
+          2500,
+          1
+        ],
+        [
+          "Wfi and antivirus",
+          550,
+          0
+        ],
+        [
+          "K+m zebronics",
+          400,
+          1
+        ],
+        [
+          "Led",
+          2900,
+          0
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K65",
+      "name": "Core i7 14th Gen · ASUS",
+      "group": "Intel",
+      "source": "K51:N65",
+      "alias": "i7 (14th gen)",
+      "items": [
+        [
+          "Procc i7 14th F",
+          32900,
+          1
+        ],
+        [
+          "AYW B760 ASUS 2RAM WFI D5",
+          11500,
+          1
+        ],
+        [
+          "16GB D5 CRUCIAL D5 5200 MHZ",
+          26500,
+          1
+        ],
+        [
+          "SMPS COOLERMATER 850WT GOLD",
+          9600,
+          1
+        ],
+        [
+          "GRAPHICS ASUS 16GB 5060TI",
+          97000,
+          1
+        ],
+        [
+          "CABINET MSI A120",
+          4200,
+          1
+        ],
+        [
+          "SSD WD BLUE 1TB NVME",
+          16500,
+          1
+        ],
+        [
+          "COOLANT 2 FAN COOLERMASTER RGB",
+          6800,
+          1
+        ],
+        [
+          "WIN 11 LEGAL KEY",
+          2000,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K83",
+      "name": "Core i5 12th Gen · RTX 4060",
+      "group": "Intel",
+      "source": "K71:N83",
+      "alias": "",
+      "items": [
+        [
+          "CPU FAN INTEL ORG",
+          700,
+          1
+        ],
+        [
+          "SSD CRUCIAL P3 PLUS 1TB NVME",
+          5700,
+          1
+        ],
+        [
+          "16GB D4 CORSAIR 3200MHZ",
+          2900,
+          1
+        ],
+        [
+          "GIGABYTE 3060 12GB",
+          null,
+          0
+        ],
+        [
+          "GIGABYTE 8GB 4060 3 FAN",
+          30700,
+          1
+        ],
+        [
+          "Coolermaster 650 wt",
+          5700,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K110",
+      "name": "Core i3 10th Gen · MSI",
+      "group": "Intel",
+      "source": "K100:N110",
+      "alias": "",
+      "items": [
+        [
+          "I3 10TH processor inbuild",
+          10100,
+          1
+        ],
+        [
+          "MB MSI H410",
+          6000,
+          1
+        ],
+        [
+          "Ssd foxin 256gb sata",
+          3200,
+          1
+        ],
+        [
+          "4gb evm ram ddr4",
+          2100,
+          1
+        ],
+        [
+          "Cabinet REGULAR heavy smps WHITE",
+          2600,
+          1
+        ],
+        [
+          "Key mouse hp",
+          800,
+          1
+        ],
+        [
+          "LED DELL 20\"",
+          6000,
+          1
+        ],
+        [
+          "Ups zebronics",
+          1900,
+          1
+        ],
+        [
+          "HDD CONSISTENT 500GB",
+          1900,
+          1
+        ],
+        [
+          "USB WIFI/ANTI VIRUS",
+          500,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K126",
+      "name": "Projector & installation",
+      "group": "Other",
+      "source": "K114:N126",
+      "alias": "PROJECTOR",
+      "items": [
+        [
+          "ZEBRONICS PIXA PLAY 16",
+          21500,
+          1
+        ],
+        [
+          "SCREEN 4 BY 6",
+          3000,
+          1
+        ],
+        [
+          "CEIL MOUNTING KIT",
+          1200,
+          1
+        ],
+        [
+          "CABLE HDMI 15 MTR",
+          1500,
+          1
+        ],
+        [
+          "INSTALATION CHARGES",
+          1500,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K143",
+      "name": "Ryzen 5 5600G",
+      "group": "Ryzen",
+      "source": "K131:N143",
+      "alias": "R5 5000 SERIES",
+      "items": [
+        [
+          "Ryzen 5 5600g",
+          13000,
+          1
+        ],
+        [
+          "Msi b550 d4",
+          6250,
+          1
+        ],
+        [
+          "16gb4 xpg /corsair",
+          10600,
+          1
+        ],
+        [
+          "Ssd 480gb crucial nvme e100",
+          7800,
+          1
+        ],
+        [
+          "Cabinet 4 rgb",
+          3500,
+          1
+        ],
+        [
+          "Smps ant rx650",
+          3300,
+          1
+        ],
+        [
+          "Graphics rx6600",
+          27100,
+          1
+        ],
+        [
+          "Msi 25\" 144hz",
+          7250,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K159",
+      "name": "Ryzen 5 5600GT",
+      "group": "Ryzen",
+      "source": "K147:N159",
+      "alias": "R5 5000 SERIES",
+      "items": [
+        [
+          "RYZEN 5 5600GT",
+          16900,
+          1
+        ],
+        [
+          "MB MSI A520",
+          5100,
+          1
+        ],
+        [
+          "8gb ram ddr4",
+          4800,
+          1
+        ],
+        [
+          "Ssd 256gb evm nvme",
+          4900,
+          1
+        ],
+        [
+          "CABINET enter white",
+          3500,
+          1
+        ],
+        [
+          "Led 27\" frontech curved",
+          8700,
+          1
+        ],
+        [
+          "Key mouse white rgb",
+          1300,
+          1
+        ],
+        [
+          "Wifi",
+          250,
+          1
+        ],
+        [
+          "ANTIVIRUS",
+          300,
+          1
+        ],
+        [
+          "Printer canon g2012",
+          10500,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K179",
+      "name": "Core i5 10th Gen · MSI",
+      "group": "Intel",
+      "source": "K165:N179",
+      "alias": "i5 10 th",
+      "items": [
+        [
+          "I5 10TH procc intel",
+          13700,
+          1
+        ],
+        [
+          "MB MSI H410",
+          6900,
+          1
+        ],
+        [
+          "8GB RAM DDR4",
+          4800,
+          1
+        ],
+        [
+          "SSD 512gb sata PNY",
+          6200,
+          1
+        ],
+        [
+          "CABINET fingures/artis",
+          2500,
+          1
+        ],
+        [
+          "LED INTEX 22\"",
+          6600,
+          1
+        ],
+        [
+          "KEY MOUSE dell",
+          800,
+          1
+        ],
+        [
+          "WIFI zebro",
+          250,
+          1
+        ],
+        [
+          "NET P",
+          300,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K200",
+      "name": "Core i5 12th Gen · H610",
+      "group": "Intel",
+      "source": "K188:N200",
+      "alias": "",
+      "items": [
+        [
+          "I5 12th Processor",
+          17500,
+          1
+        ],
+        [
+          "Motherboard H610",
+          6300,
+          1
+        ],
+        [
+          "16gb ram 4 crucial 3200 mhz",
+          4000,
+          1
+        ],
+        [
+          "Ssd crucial 512 Nvme",
+          3500,
+          1
+        ],
+        [
+          "Cabinet fingures/artis",
+          2500,
+          1
+        ],
+        [
+          "Power Supply artis 450R",
+          1300,
+          1
+        ],
+        [
+          "LED samsung 24\" borderless full hd",
+          7800,
+          1
+        ],
+        [
+          "Keyboard mouse dell wireless",
+          1300,
+          1
+        ],
+        [
+          "Graphic card 4gb asrock rx550",
+          7500,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K221",
+      "name": "Ryzen 5 4500",
+      "group": "Ryzen",
+      "source": "K209:N221",
+      "alias": "",
+      "items": [
+        [
+          "R5 4500 Processor",
+          8900,
+          1
+        ],
+        [
+          "Motherboard 450 msi",
+          6400,
+          1
+        ],
+        [
+          "8gb ram 4 crucial",
+          1700,
+          1
+        ],
+        [
+          "Ssd crucial 512 Nvme",
+          3100,
+          1
+        ],
+        [
+          "Cabinet fingures/artis",
+          2500,
+          1
+        ],
+        [
+          "Power Supply 800watt frontech",
+          1300,
+          1
+        ],
+        [
+          "LED samsung 24\" borderless full hd",
+          8600,
+          0
+        ],
+        [
+          "Keyboard mouse dell wireless",
+          1300,
+          0
+        ],
+        [
+          "WINDOWS 10 DIGITAL KEY",
+          1000,
+          0
+        ],
+        [
+          "Graphic card 4gb3 zebronics 730",
+          3400,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K240",
+      "name": "Core i5-12400 · ASUS",
+      "group": "Intel",
+      "source": "K228:N240",
+      "alias": "",
+      "items": [
+        [
+          "I5 12400 Processor",
+          17500,
+          1
+        ],
+        [
+          "Motherboard h610 asus",
+          6500,
+          1
+        ],
+        [
+          "8gb ram 4 evm",
+          4800,
+          2
+        ],
+        [
+          "Ssd 512 sata pny/colorful",
+          5900,
+          1
+        ],
+        [
+          "Cabinet zebronics /lapcare",
+          2500,
+          1
+        ],
+        [
+          "Keyboard mouse dell",
+          null,
+          1
+        ],
+        [
+          "Net p",
+          300,
+          1
+        ],
+        [
+          "Wifi usb",
+          250,
+          1
+        ]
+      ],
+      "checks": [
+        [
+          "K234",
+          "The sheet shows rate 0 and quantity 850. Confirm the rate and quantity."
+        ]
+      ]
+    },
+    {
+      "id": "K257",
+      "name": "Core i5 10th Gen · H510",
+      "group": "Intel",
+      "source": "K245:N257",
+      "alias": "",
+      "items": [
+        [
+          "I5 10th Processor",
+          13500,
+          1
+        ],
+        [
+          "Motherboard H510",
+          7200,
+          1
+        ],
+        [
+          "8gb ram 4",
+          4800,
+          2
+        ],
+        [
+          "Ssd 512 sata",
+          5900,
+          1
+        ],
+        [
+          "Cabinet fingures/artis",
+          2500,
+          1
+        ],
+        [
+          "LED samsung 27\" borderless full hd",
+          9900,
+          1
+        ],
+        [
+          "Keyboard mouse dell",
+          800,
+          1
+        ],
+        [
+          "Net p",
+          300,
+          1
+        ],
+        [
+          "Wifi usb",
+          250,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K275",
+      "name": "Dell Vostro & Epson printer",
+      "group": "Other",
+      "source": "K261:N275",
+      "alias": "",
+      "items": [
+        [
+          "DELL DESKTOP VOSTRO WITHN ABOVE CONFIG — I3 14TH GENRATION, 8GB RAM, 512 GB SSD, 20\" LED, KEYBOARD MOUSE DELL",
+          45000,
+          5
+        ],
+        [
+          "PRINTER EPSON PLQ 35",
+          24500,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K297",
+      "name": "Ryzen 7 7700X",
+      "group": "Ryzen",
+      "source": "K285:N297",
+      "alias": "R7 7000",
+      "items": [
+        [
+          "RYZEN 7 7700X NO FAN",
+          28200,
+          1
+        ],
+        [
+          "GIGABYTE X850 GAMING PLUSWI",
+          16900,
+          1
+        ],
+        [
+          "RAM 16GB CORSAIR RGB",
+          22900,
+          1
+        ],
+        [
+          "CRUCIAL E100 1TB GEN 4 NVME",
+          11000,
+          1
+        ],
+        [
+          "CPU FAN COOLERMASTER SINGLE",
+          2500,
+          1
+        ],
+        [
+          "SMPS COOLERMASTER 750WT GOLD",
+          10900,
+          1
+        ],
+        [
+          "12GB 5070 GIGABYTE OC",
+          72500,
+          1
+        ],
+        [
+          "CABINET DEEPCOOL/CIRCLE",
+          6000,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K318",
+      "name": "Biometric & SMS package",
+      "group": "Other",
+      "source": "K305:N318",
+      "alias": "",
+      "items": [
+        [
+          "MANTRA MSD1K — THUMB FACE CARD",
+          6900,
+          1
+        ],
+        [
+          "SMS PACK 100000 SMS",
+          30680,
+          1
+        ],
+        [
+          "SMS PACK 50000 SMS",
+          17700,
+          1
+        ],
+        [
+          "SMS PACK 10000 SMS",
+          3540,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "K339",
+      "name": "Ryzen 7 5700X",
+      "group": "Ryzen",
+      "source": "K326:N339",
+      "alias": "",
+      "items": [
+        [
+          "RYZEN 7 5700x with fan",
+          17200,
+          1
+        ],
+        [
+          "Mb msi b550 wifi d4",
+          10500,
+          1
+        ],
+        [
+          "8+8gb evm ram ddr4 3200mhz",
+          4600,
+          2
+        ],
+        [
+          "Ssd acer nvme 512gb",
+          8500,
+          1
+        ],
+        [
+          "Smps coolermaster 550wt",
+          4500,
+          1
+        ],
+        [
+          "Cabinet zebronics 4 fan",
+          3900,
+          1
+        ],
+        [
+          "Graphics 6500xt gigabyte 4gb",
+          17900,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "P17",
+      "name": "Core i3 9th Gen",
+      "group": "Intel",
+      "source": "P5:S17",
+      "alias": "",
+      "items": [
+        [
+          "I3+ fan (9th gen",
+          7000,
+          1
+        ],
+        [
+          "Mb h310",
+          4900,
+          1
+        ],
+        [
+          "8gb ram",
+          2500,
+          1
+        ],
+        [
+          "Hdd 500gb",
+          1300,
+          1
+        ],
+        [
+          "SSD 120GB",
+          1900,
+          1
+        ],
+        [
+          "Cabinet",
+          1600,
+          1
+        ],
+        [
+          "Led 20\" dell",
+          5500,
+          0
+        ],
+        [
+          "Key mouse dell",
+          750,
+          0
+        ],
+        [
+          "Max secure antivirus",
+          400,
+          1
+        ],
+        [
+          "WIFI USB",
+          250,
+          1
+        ],
+        [
+          "Graphic c ard · 1gb",
+          2500,
+          1
+        ]
+      ],
+      "checks": [
+        [
+          "P16",
+          "Rate inferred from the sheet amount."
+        ]
+      ]
+    },
+    {
+      "id": "P33",
+      "name": "Core i3 10th Gen · H510",
+      "group": "Intel",
+      "source": "P22:S33",
+      "alias": "",
+      "items": [
+        [
+          "I3 + fan (10th gen)",
+          10000,
+          1
+        ],
+        [
+          "Mb h510 asus/asrock/msi",
+          5600,
+          1
+        ],
+        [
+          "8gb ram 4 hikvision/crucial",
+          4800,
+          1
+        ],
+        [
+          "Ssd foxin 256gb",
+          3600,
+          1
+        ],
+        [
+          "Cabinet fingures/artis/lapcare",
+          2400,
+          1
+        ],
+        [
+          "Hdd toshiba 500gb",
+          3000,
+          0
+        ],
+        [
+          "Key mouse",
+          400,
+          0
+        ],
+        [
+          "Led frontech 18.5\"",
+          4000,
+          0
+        ],
+        [
+          "Max secure antivirus",
+          300,
+          0
+        ],
+        [
+          "Wifi/antivirus",
+          500,
+          1
+        ],
+        [
+          "Graphic card 1gb",
+          2500,
+          0
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "P48",
+      "name": "Refurbished Acer Core i3 6th Gen",
+      "group": "Refurbished",
+      "source": "P36:S48",
+      "alias": "",
+      "items": [
+        [
+          "I3+ fan (6th gen)",
+          3500,
+          1
+        ],
+        [
+          "BAREBONE",
+          4500,
+          1
+        ],
+        [
+          "8gb ram ddr3",
+          1800,
+          1
+        ],
+        [
+          "Ssd 500gb",
+          2500,
+          1
+        ],
+        [
+          "Cabinet ZEBRONICS",
+          1700,
+          0
+        ],
+        [
+          "Ssd evm 512gb",
+          4000,
+          0
+        ],
+        [
+          "K+m dell",
+          750,
+          1
+        ],
+        [
+          "Max secure antivirus",
+          350,
+          1
+        ],
+        [
+          "WIFI USB",
+          250,
+          1
+        ],
+        [
+          "Led samsung 22\"",
+          7900,
+          1
+        ],
+        [
+          "Ups artis",
+          2200,
+          0
+        ],
+        [
+          "Graphic card 2gb5",
+          4400,
+          0
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "P66",
+      "name": "Core i3 14th Gen · Gigabyte",
+      "group": "Intel",
+      "source": "P54:S66",
+      "alias": "",
+      "items": [
+        [
+          "I3 14TH Procc",
+          13700,
+          1
+        ],
+        [
+          "GIGABYTE 610",
+          6400,
+          1
+        ],
+        [
+          "COOLERMASTER 450WT",
+          3400,
+          1
+        ],
+        [
+          "8GB RAM DDR4 EVM",
+          4800,
+          2
+        ],
+        [
+          "LED DELL 24\" IPS",
+          10900,
+          1
+        ],
+        [
+          "Ssd 500gb NVME CRUCIAL",
+          9600,
+          1
+        ],
+        [
+          "Cabinet fingers",
+          2500,
+          1
+        ],
+        [
+          "KEY MOUSE USB DELL",
+          850,
+          1
+        ],
+        [
+          "WIFI USB DLINK",
+          700,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "P85",
+      "name": "Core i9 14th Gen",
+      "group": "Intel",
+      "source": "P74:S85",
+      "alias": "i9 (14th gen)",
+      "items": [
+        [
+          "CORE I9 14900K",
+          46700,
+          1
+        ],
+        [
+          "MB Z790 AERO G",
+          33500,
+          1
+        ],
+        [
+          "GEN 4 990 PRO SSD SAMSUNG 1TB NVME",
+          10600,
+          1
+        ],
+        [
+          "NON RGB CORSAIR KIT",
+          10500,
+          1
+        ],
+        [
+          "SMPS COOLERMASTER 1250GOLD",
+          20800,
+          1
+        ],
+        [
+          "GRAPHIC CARD 8GB 4060 GIGABYTE",
+          31000,
+          1
+        ],
+        [
+          "CABINET TD500 COOLER MASTER",
+          9200,
+          1
+        ],
+        [
+          "DEEPCOOL",
+          null,
+          1
+        ]
+      ],
+      "checks": [
+        [
+          "P81",
+          "Rate missing in the sheet."
+        ]
+      ]
+    },
+    {
+      "id": "P124",
+      "name": "Refurbished Acer Core i7 6th Gen",
+      "group": "Refurbished",
+      "source": "P112:S124",
+      "alias": "i7 6th ACER",
+      "items": [
+        [
+          "I7 6th",
+          6750,
+          1
+        ],
+        [
+          "BAREBONE",
+          4500,
+          1
+        ],
+        [
+          "8GB RAM DDR4 CRUCIAL",
+          1500,
+          1
+        ],
+        [
+          "SSD 512gb SATA",
+          1950,
+          1
+        ],
+        [
+          "GRAPHIC CARD ZEBRONICS 2gb3",
+          2200,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "P143",
+      "name": "Core i7 13th Gen F",
+      "group": "Intel",
+      "source": "P131:S143",
+      "alias": "i5 12th",
+      "items": [
+        [
+          "I7 13th f procc",
+          35900,
+          1
+        ],
+        [
+          "MB ASUS 610",
+          7800,
+          1
+        ],
+        [
+          "16gb ddr5 corssair 3200",
+          4900,
+          1
+        ],
+        [
+          "Ssd wd 512gb nvme blue",
+          5500,
+          1
+        ],
+        [
+          "Cabinet gaming antec",
+          2600,
+          1
+        ],
+        [
+          "GRAPHIC CARD asus 1650 4gb",
+          12400,
+          1
+        ],
+        [
+          "POWER SUPPLY 450W COOLER MS",
+          3300,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "P165",
+      "name": "Core i7 12th Gen F · RTX 3050",
+      "group": "Intel",
+      "source": "P152:S165",
+      "alias": "i7 12 th",
+      "items": [
+        [
+          "PROCC I7 12TH F",
+          22500,
+          1
+        ],
+        [
+          "MSI/ASUS B760 WIFI D5",
+          11700,
+          1
+        ],
+        [
+          "16GB D5 XPG/GSKILL 6000MHZ",
+          4900,
+          1
+        ],
+        [
+          "SSD 1000GB NVME CRUCIAL",
+          5700,
+          1
+        ],
+        [
+          "CABINET FRONTECH",
+          3000,
+          1
+        ],
+        [
+          "ARTIS VIP GOLD 500WATT",
+          2300,
+          1
+        ],
+        [
+          "GRAPHIC CARD 3050 6GB",
+          17500,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "P182",
+      "name": "Core i7 9th Gen",
+      "group": "Intel",
+      "source": "P170:S182",
+      "alias": "",
+      "items": [
+        [
+          "Procc i7 9 th with fan",
+          11200,
+          1
+        ],
+        [
+          "Mb ZEBRONICS h310",
+          4500,
+          1
+        ],
+        [
+          "8GB DDR 4 HIKVISION",
+          4500,
+          1
+        ],
+        [
+          "HDD 1TB CONSISTANT",
+          5500,
+          1
+        ],
+        [
+          "Cabinet fingers RGB",
+          2500,
+          1
+        ],
+        [
+          "Led LG 19\"",
+          5500,
+          1
+        ],
+        [
+          "Net p",
+          300,
+          1
+        ],
+        [
+          "USB WIFI",
+          200,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "U17",
+      "name": "Ryzen 5 3400G",
+      "group": "Ryzen",
+      "source": "U5:X17",
+      "alias": "",
+      "items": [
+        [
+          "Ryzen 5 3400g",
+          7900,
+          1
+        ],
+        [
+          "Mb msi a520",
+          5100,
+          1
+        ],
+        [
+          "8gb4 evm 3200mhz",
+          4400,
+          2
+        ],
+        [
+          "Ssd acer nvme 512gb",
+          7500,
+          1
+        ],
+        [
+          "Cabinet microatx white",
+          2900,
+          1
+        ],
+        [
+          "Smps coolermaster 450wt",
+          3400,
+          1
+        ],
+        [
+          "Led 22\" zebronics",
+          5400,
+          1
+        ],
+        [
+          "Key mouse gaming white",
+          1400,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "U33",
+      "name": "Ryzen 7 8700F",
+      "group": "Ryzen",
+      "source": "U22:X33",
+      "alias": "",
+      "items": [
+        [
+          "Ryzen 7 8700f",
+          24400,
+          1
+        ],
+        [
+          "Mb gigabyte b650 d5 wifi",
+          10600,
+          1
+        ],
+        [
+          "16gb DDR5 CORSAIR RGB 6000MHZ",
+          21900,
+          1
+        ],
+        [
+          "256GB SSD WD BLUE NVME",
+          5500,
+          1
+        ],
+        [
+          "SMPS COOLERMASTER 750WT",
+          6600,
+          1
+        ],
+        [
+          "Cabinet zebro zebro/ant rgb",
+          3500,
+          1
+        ],
+        [
+          "Gigabyte 8gb 5050",
+          34500,
+          1
+        ],
+        [
+          "2tb hdd toshiba",
+          10100,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "U47",
+      "name": "Core i3 10th Gen · ASUS",
+      "group": "Intel",
+      "source": "U36:X47",
+      "alias": "",
+      "items": [
+        [
+          "I3 + fan (10th gen)",
+          7000,
+          1
+        ],
+        [
+          "Mb h510 asus",
+          6000,
+          1
+        ],
+        [
+          "8gb ram adata",
+          2500,
+          1
+        ],
+        [
+          "SSD 256 ssd",
+          2000,
+          1
+        ],
+        [
+          "Cabinet IBALL",
+          2200,
+          1
+        ],
+        [
+          "Hdd toshiba 1000gb",
+          3000,
+          1
+        ],
+        [
+          "Key mouse dell",
+          750,
+          1
+        ],
+        [
+          "Led dell 20\"",
+          9000,
+          0
+        ],
+        [
+          "Max secure antivirus",
+          350,
+          1
+        ],
+        [
+          "Wifi",
+          250,
+          1
+        ],
+        [
+          "Graphic card 730",
+          4500,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "U66",
+      "name": "Ahuja sound system",
+      "group": "Other",
+      "source": "U54:X66",
+      "alias": "",
+      "items": [
+        [
+          "AMPLIFIER AHUJA 30WATT BT AND USB",
+          6500,
+          1
+        ],
+        [
+          "SPEAKER 6W WHITE",
+          1850,
+          4
+        ],
+        [
+          "CABLE 90 MTR",
+          1800,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "Z17",
+      "name": "Refurbished Dell 4th Gen",
+      "group": "Refurbished",
+      "source": "Z5:AC17",
+      "alias": "",
+      "items": [
+        [
+          "DELL 4TH GEN BAREBONE",
+          4850,
+          1
+        ],
+        [
+          "PROCESSOR i5 4TH GEN",
+          2000,
+          1
+        ],
+        [
+          "8gb ram3",
+          1800,
+          1
+        ],
+        [
+          "SSD 256 sata",
+          4200,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "Z33",
+      "name": "Refurbished HP 4th Gen",
+      "group": "Refurbished",
+      "source": "Z22:AC33",
+      "alias": "",
+      "items": [
+        [
+          "Hp 4th gen barebone",
+          4100,
+          1
+        ],
+        [
+          "Processor i3 4th",
+          2000,
+          1
+        ],
+        [
+          "4gb ram3",
+          1500,
+          1
+        ],
+        [
+          "1 tb hdd toshiba",
+          3100,
+          1
+        ],
+        [
+          "SSD 128 evm",
+          1600,
+          1
+        ],
+        [
+          "Key mouse DELL",
+          750,
+          1
+        ],
+        [
+          "Antivirus",
+          350,
+          1
+        ],
+        [
+          "Wifi usb",
+          250,
+          1
+        ],
+        [
+          "Led 18.5\"",
+          5500,
+          1
+        ],
+        [
+          "Graphic card 1050ti",
+          21000,
+          0
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "Z50",
+      "name": "Microtek inverter & accessories",
+      "group": "Other",
+      "source": "Z39:AC50",
+      "alias": "",
+      "items": [
+        [
+          "Inver Microtek dual batt 1825",
+          8500,
+          1
+        ],
+        [
+          "Batt Exide 200ah Solatublar",
+          18900,
+          2
+        ],
+        [
+          "Wifi",
+          250,
+          1
+        ],
+        [
+          "Key mouse HP",
+          800,
+          1
+        ],
+        [
+          "Antivirus",
+          350,
+          1
+        ],
+        [
+          "LED enter 18.5\"",
+          4500,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "Z67",
+      "name": "Intercom package",
+      "group": "Other",
+      "source": "Z55:AC67",
+      "alias": "",
+      "items": [
+        [
+          "HANDSET C51 CALLER ID",
+          1150,
+          8
+        ],
+        [
+          "CABLE FINOLEX 90MTR",
+          1300,
+          3
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "AE17",
+      "name": "Refurbished Dell 7th Gen",
+      "group": "Refurbished",
+      "source": "AE5:AH17",
+      "alias": "",
+      "items": [
+        [
+          "Dell 7TH GEN BAREBONE",
+          7900,
+          1
+        ],
+        [
+          "PROCESSOR i5 7TH GEN",
+          3200,
+          1
+        ],
+        [
+          "8gb ram4",
+          4700,
+          1
+        ],
+        [
+          "SSD 256GB",
+          3200,
+          1
+        ],
+        [
+          "Key mouse dell",
+          800,
+          1
+        ],
+        [
+          "Antivirus",
+          300,
+          1
+        ],
+        [
+          "Wifi usb",
+          250,
+          1
+        ],
+        [
+          "Led lapcare 19\"",
+          2500,
+          1
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "AE33",
+      "name": "Refurbished Acer 4th Gen",
+      "group": "Refurbished",
+      "source": "AE23:AH33",
+      "alias": "",
+      "items": [
+        [
+          "ACER 4TH GEN BAREBONE",
+          4000,
+          1
+        ],
+        [
+          "PROCESSOR i5 4TH GEN",
+          2200,
+          1
+        ],
+        [
+          "8gb ram3",
+          1700,
+          1
+        ],
+        [
+          "SSD 256GB evm",
+          1600,
+          1
+        ],
+        [
+          "Key mouse dell",
+          750,
+          0
+        ],
+        [
+          "Antivirus",
+          300,
+          0
+        ],
+        [
+          "Wifi usb",
+          250,
+          0
+        ]
+      ],
+      "checks": []
+    },
+    {
+      "id": "AE50",
+      "name": "Refurbished Dell 7th Gen · combo",
+      "group": "Refurbished",
+      "source": "AE38:AH50",
+      "alias": "REFURBISHED DESKTOP",
+      "items": [
+        [
+          "Dell 7TH GEN BAREBONE with proccesor",
+          6800,
+          1
+        ],
+        [
+          "I5 6th",
+          2100,
+          1
+        ],
+        [
+          "8gb ram 256gb ssd evm",
+          3400,
+          1
+        ],
+        [
+          "Ram 8gb4",
+          4600,
+          1
+        ],
+        [
+          "Key mouse dell",
+          800,
+          1
+        ],
+        [
+          "Antivirus",
+          300,
+          1
+        ],
+        [
+          "Wifi usb",
+          200,
+          1
+        ]
+      ],
+      "checks": []
+    }
+  ],
+  "extras": [
+    [
+      "HP 1108 · LASER (BLACK) · PRINT ONLY",
+      12600,
+      1
+    ],
+    [
+      "CANON 6030 · LASER (BLACK) · PRINT ONLY",
+      11400,
+      1
+    ],
+    [
+      "CANON MF 3010 · LASER (BLACK) · PRINT SCAN COPY",
+      15600,
+      1
+    ],
+    [
+      "HP 126A · LASER (BLACK) · PRINT SCAN COPY",
+      17200,
+      1
+    ],
+    [
+      "HP 126NW · LASER (BLACK) · PRINT SCAN COPY WIFI",
+      20200,
+      1
+    ],
+    [
+      "EPSON 3210 · INKJET (COLOUR) · PRINT SCAN COPY",
+      12000,
+      1
+    ],
+    [
+      "EPSON 3250 · INKJET (COLOUR) · PRINT SCAN COPY WIFI",
+      14000,
+      1
+    ],
+    [
+      "CANON 2010 · INKJET (COLOUR) · PRINT SCAN COPY",
+      12000,
+      1
+    ],
+    [
+      "CANON 3010 · INKJET (COLOUR) · PRINT SCAN COPY WIFI",
+      14000,
+      1
+    ],
+    [
+      "HP 525 · INKJET (COLOUR) · PRINT SCAN COPY",
+      12000,
+      1
+    ],
+    [
+      "HP 585 · INKJET (COLOUR) · PRINT SCAN COPY WIFI",
+      14000,
+      1
+    ],
+    [
+      "MICROTEK UPS 3KVA (72V)",
+      32700,
+      1
+    ],
+    [
+      "MICROTEK UPS 1KVA (36V)",
+      19500,
+      1
+    ],
+    [
+      "BATTERY EXIDE 26AH",
+      3500,
+      1
+    ],
+    [
+      "LED SAMSUNG · 24\" BORDERLESS,IPS",
+      13000,
+      1
+    ],
+    [
+      "RAM 4GB CRUCIAL",
+      2000,
+      1
+    ],
+    [
+      "GRAPHIC CARD ASUS · 2GB DDR5",
+      4200,
+      1
+    ],
+    [
+      "max secure antivirus ROTECTOR",
+      350,
+      1
+    ],
+    [
+      "HP DESKTOP S01-PF2889IN — INTEL CORE I3 12TH| 8GB RAM|512GB SSD|INTEL HD| 19.5\" MONITOR|USB KBM| WIN 11+MSO 21",
+      42500,
+      1
+    ],
+    [
+      "HP DESKTOP M01-F2389IN — INTEL CORE I3 12TH| 8GB RAM|512GB SSD|INTEL HD| 19.5\" MONITOR|USB KBM| WIN 11+MSO 21",
+      43000,
+      1
+    ],
+    [
+      "HP DESKTOP S01-PF2369IN — INTEL CORE I5 12TH GEN|8GB RAM|1TB HDD+256GB SSD|INTEL HD| 19.5\" MONITOR|USB KBM| WIN 11+MSO 21",
+      54000,
+      1
+    ],
+    [
+      "HP DESKTOP M01-F2489IN — INTEL CORE I5 12TH GEN|8GB RAM|1TB HDD+256GB SSD|INTEL HD| 19.5\" MONITOR|USB KBM| WIN 11+MSO 21",
+      54000,
+      1
+    ],
+    [
+      "HP DESKTOP M01-F2689IN — INTEL CORE I5 12TH| 8GB RAM|512GB SSD|INTEL HD| 19.5\" MONITOR|USB KBM| WIN 11+MSO 21",
+      53500,
+      1
+    ],
+    [
+      "DELL DESKTOP VOSTRO — INTEL CORE I3 12TH GEN|8 GB RAM| 512 GB SSD|INTEL HD| 19.5\" MONITOR|USB KBM| WIN 11+MSO",
+      45000,
+      1
+    ],
+    [
+      "PRINTER EPSON TMT82",
+      11600,
+      1
+    ],
+    [
+      "BARCODE SCANNER 2D HONNEYWELL HF680",
+      8900,
+      1
+    ],
+    [
+      "LAPTOP DELL INSPIRION · I3 12THGEN, 8GB RAM, 512GB SSD, 15.6\" W11+MSOFFICE · BAG, SCREEN GUARD,KEY GAURD",
+      36500,
+      1
+    ],
+    [
+      "HP G10 LAPTOP · RYZEN 3, 8GB RAM, 512GB SSD, 15.6\" · SCREEN GUARD,KEY GAURD",
+      26500,
+      1
+    ],
+    [
+      "ACER LAPTOP · RYZEN 3, 8GB RAM, 512GB SSD, 14\", WIN 11 · SCREEN GUARD,KEY GAURD",
+      25500,
+      1
+    ],
+    [
+      "LAPTOP DELL INSPIRION · I5 12THGEN, 8GB RAM, 512GB SSD, 15.6\" W11+MSOFFICE · BAG, SCREEN GUARD,KEY GAURD",
+      48500,
+      1
+    ],
+    [
+      "LAPTOP HP FD0070TU · I5 12THGEN, 8GB RAM, 512GB SSD, 15.6\" W11+MSOFFICE · BAG, SCREEN GUARD,KEY GAURD",
+      48000,
+      1
+    ],
+    [
+      "HP LAPTOP · I5 7TH GEN 8GB RAM 256GB SSD 14\" · 1 YEAR WARANTEE",
+      20500,
+      1
+    ],
+    [
+      "DELL LAPTOP · I5 7TH GEN 8GB RAM 256GB SSD 14\" · 1 YEAR WARANTEE",
+      20500,
+      1
+    ],
+    [
+      "HP DESKTOP S01-PF3077IN — INTEL CORE I3 13TH GEN|8GB RAM|512GB SSD|INTEL HD| 19.5\" MONITOR|USB KBM| WIN 11+MSO 24| 3 YEAR",
+      42000,
+      1
+    ],
+    [
+      "HP DESKTOP S01-PF2123IN — INTEL CORE I5 12TH| 8GB RAM|512GB SSD|INTEL HD| 19.5\" MONITOR|USB KBM|WIN 11+MSO| 3 YEAR *",
+      53000,
+      1
+    ]
+  ],
+  "original": {
+    "cats": [
+      {
+        "id": "cpu",
+        "name": "Processor",
+        "icon": "🧠",
+        "page": "build",
+        "req": 1,
+        "hint": "The brain of your PC. Pick this first — we will only suggest boards that fit."
+      },
+      {
+        "id": "mb",
+        "name": "Motherboard",
+        "icon": "🔌",
+        "page": "build",
+        "req": 1,
+        "hint": "Must match your processor. Boards that do not fit are greyed out."
+      },
+      {
+        "id": "ram",
+        "name": "Memory (RAM)",
+        "icon": "💾",
+        "page": "build",
+        "req": 1,
+        "multi": 1,
+        "qty": 1,
+        "max": 4,
+        "hint": "Use + to add more sticks. Type (DDR3 / DDR4 / DDR5) must match the board."
+      },
+      {
+        "id": "storage",
+        "name": "Storage",
+        "icon": "💽",
+        "page": "build",
+        "req": 1,
+        "multi": 1,
+        "qty": 1,
+        "max": 4,
+        "hint": "SSD makes the PC much faster. You can add more than one drive."
+      },
+      {
+        "id": "gpu",
+        "name": "Graphics Card",
+        "icon": "🎮",
+        "page": "build",
+        "hint": "Needed for gaming / editing, or when the processor has no built-in graphics. Otherwise optional."
+      },
+      {
+        "id": "case",
+        "name": "Cabinet",
+        "icon": "🖥️",
+        "page": "build",
+        "req": 1,
+        "hint": "Some cabinets already include an SMPS."
+      },
+      {
+        "id": "psu",
+        "name": "Power Supply",
+        "icon": "⚡",
+        "page": "build",
+        "req": 1,
+        "hint": "Skip this if your cabinet already includes an SMPS."
+      },
+      {
+        "id": "cooler",
+        "name": "CPU Cooler",
+        "icon": "❄️",
+        "page": "build",
+        "hint": "Optional upgrade. Required if your processor comes without a cooler."
+      },
+      {
+        "id": "monitor",
+        "name": "Monitor",
+        "icon": "🖵",
+        "page": "build",
+        "hint": "Skip if you already have one."
+      },
+      {
+        "id": "kbm",
+        "name": "Keyboard & Mouse",
+        "icon": "⌨️",
+        "page": "build"
+      },
+      {
+        "id": "extra",
+        "name": "Extras",
+        "icon": "➕",
+        "page": "build",
+        "multi": 1,
+        "qty": 1,
+        "max": 10,
+        "hint": "WiFi, antivirus, Windows, UPS and more."
+      }
+    ],
+    "items": [
+      {
+        "id": "c2d",
+        "cat": "cpu",
+        "name": "Core 2 Duo + Fan",
+        "desc": "Very basic · typing & billing",
+        "price": 600,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA775",
+        "grp": "Old Gen (Core 2 – 4th)",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i5_2",
+        "cat": "cpu",
+        "name": "Intel Core i5 2nd Gen + Fan",
+        "desc": "Basic office work",
+        "price": 1500,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1155",
+        "grp": "Old Gen (Core 2 – 4th)",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i3_4",
+        "cat": "cpu",
+        "name": "Intel Core i3 4th Gen + Fan",
+        "desc": "Entry level",
+        "price": 1000,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1150",
+        "grp": "Old Gen (Core 2 – 4th)",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i5_4",
+        "cat": "cpu",
+        "name": "Intel Core i5 4th Gen + Fan",
+        "desc": "Office & browsing",
+        "price": 2600,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1150",
+        "grp": "Old Gen (Core 2 – 4th)",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i7_4",
+        "cat": "cpu",
+        "name": "Intel Core i7 4th Gen + Fan",
+        "desc": "Budget multitasking",
+        "price": 3500,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1150",
+        "grp": "Old Gen (Core 2 – 4th)",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i3_6",
+        "cat": "cpu",
+        "name": "Intel Core i3 6th Gen + Fan",
+        "desc": "Office & browsing",
+        "price": 3500,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1151",
+        "grp": "6th – 9th Gen",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i3_7",
+        "cat": "cpu",
+        "name": "Intel Core i3 7th Gen + Fan",
+        "desc": "Office & browsing",
+        "price": 1500,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1151",
+        "grp": "6th – 9th Gen",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i5_6",
+        "cat": "cpu",
+        "name": "Intel Core i5 6th Gen + Fan",
+        "desc": "Home & office",
+        "price": 2400,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1151",
+        "grp": "6th – 9th Gen",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i5_7",
+        "cat": "cpu",
+        "name": "Intel Core i5 7th Gen + Fan",
+        "desc": "Home & office",
+        "price": 2600,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1151",
+        "grp": "6th – 9th Gen",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i5_8",
+        "cat": "cpu",
+        "name": "Intel Core i5 8th Gen + Fan",
+        "desc": "Smooth multitasking",
+        "price": 5400,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1151 v2",
+        "grp": "6th – 9th Gen",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i3_9",
+        "cat": "cpu",
+        "name": "Intel Core i3 9th Gen + Fan",
+        "desc": "Office & browsing",
+        "price": 7000,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1151 v2",
+        "grp": "6th – 9th Gen",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i5_9",
+        "cat": "cpu",
+        "name": "Intel Core i5 9th Gen + Fan",
+        "desc": "Multitasking",
+        "price": 6500,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1151 v2",
+        "grp": "6th – 9th Gen",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i7_9",
+        "cat": "cpu",
+        "name": "Intel Core i7 9th Gen + Fan",
+        "desc": "Heavy multitasking",
+        "price": 11200,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1151 v2",
+        "grp": "6th – 9th Gen",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i3_10",
+        "cat": "cpu",
+        "name": "Intel Core i3 10th Gen",
+        "desc": "Office & browsing",
+        "price": 7900,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1200",
+        "grp": "10th – 11th Gen",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i5_10",
+        "cat": "cpu",
+        "name": "Intel Core i5 10th Gen + Fan",
+        "desc": "Great value all-rounder",
+        "price": 10500,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1200",
+        "grp": "10th – 11th Gen",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i5_11",
+        "cat": "cpu",
+        "name": "Intel Core i5 11th Gen",
+        "desc": "Fast all-rounder",
+        "price": 12200,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1200",
+        "grp": "10th – 11th Gen",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i3_14",
+        "cat": "cpu",
+        "name": "Intel Core i3 14th Gen",
+        "desc": "Modern office PC",
+        "price": 13700,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "grp": "12th – 14th Gen",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i5_12f",
+        "cat": "cpu",
+        "name": "Intel Core i5 12th Gen F",
+        "desc": "Needs graphics card",
+        "price": 14500,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "grp": "12th – 14th Gen",
+        "fan": 1,
+        "igpu": 0
+      },
+      {
+        "id": "i5_12",
+        "cat": "cpu",
+        "name": "Intel Core i5 12th Gen + Fan",
+        "desc": "Best seller · built-in graphics",
+        "price": 15600,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "grp": "12th – 14th Gen",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i5_12400",
+        "cat": "cpu",
+        "name": "Intel Core i5 12400",
+        "desc": "Home, office, light editing",
+        "price": 17500,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "grp": "12th – 14th Gen",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "i5_14f",
+        "cat": "cpu",
+        "name": "Intel Core i5 14th Gen F",
+        "desc": "Gaming & editing · needs graphics card",
+        "price": 16900,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "grp": "12th – 14th Gen",
+        "fan": 1,
+        "igpu": 0
+      },
+      {
+        "id": "i7_12f",
+        "cat": "cpu",
+        "name": "Intel Core i7 12th Gen F",
+        "desc": "Editing & heavy work · needs graphics card",
+        "price": 22500,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "grp": "12th – 14th Gen",
+        "fan": 1,
+        "igpu": 0
+      },
+      {
+        "id": "i7_12k",
+        "cat": "cpu",
+        "name": "Intel Core i7 12700K (no fan)",
+        "desc": "Unlocked · needs a cooler",
+        "price": 30500,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "grp": "12th – 14th Gen",
+        "fan": 0,
+        "igpu": 1
+      },
+      {
+        "id": "i7_13f",
+        "cat": "cpu",
+        "name": "Intel Core i7 13th Gen F",
+        "desc": "High performance · needs graphics card",
+        "price": 35900,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "grp": "12th – 14th Gen",
+        "fan": 1,
+        "igpu": 0
+      },
+      {
+        "id": "i7_14f",
+        "cat": "cpu",
+        "name": "Intel Core i7 14th Gen F",
+        "desc": "High performance · needs graphics card",
+        "price": 32900,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "grp": "12th – 14th Gen",
+        "fan": 1,
+        "igpu": 0
+      },
+      {
+        "id": "i7_14kf",
+        "cat": "cpu",
+        "name": "Intel Core i7 14700KF (no fan)",
+        "desc": "Unlocked · needs cooler & graphics card",
+        "price": 28500,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "grp": "12th – 14th Gen",
+        "fan": 0,
+        "igpu": 0
+      },
+      {
+        "id": "i9_14k",
+        "cat": "cpu",
+        "name": "Intel Core i9 14900K (no fan)",
+        "desc": "Flagship · needs a good cooler",
+        "price": 46700,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "grp": "12th – 14th Gen",
+        "fan": 0,
+        "igpu": 1
+      },
+      {
+        "id": "u5_245k",
+        "cat": "cpu",
+        "name": "Intel Core Ultra 5 245K (no fan)",
+        "desc": "Latest generation",
+        "price": 22100,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1851",
+        "grp": "Core Ultra",
+        "fan": 0,
+        "igpu": 1
+      },
+      {
+        "id": "u9_285k",
+        "cat": "cpu",
+        "name": "Intel Core Ultra 9 285K (no fan)",
+        "desc": "Latest flagship",
+        "price": 56500,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1851",
+        "grp": "Core Ultra",
+        "fan": 0,
+        "igpu": 1
+      },
+      {
+        "id": "r3400g",
+        "cat": "cpu",
+        "name": "AMD Ryzen 5 3400G",
+        "desc": "Built-in Vega graphics",
+        "price": 7900,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM4",
+        "grp": "Ryzen AM4",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "r4500",
+        "cat": "cpu",
+        "name": "AMD Ryzen 5 4500",
+        "desc": "Needs graphics card",
+        "price": 8900,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM4",
+        "grp": "Ryzen AM4",
+        "fan": 1,
+        "igpu": 0
+      },
+      {
+        "id": "r5500",
+        "cat": "cpu",
+        "name": "AMD Ryzen 5 5500",
+        "desc": "Needs graphics card",
+        "price": 9800,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM4",
+        "grp": "Ryzen AM4",
+        "fan": 1,
+        "igpu": 0
+      },
+      {
+        "id": "r5500gt",
+        "cat": "cpu",
+        "name": "AMD Ryzen 5 5500GT",
+        "desc": "Built-in graphics",
+        "price": 17000,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM4",
+        "grp": "Ryzen AM4",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "r5600g",
+        "cat": "cpu",
+        "name": "AMD Ryzen 5 5600G",
+        "desc": "Built-in graphics · great value",
+        "price": 13000,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM4",
+        "grp": "Ryzen AM4",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "r5600gt",
+        "cat": "cpu",
+        "name": "AMD Ryzen 5 5600GT",
+        "desc": "Built-in graphics",
+        "price": 16900,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM4",
+        "grp": "Ryzen AM4",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "r7_5700g",
+        "cat": "cpu",
+        "name": "AMD Ryzen 7 5700G",
+        "desc": "8 core with built-in graphics",
+        "price": 21600,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM4",
+        "grp": "Ryzen AM4",
+        "fan": 1,
+        "igpu": 1
+      },
+      {
+        "id": "r7_5700x",
+        "cat": "cpu",
+        "name": "AMD Ryzen 7 5700X",
+        "desc": "8 core · needs graphics card",
+        "price": 17200,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM4",
+        "grp": "Ryzen AM4",
+        "fan": 1,
+        "igpu": 0
+      },
+      {
+        "id": "r7_7700x",
+        "cat": "cpu",
+        "name": "AMD Ryzen 7 7700X (no fan)",
+        "desc": "Latest AM5 · needs a cooler",
+        "price": 28200,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM5",
+        "grp": "Ryzen AM5",
+        "fan": 0,
+        "igpu": 1
+      },
+      {
+        "id": "r7_8700f",
+        "cat": "cpu",
+        "name": "AMD Ryzen 7 8700F",
+        "desc": "Needs graphics card",
+        "price": 24400,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM5",
+        "grp": "Ryzen AM5",
+        "fan": 1,
+        "igpu": 0
+      },
+      {
+        "id": "m_h41",
+        "cat": "mb",
+        "name": "Zebronics H41 (DDR3)",
+        "desc": "",
+        "price": 2100,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA775",
+        "ram": "DDR3",
+        "slots": 2,
+        "grp": "LGA775"
+      },
+      {
+        "id": "m_h61",
+        "cat": "mb",
+        "name": "H61 Motherboard (DDR3)",
+        "desc": "",
+        "price": 2000,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1155",
+        "ram": "DDR3",
+        "slots": 2,
+        "grp": "LGA1155"
+      },
+      {
+        "id": "m_h81",
+        "cat": "mb",
+        "name": "Zebronics H81 (DDR3)",
+        "desc": "",
+        "price": 2700,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1150",
+        "ram": "DDR3",
+        "slots": 2,
+        "grp": "LGA1150"
+      },
+      {
+        "id": "m_h81b",
+        "cat": "mb",
+        "name": "Intex / Lapcare H81 (DDR3)",
+        "desc": "",
+        "price": 2900,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1150",
+        "ram": "DDR3",
+        "slots": 2,
+        "grp": "LGA1150"
+      },
+      {
+        "id": "m_h110d3",
+        "cat": "mb",
+        "name": "Zebronics H110 (DDR3)",
+        "desc": "",
+        "price": 4700,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1151",
+        "ram": "DDR3",
+        "slots": 2,
+        "grp": "LGA1151"
+      },
+      {
+        "id": "m_h110",
+        "cat": "mb",
+        "name": "Zebronics H110 (DDR4)",
+        "desc": "",
+        "price": 5100,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1151",
+        "ram": "DDR4",
+        "slots": 2,
+        "grp": "LGA1151"
+      },
+      {
+        "id": "m_z310",
+        "cat": "mb",
+        "name": "Zebronics Z310 (DDR4)",
+        "desc": "6th / 7th gen",
+        "price": 4900,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1151",
+        "ram": "DDR4",
+        "slots": 2,
+        "grp": "LGA1151"
+      },
+      {
+        "id": "m_h310",
+        "cat": "mb",
+        "name": "Zebronics H310 (DDR4)",
+        "desc": "8th / 9th gen",
+        "price": 5100,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1151 v2",
+        "ram": "DDR4",
+        "slots": 2,
+        "grp": "LGA1151 v2"
+      },
+      {
+        "id": "m_h370",
+        "cat": "mb",
+        "name": "ASRock H370 (DDR4)",
+        "desc": "8th / 9th gen",
+        "price": 5500,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1151 v2",
+        "ram": "DDR4",
+        "slots": 2,
+        "grp": "LGA1151 v2"
+      },
+      {
+        "id": "m_h410a",
+        "cat": "mb",
+        "name": "ASRock H410 (DDR4)",
+        "desc": "",
+        "price": 5000,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1200",
+        "ram": "DDR4",
+        "slots": 2,
+        "grp": "LGA1200"
+      },
+      {
+        "id": "m_h410",
+        "cat": "mb",
+        "name": "MSI H410 (DDR4)",
+        "desc": "",
+        "price": 6900,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1200",
+        "ram": "DDR4",
+        "slots": 2,
+        "grp": "LGA1200"
+      },
+      {
+        "id": "m_h510",
+        "cat": "mb",
+        "name": "ASUS H510 (DDR4)",
+        "desc": "",
+        "price": 6000,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1200",
+        "ram": "DDR4",
+        "slots": 2,
+        "grp": "LGA1200"
+      },
+      {
+        "id": "m_h610",
+        "cat": "mb",
+        "name": "ASUS H610 (DDR4)",
+        "desc": "",
+        "price": 6500,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "ram": "DDR4",
+        "slots": 2,
+        "grp": "LGA1700"
+      },
+      {
+        "id": "m_h610g",
+        "cat": "mb",
+        "name": "Gigabyte H610 (DDR4)",
+        "desc": "",
+        "price": 6400,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "ram": "DDR4",
+        "slots": 2,
+        "grp": "LGA1700"
+      },
+      {
+        "id": "m_b760d4",
+        "cat": "mb",
+        "name": "MSI B760 (DDR4)",
+        "desc": "",
+        "price": 8400,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "ram": "DDR4",
+        "slots": 2,
+        "grp": "LGA1700"
+      },
+      {
+        "id": "m_b760gd4",
+        "cat": "mb",
+        "name": "Gigabyte B760M Prime (DDR4)",
+        "desc": "",
+        "price": 9300,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "ram": "DDR4",
+        "slots": 2,
+        "grp": "LGA1700"
+      },
+      {
+        "id": "m_b760ad4",
+        "cat": "mb",
+        "name": "ASUS B760M (DDR4)",
+        "desc": "",
+        "price": 11300,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "ram": "DDR4",
+        "slots": 2,
+        "grp": "LGA1700"
+      },
+      {
+        "id": "m_b760d5",
+        "cat": "mb",
+        "name": "ASUS B760 WiFi (DDR5)",
+        "desc": "WiFi · 2 RAM slots",
+        "price": 11700,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "ram": "DDR5",
+        "slots": 2,
+        "grp": "LGA1700"
+      },
+      {
+        "id": "m_b760msi5",
+        "cat": "mb",
+        "name": "MSI B760 WiFi (DDR5)",
+        "desc": "WiFi · 4 RAM slots",
+        "price": 15300,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "ram": "DDR5",
+        "slots": 4,
+        "grp": "LGA1700"
+      },
+      {
+        "id": "m_b790",
+        "cat": "mb",
+        "name": "Gigabyte B790M WiFi (DDR5)",
+        "desc": "WiFi",
+        "price": 19900,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "ram": "DDR5",
+        "slots": 4,
+        "grp": "LGA1700"
+      },
+      {
+        "id": "m_790m",
+        "cat": "mb",
+        "name": "ASUS 790-M Plus (DDR4)",
+        "desc": "",
+        "price": 20900,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "ram": "DDR4",
+        "slots": 4,
+        "grp": "LGA1700"
+      },
+      {
+        "id": "m_z790",
+        "cat": "mb",
+        "name": "Gigabyte Z790 Aero G (DDR5)",
+        "desc": "Premium · overclocking",
+        "price": 33500,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1700",
+        "ram": "DDR5",
+        "slots": 4,
+        "grp": "LGA1700"
+      },
+      {
+        "id": "m_giga1851",
+        "cat": "mb",
+        "name": "Gigabyte Gaming WiFi (DDR5)",
+        "desc": "For Core Ultra",
+        "price": 15100,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1851",
+        "ram": "DDR5",
+        "slots": 2,
+        "grp": "LGA1851"
+      },
+      {
+        "id": "m_b890",
+        "cat": "mb",
+        "name": "ASUS Prime B890 WiFi (DDR5)",
+        "desc": "For Core Ultra",
+        "price": 28500,
+        "on": 1,
+        "stock": 1,
+        "socket": "LGA1851",
+        "ram": "DDR5",
+        "slots": 4,
+        "grp": "LGA1851"
+      },
+      {
+        "id": "m_a520",
+        "cat": "mb",
+        "name": "MSI A520 (DDR4)",
+        "desc": "",
+        "price": 5100,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM4",
+        "ram": "DDR4",
+        "slots": 2,
+        "grp": "AM4"
+      },
+      {
+        "id": "m_a520a",
+        "cat": "mb",
+        "name": "ASUS A520 (DDR4)",
+        "desc": "",
+        "price": 5600,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM4",
+        "ram": "DDR4",
+        "slots": 2,
+        "grp": "AM4"
+      },
+      {
+        "id": "m_b450",
+        "cat": "mb",
+        "name": "MSI B450 (DDR4)",
+        "desc": "",
+        "price": 6400,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM4",
+        "ram": "DDR4",
+        "slots": 2,
+        "grp": "AM4"
+      },
+      {
+        "id": "m_b550",
+        "cat": "mb",
+        "name": "MSI B550 (DDR4)",
+        "desc": "2 RAM slots",
+        "price": 6600,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM4",
+        "ram": "DDR4",
+        "slots": 2,
+        "grp": "AM4"
+      },
+      {
+        "id": "m_b550w",
+        "cat": "mb",
+        "name": "MSI B550 WiFi (DDR4)",
+        "desc": "WiFi",
+        "price": 10500,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM4",
+        "ram": "DDR4",
+        "slots": 4,
+        "grp": "AM4"
+      },
+      {
+        "id": "m_b650",
+        "cat": "mb",
+        "name": "Gigabyte B650 WiFi (DDR5)",
+        "desc": "WiFi",
+        "price": 10600,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM5",
+        "ram": "DDR5",
+        "slots": 2,
+        "grp": "AM5"
+      },
+      {
+        "id": "m_x850",
+        "cat": "mb",
+        "name": "Gigabyte X850 Gaming Plus WiFi (DDR5)",
+        "desc": "Premium",
+        "price": 16900,
+        "on": 1,
+        "stock": 1,
+        "socket": "AM5",
+        "ram": "DDR5",
+        "slots": 4,
+        "grp": "AM5"
+      },
+      {
+        "id": "ram_d3_4",
+        "cat": "ram",
+        "name": "4GB DDR3 RAM",
+        "desc": "",
+        "price": 1250,
+        "on": 1,
+        "stock": 1,
+        "ram": "DDR3",
+        "grp": "DDR3"
+      },
+      {
+        "id": "ram_d3_8",
+        "cat": "ram",
+        "name": "8GB DDR3 RAM",
+        "desc": "",
+        "price": 2000,
+        "on": 1,
+        "stock": 1,
+        "ram": "DDR3",
+        "grp": "DDR3"
+      },
+      {
+        "id": "ram_d4_8",
+        "cat": "ram",
+        "name": "8GB DDR4 3200MHz (EVM)",
+        "desc": "",
+        "price": 4600,
+        "on": 1,
+        "stock": 1,
+        "ram": "DDR4",
+        "grp": "DDR4"
+      },
+      {
+        "id": "ram_d4_8h",
+        "cat": "ram",
+        "name": "8GB DDR4 3200MHz (Hikvision / Crucial)",
+        "desc": "",
+        "price": 4800,
+        "on": 1,
+        "stock": 1,
+        "ram": "DDR4",
+        "grp": "DDR4"
+      },
+      {
+        "id": "ram_d4_16",
+        "cat": "ram",
+        "name": "16GB DDR4 3200MHz (EVM)",
+        "desc": "",
+        "price": 7600,
+        "on": 1,
+        "stock": 1,
+        "ram": "DDR4",
+        "grp": "DDR4"
+      },
+      {
+        "id": "ram_d4_16x",
+        "cat": "ram",
+        "name": "16GB DDR4 3200MHz (XPG / Corsair)",
+        "desc": "",
+        "price": 10600,
+        "on": 1,
+        "stock": 1,
+        "ram": "DDR4",
+        "grp": "DDR4"
+      },
+      {
+        "id": "ram_d5_16c",
+        "cat": "ram",
+        "name": "16GB DDR5 5200MHz Crucial",
+        "desc": "",
+        "price": 26500,
+        "on": 1,
+        "stock": 1,
+        "ram": "DDR5",
+        "grp": "DDR5"
+      },
+      {
+        "id": "ram_d5_16k",
+        "cat": "ram",
+        "name": "16GB DDR5 6000MHz Corsair",
+        "desc": "",
+        "price": 19200,
+        "on": 1,
+        "stock": 1,
+        "ram": "DDR5",
+        "grp": "DDR5"
+      },
+      {
+        "id": "ram_d5_16r",
+        "cat": "ram",
+        "name": "16GB DDR5 6000MHz Corsair RGB",
+        "desc": "",
+        "price": 21900,
+        "on": 1,
+        "stock": 1,
+        "ram": "DDR5",
+        "grp": "DDR5"
+      },
+      {
+        "id": "s_128",
+        "cat": "storage",
+        "name": "128GB SATA SSD",
+        "desc": "",
+        "price": 1600,
+        "on": 1,
+        "stock": 1,
+        "grp": "SATA SSD"
+      },
+      {
+        "id": "s_256",
+        "cat": "storage",
+        "name": "256GB SATA SSD",
+        "desc": "",
+        "price": 3500,
+        "on": 1,
+        "stock": 1,
+        "grp": "SATA SSD"
+      },
+      {
+        "id": "s_500",
+        "cat": "storage",
+        "name": "500GB SATA SSD (PNY)",
+        "desc": "",
+        "price": 6000,
+        "on": 1,
+        "stock": 1,
+        "grp": "SATA SSD"
+      },
+      {
+        "id": "s_512",
+        "cat": "storage",
+        "name": "512GB SATA SSD (Colorful)",
+        "desc": "",
+        "price": 6200,
+        "on": 1,
+        "stock": 1,
+        "grp": "SATA SSD"
+      },
+      {
+        "id": "n_256",
+        "cat": "storage",
+        "name": "256GB NVMe SSD (EVM)",
+        "desc": "Very fast",
+        "price": 4900,
+        "on": 1,
+        "stock": 1,
+        "grp": "NVMe SSD"
+      },
+      {
+        "id": "n_512",
+        "cat": "storage",
+        "name": "512GB NVMe SSD (Acer)",
+        "desc": "Very fast",
+        "price": 7500,
+        "on": 1,
+        "stock": 1,
+        "grp": "NVMe SSD"
+      },
+      {
+        "id": "n_500g",
+        "cat": "storage",
+        "name": "500GB NVMe SSD (Gigabyte)",
+        "desc": "Very fast",
+        "price": 6100,
+        "on": 1,
+        "stock": 1,
+        "grp": "NVMe SSD"
+      },
+      {
+        "id": "n_wd256",
+        "cat": "storage",
+        "name": "256GB NVMe SSD WD Blue",
+        "desc": "Very fast",
+        "price": 5500,
+        "on": 1,
+        "stock": 1,
+        "grp": "NVMe SSD"
+      },
+      {
+        "id": "n_1tb_e100",
+        "cat": "storage",
+        "name": "1TB NVMe Gen4 Crucial E100",
+        "desc": "Fastest",
+        "price": 11000,
+        "on": 1,
+        "stock": 1,
+        "grp": "NVMe SSD"
+      },
+      {
+        "id": "n_1tb_990",
+        "cat": "storage",
+        "name": "1TB NVMe Samsung 990 Pro",
+        "desc": "Fastest",
+        "price": 10600,
+        "on": 1,
+        "stock": 1,
+        "grp": "NVMe SSD"
+      },
+      {
+        "id": "n_1tb_wd",
+        "cat": "storage",
+        "name": "1TB NVMe WD Blue",
+        "desc": "Very fast",
+        "price": 16900,
+        "on": 1,
+        "stock": 1,
+        "grp": "NVMe SSD"
+      },
+      {
+        "id": "h_500",
+        "cat": "storage",
+        "name": "500GB HDD",
+        "desc": "",
+        "price": 1300,
+        "on": 1,
+        "stock": 1,
+        "grp": "HDD"
+      },
+      {
+        "id": "h_1t",
+        "cat": "storage",
+        "name": "1TB HDD (Toshiba)",
+        "desc": "",
+        "price": 3100,
+        "on": 1,
+        "stock": 1,
+        "grp": "HDD"
+      },
+      {
+        "id": "h_2t",
+        "cat": "storage",
+        "name": "2TB HDD (WD / Toshiba)",
+        "desc": "",
+        "price": 8700,
+        "on": 1,
+        "stock": 1,
+        "grp": "HDD"
+      },
+      {
+        "id": "g_1gb",
+        "cat": "gpu",
+        "name": "1GB Graphics Card",
+        "desc": "Basic display",
+        "price": 2500,
+        "on": 1,
+        "stock": 1,
+        "watt": 300,
+        "grp": "Basic"
+      },
+      {
+        "id": "g_2gb",
+        "cat": "gpu",
+        "name": "2GB DDR5 Graphics Card (Asus)",
+        "desc": "Basic display",
+        "price": 4200,
+        "on": 1,
+        "stock": 1,
+        "watt": 300,
+        "grp": "Basic"
+      },
+      {
+        "id": "g_730",
+        "cat": "gpu",
+        "name": "GT 730 4GB (Zebronics)",
+        "desc": "Basic display",
+        "price": 3400,
+        "on": 1,
+        "stock": 1,
+        "watt": 300,
+        "grp": "Basic"
+      },
+      {
+        "id": "g_rx550",
+        "cat": "gpu",
+        "name": "RX 550 4GB (ASRock)",
+        "desc": "Light games",
+        "price": 7500,
+        "on": 1,
+        "stock": 1,
+        "watt": 350,
+        "grp": "Entry"
+      },
+      {
+        "id": "g_1050ti",
+        "cat": "gpu",
+        "name": "GTX 1050 Ti 4GB",
+        "desc": "Light games",
+        "price": 14300,
+        "on": 1,
+        "stock": 1,
+        "watt": 350,
+        "grp": "Entry"
+      },
+      {
+        "id": "g_1650",
+        "cat": "gpu",
+        "name": "GTX 1650 4GB (Asus)",
+        "desc": "1080p esports",
+        "price": 12400,
+        "on": 1,
+        "stock": 1,
+        "watt": 350,
+        "grp": "Entry"
+      },
+      {
+        "id": "g_3050",
+        "cat": "gpu",
+        "name": "RTX 3050 6GB",
+        "desc": "1080p gaming",
+        "price": 16900,
+        "on": 1,
+        "stock": 1,
+        "watt": 450,
+        "grp": "Gaming"
+      },
+      {
+        "id": "g_6500xt",
+        "cat": "gpu",
+        "name": "RX 6500 XT 4GB (Gigabyte)",
+        "desc": "1080p esports",
+        "price": 17900,
+        "on": 1,
+        "stock": 1,
+        "watt": 400,
+        "grp": "Gaming"
+      },
+      {
+        "id": "g_6600",
+        "cat": "gpu",
+        "name": "RX 6600 8GB",
+        "desc": "1080p high settings",
+        "price": 27100,
+        "on": 1,
+        "stock": 1,
+        "watt": 450,
+        "grp": "Gaming"
+      },
+      {
+        "id": "g_4060",
+        "cat": "gpu",
+        "name": "RTX 4060 8GB (Gigabyte)",
+        "desc": "1080p / 1440p gaming",
+        "price": 28750,
+        "on": 1,
+        "stock": 1,
+        "watt": 550,
+        "grp": "Gaming"
+      },
+      {
+        "id": "g_5050",
+        "cat": "gpu",
+        "name": "RTX 5050 8GB (Gigabyte)",
+        "desc": "1080p gaming",
+        "price": 34500,
+        "on": 1,
+        "stock": 1,
+        "watt": 450,
+        "grp": "Gaming"
+      },
+      {
+        "id": "g_5060",
+        "cat": "gpu",
+        "name": "RTX 5060 8GB (MSI)",
+        "desc": "1080p / 1440p gaming",
+        "price": 35700,
+        "on": 1,
+        "stock": 1,
+        "watt": 550,
+        "grp": "Gaming"
+      },
+      {
+        "id": "g_4060ti",
+        "cat": "gpu",
+        "name": "RTX 4060 Ti 16GB (MSI)",
+        "desc": "1440p gaming & editing",
+        "price": 53500,
+        "on": 1,
+        "stock": 1,
+        "watt": 550,
+        "grp": "High-end"
+      },
+      {
+        "id": "g_5070",
+        "cat": "gpu",
+        "name": "RTX 5070 12GB (Gigabyte OC)",
+        "desc": "1440p / 4K gaming",
+        "price": 72500,
+        "on": 1,
+        "stock": 1,
+        "watt": 650,
+        "grp": "High-end"
+      },
+      {
+        "id": "g_5060ti",
+        "cat": "gpu",
+        "name": "RTX 5060 Ti 16GB (Gigabyte)",
+        "desc": "1440p gaming & editing",
+        "price": 97000,
+        "on": 1,
+        "stock": 1,
+        "watt": 600,
+        "grp": "High-end"
+      },
+      {
+        "id": "cs_zeb_smps",
+        "cat": "case",
+        "name": "Zebronics Cabinet + SMPS (Otek)",
+        "desc": "Basic",
+        "price": 1800,
+        "on": 1,
+        "stock": 1,
+        "incPsu": 350
+      },
+      {
+        "id": "cs_zeb",
+        "cat": "case",
+        "name": "Zebronics Cabinet (without SMPS)",
+        "desc": "Basic",
+        "price": 1500,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "cs_fing",
+        "cat": "case",
+        "name": "Cabinet + SMPS (Fingers / Artis)",
+        "desc": "Standard",
+        "price": 2500,
+        "on": 1,
+        "stock": 1,
+        "incPsu": 450
+      },
+      {
+        "id": "cs_white_smps",
+        "cat": "case",
+        "name": "White Cabinet + SMPS",
+        "desc": "Standard",
+        "price": 3100,
+        "on": 1,
+        "stock": 1,
+        "incPsu": 450
+      },
+      {
+        "id": "cs_rgb500",
+        "cat": "case",
+        "name": "RGB Cabinet + 500W SMPS",
+        "desc": "RGB fans",
+        "price": 4500,
+        "on": 1,
+        "stock": 1,
+        "incPsu": 500
+      },
+      {
+        "id": "cs_ant",
+        "cat": "case",
+        "name": "Ant Esports Gaming Cabinet",
+        "desc": "Gaming · without SMPS",
+        "price": 3500,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "cs_msi",
+        "cat": "case",
+        "name": "MSI 3 RGB Fan Cabinet",
+        "desc": "Gaming · without SMPS",
+        "price": 3700,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "cs_antec",
+        "cat": "case",
+        "name": "Antec Elite 360 Cabinet",
+        "desc": "Gaming · without SMPS",
+        "price": 3600,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "cs_x7",
+        "cat": "case",
+        "name": "Ant Esports Crystal X7",
+        "desc": "Glass panel · without SMPS",
+        "price": 5100,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "cs_deep",
+        "cat": "case",
+        "name": "DeepCool Cabinet",
+        "desc": "Premium · without SMPS",
+        "price": 6000,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "cs_td500",
+        "cat": "case",
+        "name": "Cooler Master TD500",
+        "desc": "Premium · without SMPS",
+        "price": 9200,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "p_450a",
+        "cat": "psu",
+        "name": "Artis 450W SMPS",
+        "desc": "",
+        "price": 1300,
+        "on": 1,
+        "stock": 1,
+        "watt": 450
+      },
+      {
+        "id": "p_450cm",
+        "cat": "psu",
+        "name": "Cooler Master 450W",
+        "desc": "",
+        "price": 3400,
+        "on": 1,
+        "stock": 1,
+        "watt": 450
+      },
+      {
+        "id": "p_500a",
+        "cat": "psu",
+        "name": "Artis VIP Gold 500W",
+        "desc": "",
+        "price": 2300,
+        "on": 1,
+        "stock": 1,
+        "watt": 500
+      },
+      {
+        "id": "p_550",
+        "cat": "psu",
+        "name": "Cooler Master 550W",
+        "desc": "",
+        "price": 4400,
+        "on": 1,
+        "stock": 1,
+        "watt": 550
+      },
+      {
+        "id": "p_650",
+        "cat": "psu",
+        "name": "Cooler Master 650W",
+        "desc": "",
+        "price": 5500,
+        "on": 1,
+        "stock": 1,
+        "watt": 650
+      },
+      {
+        "id": "p_750",
+        "cat": "psu",
+        "name": "Cooler Master 750W",
+        "desc": "",
+        "price": 6600,
+        "on": 1,
+        "stock": 1,
+        "watt": 750
+      },
+      {
+        "id": "p_850a",
+        "cat": "psu",
+        "name": "Ant Esports 850W Gold",
+        "desc": "",
+        "price": 7100,
+        "on": 1,
+        "stock": 1,
+        "watt": 850
+      },
+      {
+        "id": "p_850g",
+        "cat": "psu",
+        "name": "Cooler Master 850W Gold",
+        "desc": "",
+        "price": 9600,
+        "on": 1,
+        "stock": 1,
+        "watt": 850
+      },
+      {
+        "id": "p_750g",
+        "cat": "psu",
+        "name": "Cooler Master 750W Gold",
+        "desc": "",
+        "price": 10900,
+        "on": 1,
+        "stock": 1,
+        "watt": 750
+      },
+      {
+        "id": "p_1250",
+        "cat": "psu",
+        "name": "Cooler Master 1250W Gold",
+        "desc": "For flagship builds",
+        "price": 20800,
+        "on": 1,
+        "stock": 1,
+        "watt": 1250
+      },
+      {
+        "id": "k_intel",
+        "cat": "cooler",
+        "name": "Intel Original CPU Fan",
+        "desc": "",
+        "price": 700,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "k_cm",
+        "cat": "cooler",
+        "name": "Cooler Master Single Fan Cooler",
+        "desc": "",
+        "price": 2400,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "k_212",
+        "cat": "cooler",
+        "name": "Hyper 212 Spectrum V3",
+        "desc": "",
+        "price": 2600,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "k_620",
+        "cat": "cooler",
+        "name": "Cooler Master Hyper 620S",
+        "desc": "",
+        "price": 3700,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "k_ls520",
+        "cat": "cooler",
+        "name": "Ant LS520 Liquid Cooler",
+        "desc": "",
+        "price": 4500,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "k_cm2",
+        "cat": "cooler",
+        "name": "Cooler Master 2-Fan RGB Cooler",
+        "desc": "",
+        "price": 6800,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "k_m240",
+        "cat": "cooler",
+        "name": "MSI M240 Liquid Cooler",
+        "desc": "",
+        "price": 5900,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "k_le360",
+        "cat": "cooler",
+        "name": "DeepCool LE360 V2 Liquid Cooler",
+        "desc": "",
+        "price": 6900,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "mo_19",
+        "cat": "monitor",
+        "name": "19\" LED (Lapcare / Frontech)",
+        "desc": "",
+        "price": 2500,
+        "on": 1,
+        "stock": 1,
+        "grp": "19\"–20\""
+      },
+      {
+        "id": "mo_20d",
+        "cat": "monitor",
+        "name": "20\" Dell LED",
+        "desc": "",
+        "price": 5500,
+        "on": 1,
+        "stock": 1,
+        "grp": "19\"–20\""
+      },
+      {
+        "id": "mo_22z",
+        "cat": "monitor",
+        "name": "22\" Zebronics LED",
+        "desc": "",
+        "price": 5400,
+        "on": 1,
+        "stock": 1,
+        "grp": "22\""
+      },
+      {
+        "id": "mo_22d",
+        "cat": "monitor",
+        "name": "22\" Dell LED",
+        "desc": "",
+        "price": 6600,
+        "on": 1,
+        "stock": 1,
+        "grp": "22\""
+      },
+      {
+        "id": "mo_22s",
+        "cat": "monitor",
+        "name": "22\" Samsung LED",
+        "desc": "",
+        "price": 7900,
+        "on": 1,
+        "stock": 1,
+        "grp": "22\""
+      },
+      {
+        "id": "mo_24z",
+        "cat": "monitor",
+        "name": "24\" Zebronics LED",
+        "desc": "",
+        "price": 5500,
+        "on": 1,
+        "stock": 1,
+        "grp": "24\""
+      },
+      {
+        "id": "mo_24i",
+        "cat": "monitor",
+        "name": "24\" Intex LED",
+        "desc": "",
+        "price": 6500,
+        "on": 1,
+        "stock": 1,
+        "grp": "24\""
+      },
+      {
+        "id": "mo_24s",
+        "cat": "monitor",
+        "name": "24\" Samsung Borderless IPS",
+        "desc": "",
+        "price": 7800,
+        "on": 1,
+        "stock": 1,
+        "grp": "24\""
+      },
+      {
+        "id": "mo_24d",
+        "cat": "monitor",
+        "name": "24\" Dell IPS",
+        "desc": "",
+        "price": 8600,
+        "on": 1,
+        "stock": 1,
+        "grp": "24\""
+      },
+      {
+        "id": "mo_24hp",
+        "cat": "monitor",
+        "name": "24\" HP 24f",
+        "desc": "",
+        "price": 10900,
+        "on": 1,
+        "stock": 1,
+        "grp": "24\""
+      },
+      {
+        "id": "mo_25z",
+        "cat": "monitor",
+        "name": "25\" Zebronics LED",
+        "desc": "",
+        "price": 6000,
+        "on": 1,
+        "stock": 1,
+        "grp": "25\"+"
+      },
+      {
+        "id": "mo_25m",
+        "cat": "monitor",
+        "name": "25\" MSI 144Hz",
+        "desc": "Gaming",
+        "price": 7250,
+        "on": 1,
+        "stock": 1,
+        "grp": "25\"+"
+      },
+      {
+        "id": "mo_27f",
+        "cat": "monitor",
+        "name": "27\" Frontech Curved",
+        "desc": "",
+        "price": 8700,
+        "on": 1,
+        "stock": 1,
+        "grp": "25\"+"
+      },
+      {
+        "id": "mo_27b",
+        "cat": "monitor",
+        "name": "27\" BenQ",
+        "desc": "",
+        "price": 9700,
+        "on": 1,
+        "stock": 1,
+        "grp": "25\"+"
+      },
+      {
+        "id": "mo_27s",
+        "cat": "monitor",
+        "name": "27\" Samsung Borderless",
+        "desc": "",
+        "price": 9900,
+        "on": 1,
+        "stock": 1,
+        "grp": "25\"+"
+      },
+      {
+        "id": "mo_32",
+        "cat": "monitor",
+        "name": "32\" LED",
+        "desc": "",
+        "price": 11500,
+        "on": 1,
+        "stock": 1,
+        "grp": "25\"+"
+      },
+      {
+        "id": "kb_zeb",
+        "cat": "kbm",
+        "name": "Zebronics Keyboard + Mouse",
+        "desc": "",
+        "price": 400,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "kb_zebw",
+        "cat": "kbm",
+        "name": "Zebronics Wireless Combo",
+        "desc": "",
+        "price": 850,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "kb_hp",
+        "cat": "kbm",
+        "name": "HP Wired Combo",
+        "desc": "",
+        "price": 850,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "kb_dell",
+        "cat": "kbm",
+        "name": "Dell Wired Combo",
+        "desc": "",
+        "price": 800,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "kb_lap",
+        "cat": "kbm",
+        "name": "Lapcare Wireless Combo",
+        "desc": "",
+        "price": 800,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "kb_dellw",
+        "cat": "kbm",
+        "name": "Dell Wireless Combo",
+        "desc": "",
+        "price": 1300,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "kb_rgb",
+        "cat": "kbm",
+        "name": "RGB Keyboard + Mouse",
+        "desc": "",
+        "price": 750,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "kb_game",
+        "cat": "kbm",
+        "name": "Gaming Keyboard + Mouse (White)",
+        "desc": "",
+        "price": 1400,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "kb_mech",
+        "cat": "kbm",
+        "name": "HP Mechanical Keyboard",
+        "desc": "",
+        "price": 1900,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "x_wifi",
+        "cat": "extra",
+        "name": "USB WiFi Adapter",
+        "desc": "",
+        "price": 250,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "x_wbt",
+        "cat": "extra",
+        "name": "WiFi + Bluetooth Adapter",
+        "desc": "",
+        "price": 350,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "x_av",
+        "cat": "extra",
+        "name": "Max Secure Antivirus",
+        "desc": "",
+        "price": 300,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "x_np",
+        "cat": "extra",
+        "name": "Net Protector Antivirus",
+        "desc": "",
+        "price": 300,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "x_w11",
+        "cat": "extra",
+        "name": "Windows 11 (Legal Key)",
+        "desc": "",
+        "price": 2000,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "x_w10",
+        "cat": "extra",
+        "name": "Windows 10 (Digital Key)",
+        "desc": "",
+        "price": 1000,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "x_ups_z",
+        "cat": "extra",
+        "name": "UPS (Zebronics)",
+        "desc": "",
+        "price": 1900,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "x_ups_m",
+        "cat": "extra",
+        "name": "UPS (Microtek 1550VA)",
+        "desc": "",
+        "price": 6800,
+        "on": 1,
+        "stock": 1
+      },
+      {
+        "id": "x_spk",
+        "cat": "extra",
+        "name": "Speaker 2.0",
+        "desc": "",
+        "price": 300,
+        "on": 1,
+        "stock": 1
+      }
+    ],
+    "settings": {
+      "shop": "Keshwani Computers",
+      "tag": "Custom PCs · Sales · Service",
+      "phone": "",
+      "addr": "",
+      "footer": "Prices are subject to change and stock availability. Warranty as per manufacturer terms.",
+      "valid": 3,
+      "assembly": 0,
+      "gstMode": "none",
+      "gstPct": 18
+    }
+  }
+}

@@ -1,0 +1,2184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f2ef">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<title>Keshwani Computers · Quote Maker</title>
+<style>
+:root {
+  --blue: #2454b0;
+  --ink: #242523;
+  --muted: #61625a;
+  --line: #dbdcd3;
+  --canvas: #f3f2ef;
+  --soft: #eeeee9;
+  --surface: #fdfdfa;
+  --green: #356044;
+  --amber: #884b09;
+  --radius: 8px;
+  font: 15px/1.45 "Inter", "Segoe UI", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+}
+*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:default}button,input,textarea,select{color:inherit}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}button{transition:background .15s,border-color .15s,box-shadow .15s,transform .15s}button:active:not(:disabled){transform:translateY(1px)}button svg{flex-shrink:0}button .ico{width:18px;height:18px}svg.ico{width:19px;height:19px;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.16;letter-spacing:-.026em}a{color:var(--blue)}[hidden]{display:none!important}.mono,.money,td[data-cell="amount"]{font-variant-numeric:tabular-nums}
+.stage { min-width: 0; background: var(--surface); }
+.context { color: var(--muted); font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.top-actions { display: flex; align-items: center; gap: 15px; }
+.save-status {
+  color: var(--muted);
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.save-status.fail { color: var(--amber); }
+.save-status .ico { height: 15px; width: 15px; }
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;padding:8px 13px;border-radius:6px;font-weight:700;white-space:nowrap;font-size:13px}.btn:hover{background:var(--soft);border-color:#b7b9af}.btn.primary{background:var(--ink);color:var(--surface);border-color:var(--ink)}.btn.primary:hover{background:#43453d;border-color:#43453d}.btn.soft{background:var(--soft);color:var(--ink);border-color:var(--line)}.btn.soft:hover{background:#e3e4da}.btn.text{border-color:transparent;background:transparent;color:var(--ink);padding-left:4px;padding-right:4px}.btn.text:hover{background:var(--soft)}.btn.danger{color:#a32b33}.icon-btn{border:1px solid transparent;background:transparent;display:inline-grid;place-items:center;border-radius:7px;width:35px;height:35px;color:var(--muted);padding:0}.icon-btn:hover{background:var(--soft);color:var(--blue)}.icon-btn.remove:hover{background:#fff0ee;color:#ac3131}.icon-btn .ico{width:17px;height:17px}
+.content { max-width: 1520px; margin: auto; padding: 26px clamp(20px, 3vw, 44px) 44px; }
+.workgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(286px, 344px);
+  gap: 22px;
+  align-items: start;
+}
+.editor { min-width: 0; display: grid; gap: 22px; }
+.card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); min-width: 0; }
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 16px 18px 13px; }
+.card-head h2 { font-size: 17px; font-weight: 700; }
+.build-card .card-head { padding-bottom: 15px; }
+.build-card [data-action="browse"] { min-height: 34px; }
+.build-card [data-action="browse"] .ico { width: 14px; height: 14px; }
+.build-list { border-top: 1px solid var(--line); }
+.preset {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(70px, .28fr) max-content 22px;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  min-height: 62px;
+  padding: 10px 17px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  background: transparent;
+}
+.preset:last-child { border-bottom: 0; border-radius: 0 0 7px 7px; }
+.preset:hover { background: var(--soft); }
+.preset:active:not(:disabled) { transform: none; }
+.preset:focus-visible { outline-offset: -3px; z-index: 1; }
+.preset[aria-pressed="true"] { background: #eeefe7; }
+.preset strong { display: block; font-size: 15px; font-weight: 650; line-height: 1.25; overflow-wrap: anywhere; }
+.preset-price { font-size: 14px; font-weight: 700; text-align: right; white-space: nowrap; }
+.preset-status { display: grid; place-items: center; color: var(--muted); }
+.preset-status .ico { width: 15px; height: 15px; }
+.preset[aria-pressed="true"] .preset-status { color: var(--blue); }
+.field{display:grid;gap:5px;min-width:0;color:var(--ink);font-size:12px;font-weight:700}.field small{color:var(--muted);font-weight:500}.field input,.field textarea,.field select,.search input{width:100%;min-width:0;min-height:39px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:white;font-size:14px;font-weight:500;color:var(--ink)}input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}.field textarea{min-height:76px;resize:vertical}.field input:hover,.field select:hover,.field textarea:hover,.search input:hover{border-color:#b7b9af}.field input:focus,.field textarea:focus,.field select:focus,.search input:focus{border-color:var(--blue);background:var(--surface)}.field [type=number],.edit-num{font-variant-numeric:tabular-nums}
+.items-actions{display:flex;align-items:center;gap:8px}.lines{border-collapse:collapse;width:100%;table-layout:fixed}.lines col.part{width:auto}.lines col.rate{width:95px}.lines col.qty{width:62px}.lines col.amount{width:97px}.lines col.remove{width:41px}.lines th{text-align:left;font-weight:720;font-size:12px;color:var(--muted);background:var(--surface);padding:8px 5px}.lines th:first-child,.lines td:first-child{padding-left:18px}.lines th:nth-child(4),.lines td:nth-child(4){text-align:right;padding-right:8px}.lines td{height:47px;border-bottom:1px solid var(--line);padding:4px 5px;vertical-align:middle}.lines tr:last-child td{border-bottom:0}.lines tr:hover td{background:#f7f7f2}.lines td:last-child{padding:0 4px 0 0;text-align:center}.lines td[data-cell="amount"]{font-size:13px;font-weight:750;white-space:nowrap}.edit-name,.edit-num{display:block;background:#fff;border:1px solid var(--line);border-radius:7px;width:100%;min-width:0;padding:5px 7px;height:34px;font-size:13px;color:var(--ink)}.edit-name{border-color:transparent;background:transparent;padding:5px 0;resize:none;overflow:hidden;line-height:22px;height:auto;min-height:34px;field-sizing:content;max-height:110px;font-weight:620}.edit-name:hover,.edit-name:focus{border-color:var(--line);background:#fff}.edit-num{text-align:right}.edit-num[data-field=qty]{text-align:center}.edit-num::-webkit-inner-spin-button,.edit-num::-webkit-outer-spin-button{appearance:none;margin:0}.edit-num{appearance:textfield}.edit-num.invalid,.edit-name.invalid{border-color:#dc8745;background:#fff7ec}.row-off{color:#6a7689}.row-off .edit-name{color:#637088}.lines-empty{padding:20px 18px 24px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}.lines-empty strong{color:var(--ink);display:block;margin-bottom:4px}
+.note-band{margin:0 17px 12px;color:var(--amber);border:1px solid #f1d9a9;background:#fff7e7;border-radius:9px;padding:8px 10px;font-size:12px}.note-band summary{cursor:pointer;font-weight:750}.note-band ul{margin:6px 0 1px;padding-left:19px}.option-strip{border-top:1px solid var(--line);padding:8px 18px}.option-strip .btn{min-height:32px}.option-strip .ico{width:15px;height:15px}.extra-settings{border-top:1px solid var(--line);padding:0 18px}.extra-settings summary{cursor:pointer;font-weight:700;padding:12px 0;color:var(--ink);font-size:13px}.charge-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding-bottom:15px}.charge-grid .wide{grid-column:1/-1}
+.paper{color:#162642}.paper-head{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;border-bottom:2px solid #2755d2;padding-bottom:9px}.paper-brand{display:flex;gap:7px;align-items:flex-start;min-width:0}.paper-mark{display:grid;place-items:center;width:23px;height:23px;flex-shrink:0;border:1px solid #bfcff2;border-radius:5px;color:#214fc9;background:#edf3ff}.paper-mark .ico{width:15px;height:15px}.paper-head h3{font-size:12px;overflow-wrap:anywhere}.paper-meta{color:#4f6280;font-size:9px;margin-top:2px;overflow-wrap:anywhere}.paper-doc{text-align:right;white-space:nowrap}.paper-doc strong{display:block;color:#2452cf;letter-spacing:.09em;font-size:9px}.paper-customer{display:flex;gap:7px;flex-wrap:wrap;color:#4b5f7d;margin:8px 0 5px;font-size:9px;overflow-wrap:anywhere}.paper-customer b{color:#1c2c49}.paper-table{border-collapse:collapse;width:100%;table-layout:fixed;margin-top:8px}.paper-table col:nth-child(2){width:10%}.paper-table col:nth-child(3){width:22%}.paper-table col:nth-child(4){width:25%}.paper-table th{text-align:left;color:#325084;background:#edf3ff;font-weight:750}.paper-table th,.paper-table td{padding:4px 4px;border-bottom:1px solid #e4ebf5;vertical-align:top;overflow-wrap:anywhere}.paper-table th:not(:first-child),.paper-table td:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}.paper-summary{margin:7px 0 0 auto;width:min(100%,165px);font-variant-numeric:tabular-nums}.paper-summary div{display:flex;justify-content:space-between;gap:6px;padding:2px 4px;color:#3d5270}.paper-summary .paper-total{margin-top:3px;padding:4px 5px;border-top:1px solid #b7c8ed;color:#183d9d;background:#edf3ff;font-weight:800}.paper-foot{margin-top:8px;color:#526681;font-size:8px;white-space:pre-wrap;overflow-wrap:anywhere}.paper-empty{padding:20px 4px;color:#657590;text-align:center}
+.page-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:1px 0 20px}.page-head h1{font-size:30px}.page-head p{margin-top:6px;color:var(--muted)}.settings-card{max-width:760px;padding:19px}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 16px}.settings-grid .wide{grid-column:1/-1}.settings-actions{margin-top:17px}.history-list{overflow:hidden}.history-row{padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:15px;border-bottom:1px solid var(--line)}.history-row:last-child{border-bottom:none}.history-row p{color:var(--muted);font-size:12px;margin-top:3px}.history-row strong{overflow-wrap:anywhere}.history-empty{padding:22px}.history-empty p{color:var(--muted);margin-top:6px}
+dialog{padding:0;width:min(620px,calc(100% - 26px));max-height:min(90dvh,750px);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 72px #101a2c46;color:var(--ink)}dialog::backdrop{background:#25261d70}.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:16px 19px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:1}.dialog-head h2{font-size:21px}.dialog-body{padding:16px 19px 19px}.dialog-body>p{margin-bottom:12px;color:var(--muted)}.dialog-body .search{margin-bottom:11px}.search{display:block;position:relative}.search .ico{position:absolute;left:10px;top:11px;color:var(--muted);pointer-events:none}.search input{padding-left:35px}.dialog-list{display:grid;gap:6px;max-height:46dvh;overflow:auto;scrollbar-width:thin;padding:3px}.result-btn{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:10px;width:100%;min-height:43px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:14px}.result-btn strong{display:block;font-weight:700;overflow-wrap:anywhere}.result-btn small{color:var(--muted)}.result-btn:hover{background:var(--soft);border-color:#b7b9af}.result-btn .money{white-space:nowrap;font-weight:750;color:var(--ink)}.result-btn .warn{color:var(--amber);display:block}.dialog-buttons{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.filters .btn{min-height:32px;padding:5px 9px}.filters .btn[aria-pressed=true]{background:var(--soft);color:var(--ink);border-color:#b7b9af}.empty-results{padding:15px;color:var(--muted)}.full-paper{background:white;padding:21px;border:1px solid #dfe7f3;border-radius:6px;font-size:13px}.full-paper .paper-mark{width:34px;height:34px}.full-paper .paper-mark .ico{width:21px;height:21px}.full-paper .paper-head h3{font-size:19px}.full-paper .paper-doc strong,.full-paper .paper-meta,.full-paper .paper-customer{font-size:11px}.full-paper .paper-table th,.full-paper .paper-table td{padding:6px 5px}.full-paper .paper-foot{font-size:11px}.full-paper .paper-summary{width:min(100%,220px)}.preview-dialog{width:min(740px,calc(100% - 22px))}.preview-dialog .dialog-body{background:var(--soft)}.preview-dialog .dialog-buttons{margin-top:11px}.preview-dialog .dialog-actions{padding:0 19px 16px;background:var(--soft)}.toast{position:fixed;z-index:10;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:white;border-radius:9px;padding:10px 15px;box-shadow:0 6px 18px #12213b35;font-size:14px;font-weight:600;max-width:calc(100% - 25px);text-align:center}.toast:not([hidden]){animation:appear .18s ease-out}@keyframes appear{from{opacity:0;translate:0 4px}to{opacity:1;translate:0 0}}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.toast-undo{background:transparent;color:#c2d4ff;border:0;padding:3px 5px;margin-left:3px;font-weight:750;text-decoration:underline}#print-page{display:none}
+.workspace-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 0 clamp(16px, 3vw, 40px);
+  border-bottom: 1px solid var(--line);
+  background: var(--canvas);
+}
+.brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.brand-mark, .logo-sample {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--surface);
+}
+.brand-mark img, .logo-sample img, .paper-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.brand-mark.has-logo, .logo-sample.has-logo, .paper-mark.has-logo { background: var(--surface); }
+.brand-mark.has-logo, .logo-sample.has-logo { border: 1px solid var(--line); padding: 3px; }
+.brand-name { font-size: 14px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.brand-sub { display: block; font-size: 12px; color: var(--muted); }
+.workspace-nav { display: flex; gap: 4px; }
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 6px;
+  min-height: 36px;
+  padding: 5px 12px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nav-btn:hover, .nav-btn[aria-current="page"] { background: var(--soft); color: var(--ink); }
+.nav-btn .ico { width: 16px; height: 16px; }
+.top-actions { justify-self: end; }
+.mobile-only, .quote-customer > summary { display: none; }
+.install-steps { margin: 0; padding-left: 22px; }
+.install-steps li + li { margin-top: 8px; }
+.builds-heading { margin-bottom: 14px; }
+.builds-heading h1 { font-size: 24px; }
+.builds-layout { display: grid; grid-template-columns: minmax(250px, .7fr) minmax(0, 1.75fr); gap: 16px; align-items: start; }
+.build-library { min-width: 0; }
+.build-library-search { padding: 9px 11px; border-bottom: 1px solid var(--line); }
+.build-library-list { max-height: min(65dvh, 680px); overflow: auto; }
+.build-library-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 16px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 54px;
+  padding: 8px 11px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  background: transparent;
+}
+.build-library-row:last-child { border-bottom: 0; }
+.build-library-row:hover, .build-library-row[aria-current="true"] { background: var(--soft); }
+.build-library-row[aria-current="true"] { border-inline-start: 3px solid var(--blue); padding-inline-start: 8px; }
+.build-library-row:focus-visible { outline-offset: -3px; }
+.build-library-row strong, .build-library-row small { display: block; overflow-wrap: anywhere; }
+.build-library-row strong { font-size: 14px; }
+.build-library-row small { font-size: 12px; color: var(--muted); }
+.build-library-row .money { font-size: 13px; font-weight: 650; }
+.build-library-row .ico { width: 15px; height: 15px; }
+.build-editor { min-width: 0; }
+.build-editor-heading { border-bottom: 1px solid var(--line); }
+.build-editor-heading h2 { overflow-wrap: anywhere; }
+.build-editor-heading h2:focus { outline: none; }
+.build-details { display: grid; grid-template-columns: minmax(0, 2fr) minmax(130px, 1fr); gap: 12px; padding: 13px; }
+.build-parts-head { border-block: 1px solid var(--line); flex-wrap: wrap; }
+.build-optional-note { color: var(--muted); font-size: 12px; margin-top: 3px; }
+.build-part-actions { display: flex; gap: 6px; }
+.build-part-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(100px, .45fr) 77px 44px;
+  align-items: end;
+  gap: 8px;
+  padding: 8px 13px;
+  border-bottom: 1px solid var(--line);
+}
+.build-part-row input { font-variant-numeric: tabular-nums; }
+.build-part-row [aria-invalid="true"], .build-details [aria-invalid="true"] { border-color: #a32b33; }
+.build-part-row .icon-btn { height: 39px; width: 44px; }
+.build-editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 12px 13px;
+  background: var(--surface);
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.build-editor-footer .money { display: block; font-size: 20px; }
+.build-editor-footer .field { gap: 0; }
+.build-editor-actions { display: flex; gap: 6px; }
+.build-editor [role="alert"] { padding: 9px 13px 0; color: #a32b33; font-size: 13px; }
+.build-editor .note-band { margin: 0 13px 12px; }
+.build-part-row :is(input, button) { scroll-margin-bottom: 80px; }
+.custom-item-form { display: grid; gap: 12px; }
+.custom-item-numbers { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 10px; }
+.part-picker-slot { flex: 1; min-width: 0; }
+.stage { min-height: calc(100dvh - 56px); }
+.content { padding: 18px clamp(16px, 3vw, 40px) 32px; }
+.quote-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+.quote-heading h1 { font-size: 23px; }
+.quote-heading .btn { margin-left: auto; min-height: 28px; padding-block: 3px; }
+.customer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .7fr) minmax(0, .72fr);
+  gap: 10px 14px;
+  padding: 0;
+  margin-bottom: 14px;
+}
+.customer-grid .field { gap: 4px; }
+.customer-grid input, .customer-grid select, .part-picker input { height: 36px; min-height: 36px; }
+.workgrid { grid-template-columns: minmax(0, 1fr) minmax(264px, 304px); gap: 14px; }
+.editor { gap: 14px; }
+.card-head { padding: 10px 13px; }
+.card-head h2 { font-size: 16px; }
+.build-card .card-head { padding-bottom: 5px; }
+.build-card [data-action="browse"] { min-height: 32px; }
+.build-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 13px 12px; border: 0; }
+.preset, .preset:last-child {
+  grid-template-columns: minmax(0, 1fr) 16px;
+  gap: 2px 6px;
+  min-height: 53px;
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.preset[aria-pressed="true"] { background: var(--soft); border-color: var(--muted); }
+.preset strong { font-size: 13px; }
+.preset-price { grid-column: 1; text-align: left; font-size: 12px; color: var(--muted); }
+.preset-status { grid-column: 2; grid-row: 1 / span 2; }
+.items-card .card-head { min-height: 55px; }
+.items-card .card-head h2 { white-space: nowrap; }
+.items-count { color: var(--muted); font-size: 12px; font-weight: 500; margin-left: 5px; }
+.items-actions { gap: 6px; flex: 0 1 415px; }
+.items-actions .btn { min-height: 36px; padding: 6px 10px; }
+.part-picker { position: relative; flex: 1; min-width: 0; }
+.part-picker .search .ico { top: 9px; }
+.part-dropdown {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 5px);
+  left: 0;
+  width: min(435px, calc(100vw - 32px));
+  max-height: min(355px, 42dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 22px #25252326;
+  padding: 4px;
+}
+.part-dropdown .result-btn { min-height: 42px; border: 0; }
+.part-dropdown .result-btn[aria-selected="true"] { background: var(--soft); }
+.part-dropdown .empty-results { padding: 9px; font-size: 12px; }
+.lines th { border-block: 1px solid var(--line); }
+.lines td { height: 39px; padding-block: 2px; }
+.lines th:first-child, .lines td:first-child { padding-left: 13px; }
+.edit-num, .edit-name { min-height: 32px; height: 32px; }
+.edit-name { height: auto; overflow: auto; }
+.lines-empty { padding: 16px 13px 18px; }
+.option-strip { padding: 5px 13px; }
+.quote-summary { position: sticky; top: 12px; }
+.quote-breakdown { margin: 0; padding: 2px 13px 8px; font-size: 13px; }
+.quote-breakdown div { display: flex; justify-content: space-between; gap: 8px; padding-block: 3px; }
+.quote-breakdown dt { color: var(--muted); }
+.quote-breakdown dd { margin: 0; }
+.summary-actions { display: grid; gap: 8px; padding: 10px 13px 12px; border-top: 1px solid var(--line); }
+.quote-total { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.quote-total span { color: var(--muted); font-size: 13px; font-weight: 600; }
+.quote-total b { font-size: clamp(21px, 2.4vw, 30px); letter-spacing: -.035em; overflow-wrap: anywhere; }
+.output-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.summary-actions .btn { min-height: 36px; }
+.preview-message { color: var(--amber); font-size: 12px; }
+.extra-settings { padding: 0 13px; }
+.extra-settings summary { padding-block: 9px; }
+.history-actions { display: flex; gap: 6px; }
+#logo-error { color: #a32b33; }
+.paper-preparer { color: #4b5f7d; margin-top: 7px; }
+.paper-mark.has-logo { width: 37px; border: 0; }
+.full-paper .paper-mark.has-logo { width: 52px; }
+.logo-setting { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 16px; padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+.logo-details h2 { font-size: 17px; }
+.logo-details p { margin-top: 5px; color: var(--muted); font-size: 13px; }
+.logo-sample { width: 78px; height: 60px; }
+.logo-sample .ico { width: 25px; height: 25px; }
+.logo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+@media (max-width: 1050px) {
+  .items-card .card-head { flex-wrap: wrap; gap: 7px; }
+  .items-actions { flex: 1 1 100%; }
+}
+@media (max-width: 900px) {
+  .save-status:not(.fail) { display: none; }
+}
+@media (max-width: 780px) {
+  :root {
+    --phone-gutter: 16px;
+    --dock-space: calc(74px + env(safe-area-inset-bottom));
+    --counter-ink: #202923;
+    --counter-action: #dcf083;
+  }
+  .workspace-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 8px;
+    padding: max(7px, env(safe-area-inset-top)) var(--phone-gutter) 0;
+  }
+  .workspace-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    gap: 3px;
+  }
+  .nav-btn { flex: 1 0 auto; min-height: 44px; border-radius: 0; padding-inline: 9px; border-bottom: 2px solid transparent; }
+  .nav-btn[aria-current="page"] { background: transparent; border-bottom-color: var(--ink); }
+  .workspace-nav .install-app {
+    display: inline-flex;
+    color: var(--counter-ink);
+    border-bottom-color: var(--counter-action);
+    background: #edf4d3;
+  }
+  .brand-sub { display: none; }
+  .top-actions { gap: 5px; }
+  .top-actions .btn { min-height: 44px; padding-inline: 8px; }
+  .save-status.fail { max-width: 69px; white-space: normal; line-height: 1.12; }
+  .save-status.fail .ico { display: none; }
+  .content { padding: 12px var(--phone-gutter) 20px; }
+  #quote-view { padding-bottom: var(--dock-space); }
+  .quote-heading { align-items: center; margin-bottom: 8px; column-gap: 9px; }
+  .quote-heading h1 { font-size: 20px; }
+  .quote-heading .btn { min-height: 44px; }
+  .workgrid { display: block; }
+  .editor { gap: 10px; }
+
+  .quote-customer { border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 10px; }
+  .quote-customer > summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 11px;
+    min-height: 47px;
+    gap: 8px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .quote-customer > summary::-webkit-details-marker { display: none; }
+  .quote-customer strong, .quote-customer small { display: block; overflow-wrap: anywhere; }
+  .quote-customer strong { font-size: 13px; }
+  .quote-customer small { font-size: 12px; color: var(--muted); }
+  .quote-customer[open] > summary .ico { rotate: 180deg; }
+  .quote-customer:not([open]) > .customer-grid { display: none; }
+  .customer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 0 10px 10px;
+    margin: 0;
+  }
+  .customer-grid .field:last-child { grid-column: 1 / -1; }
+  .field :is(input, select, textarea), .dialog-body .search input { font-size: 16px; min-height: 44px; }
+
+  .build-card .card-head { padding: 0 9px 0 11px; }
+  .build-card [data-action="browse"] { min-height: 44px; }
+  .build-card.has-build :is(.build-list, .build-heading-label, .build-browse-label) { display: none; }
+  .build-card.has-build :is(.build-current, .build-change) { display: inline; }
+  .build-list { gap: 5px; padding: 0 8px 8px; }
+  .preset, .preset:last-child { display: block; padding: 6px; min-height: 54px; }
+  .preset-price { display: block; margin-top: 2px; }
+  .preset-status { display: none; }
+  .items-card .card-head { min-height: 42px; }
+  .items-actions, .workgrid > .quote-summary { display: none; }
+  .lines-empty { padding: 15px 12px; }
+  .note-band { margin-inline: 8px; }
+  .option-strip { padding: 0 8px; }
+  .option-strip .btn { min-height: 44px; }
+
+  .lines, .lines tbody { display: block; }
+  .lines colgroup, .lines thead { display: none; }
+  .lines tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 50px 78px 44px;
+    align-items: center;
+    gap: 2px 8px;
+    padding: 6px 9px 7px;
+    border-top: 1px solid var(--line);
+  }
+  .lines tr > td, .lines tr > td:first-child, .lines tr > td:last-child {
+    padding: 0;
+    border: 0;
+    height: auto;
+    min-width: 0;
+    background: transparent;
+  }
+  .lines td:first-child { grid-column: 1 / 3; grid-row: 1; }
+  .lines td:nth-child(2) { grid-column: 1 / 3; grid-row: 2; }
+  .lines td:nth-child(3) { grid-column: 3 / 5; grid-row: 2; justify-self: end; }
+  .lines td[data-cell="amount"] {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    line-height: 1.2;
+  }
+  .lines td:last-child { grid-column: 4; grid-row: 1; }
+  .edit-name { min-height: 44px; font-size: 16px; line-height: 1.25; padding-block: 10px; }
+  .edit-num { height: 44px; font-size: 16px; padding: 3px; }
+  .line-rate {
+    display: flex;
+    align-items: center;
+    max-width: 162px;
+    height: 44px;
+    padding-inline: 6px;
+    gap: 4px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--muted);
+    background: white;
+  }
+  .line-rate .edit-num { border: 0; background: transparent; height: 40px; min-height: 0; }
+  .line-rate .mobile-only { display: inline; }
+  .line-rate:has(.invalid) { border-color: #dc8745; background: #fff7ec; }
+  .qty-controls { display: grid; grid-template-columns: 44px 42px 44px; align-items: center; }
+  .qty-controls .edit-num { border-radius: 0; padding-inline: 2px; }
+  .qty-step {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 6px 0 0 6px;
+    background: var(--soft);
+    font-size: 19px;
+  }
+  .qty-step:last-child { border-radius: 0 6px 6px 0; }
+  .lines .icon-btn { width: 44px; height: 44px; }
+
+  .mobile-dock {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    position: fixed;
+    z-index: 4;
+    inset: auto 0 0;
+    padding: 7px max(var(--phone-gutter), env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(var(--phone-gutter), env(safe-area-inset-left));
+    background: var(--counter-ink);
+    color: #fff;
+  }
+  .dock-review {
+    min-width: 0;
+    min-height: 52px;
+    padding: 2px 0;
+    border: 0;
+    text-align: left;
+    color: inherit;
+    background: transparent;
+  }
+  .dock-caption { display: flex; align-items: center; gap: 3px; font-size: 12px; color: #e0e6dd; }
+  .dock-caption [data-icon] { display: inline-flex; }
+  .dock-caption .ico { width: 13px; height: 13px; }
+  .dock-review strong { display: block; font-size: 22px; letter-spacing: -.035em; line-height: 1.15; overflow-wrap: anywhere; }
+  .mobile-dock .primary, .mobile-dock .primary:hover {
+    background: var(--counter-action);
+    border-color: var(--counter-action);
+    color: var(--counter-ink);
+    min-height: 48px;
+  }
+  .mobile-dock button:focus-visible { outline-color: white; }
+  html { scroll-padding-bottom: var(--dock-space); }
+  html:has(dialog[open]) { overflow: hidden; }
+  .toast { bottom: var(--dock-space); }
+
+  dialog {
+    width: min(100%, 580px);
+    max-width: 100%;
+    max-height: calc(var(--visible-height, 100dvh) - 8px);
+    margin: auto auto var(--keyboard-inset, 0px);
+    border-radius: 14px 14px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    overscroll-behavior: contain;
+  }
+  dialog[open] { display: flex; flex-direction: column; }
+  .dialog-head, .dialog-actions { flex: none; }
+  .dialog-head { position: static; padding: 4px 11px 4px 15px; }
+  .dialog-head .icon-btn, .dialog-buttons .btn { min-height: 44px; }
+  .dialog-head .icon-btn { width: 44px; }
+  .dialog-body { padding: 11px; overflow: auto; overscroll-behavior: contain; }
+  .dialog-actions { padding: 0 11px 9px; }
+  .dialog-actions .dialog-buttons { margin-top: 7px; }
+  .parts-dialog { height: min(570px, calc(var(--visible-height, 100dvh) - 8px)); }
+  .parts-dialog .dialog-body { flex: 1; min-height: 0; display: flex; overflow: hidden; }
+  .parts-dialog .part-picker { display: flex; flex-direction: column; gap: 8px; }
+  .parts-dialog .search { margin-bottom: 0; }
+  .parts-dialog .search .ico { top: 12px; }
+  .parts-dialog .part-shortcuts { display: flex; flex-wrap: wrap; gap: 5px; }
+  .part-shortcuts .btn { min-height: 44px; padding-inline: 8px; }
+  .part-shortcuts .btn[aria-pressed="true"] { background: var(--soft); border-color: var(--muted); }
+  .parts-dialog #part-dropdown {
+    position: static;
+    width: auto;
+    max-height: none;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    scroll-padding-block: 2px;
+  }
+  .parts-dialog .result-btn { min-height: 49px; border-bottom: 1px solid var(--line); border-radius: 0; cursor: pointer; }
+  .parts-dialog .result-btn > span:first-child { min-width: 0; flex: 1; }
+  .parts-dialog .result-btn .money { flex: none; }
+  .part-add-mark { color: var(--green); }
+  .parts-footer { border-top: 1px solid var(--line); padding-top: 6px; }
+  .parts-footer .dialog-buttons { justify-content: space-between; align-items: center; }
+  .parts-receipt { color: var(--muted); font-size: 12px; min-height: 17px; overflow-wrap: anywhere; }
+  .custom-item-dialog #dialog-actions { border-top: 1px solid var(--line); }
+  .custom-item-dialog .dialog-buttons { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .custom-item-dialog .dialog-body { padding-bottom: 14px; }
+  .custom-item-form :is(input, textarea) { scroll-margin-block: 8px; }
+  .review-dialog .quote-summary { position: static; border: 0; }
+  .review-dialog .quote-summary > .card-head { display: none; }
+  .review-dialog .quote-breakdown { padding-inline: 4px; }
+  .review-dialog .summary-actions { padding-inline: 4px; }
+  .review-dialog .extra-settings { padding-inline: 4px; }
+  .review-dialog .extra-settings summary { padding-block: 13px; }
+  .review-dialog .btn { min-height: 44px; }
+  .history-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 10px; }
+  .history-actions { grid-column: 1 / -1; justify-content: end; }
+  .history-actions .btn { min-height: 44px; }
+  .builds-heading h1 { font-size: 22px; }
+  .builds-layout { display: block; }
+  #builds-view:not(.editing) .build-editor, #builds-view.editing :is(.builds-heading, .build-library) { display: none; }
+  .build-library-list { max-height: none; overflow: visible; }
+  .build-library-search input, .build-details :is(input, select), .build-part-row input { font-size: 16px; min-height: 44px; }
+  .builds-heading .btn, .build-part-actions .btn, .build-editor-actions .btn, .build-editor-heading .btn { min-height: 44px; }
+  .build-editor-heading { justify-content: start; }
+  .build-editor-heading .mobile-only { display: inline-flex; margin-right: 3px; }
+  .build-details { grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .build-part-row { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 44px; padding: 9px 12px; }
+  .build-part-row label:first-child { grid-column: 1 / 3; grid-row: 1; }
+  .build-part-row .icon-btn { grid-column: 3; grid-row: 1; height: 44px; }
+  .build-part-row label:nth-child(2) { grid-column: 1; }
+  .build-part-row label:nth-child(3) { grid-column: 2 / 4; }
+  .build-editor-footer {
+    position: sticky;
+    z-index: 2;
+    bottom: 0;
+    border-top: 1px solid var(--line);
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  }
+  .build-editor-footer .money { font-size: 17px; overflow-wrap: anywhere; }
+  body:has(#builds-view.editing:not([hidden])) .toast { bottom: calc(75px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 780px) and (max-height: 460px) {
+  .parts-dialog:has(input:focus) .part-shortcuts { display: none; }
+}
+
+@media (max-width: 445px) {
+  .workspace-nav .nav-btn > [data-icon] { display: none; }
+  .workspace-nav .nav-btn { padding-inline: 6px; }
+  .settings-grid { grid-template-columns: minmax(0, 1fr); }
+  .settings-card { padding: 14px; }
+  .full-paper { padding: 11px; font-size: 11px; }
+  .full-paper .paper-head h3 { font-size: 14px; }
+  .full-paper .paper-doc strong, .full-paper .paper-meta, .full-paper .paper-customer { font-size: 11px; }
+  .dialog-body, .dialog-head { padding: 12px; }
+}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@page{size:A4 portrait;margin:14mm 15mm 15mm}
+@media print{
+html,body{background:white!important;color:#182644;margin:0}
+.shell,dialog,.toast{display:none!important}
+#print-page{display:block!important;width:100%;font:11pt/1.36 Arial,sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+#print-page .paper-head{padding-bottom:12pt;border-color:#2454cd;break-inside:avoid}
+#print-page .paper-mark{width:33pt;height:33pt}#print-page .paper-mark .ico{width:23pt;height:23pt}
+#print-page .paper-mark.has-logo{width:55pt;height:35pt}
+#print-page .paper-preparer{font-size:10pt;margin-top:9pt}
+#print-page .paper-brand{gap:10pt}#print-page .paper-head h3{font-size:21pt}
+#print-page .paper-meta,#print-page .paper-doc strong,#print-page .paper-customer{font-size:10pt}
+#print-page .paper-customer{margin:12pt 0 8pt}
+#print-page .paper-table{margin-top:12pt}#print-page .paper-table thead{display:table-header-group}
+#print-page .paper-table th,#print-page .paper-table td{padding:6pt 5pt}
+#print-page .paper-table tr{break-inside:avoid}
+#print-page .paper-summary{width:230pt;margin-top:11pt;break-inside:avoid}
+#print-page .paper-summary div{padding:3pt 6pt}#print-page .paper-summary .paper-total{padding:6pt}
+#print-page .paper-foot{margin-top:14pt;font-size:9pt;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="workspace-bar">
+    <div class="brand">
+      <div class="brand-mark" id="brand-mark" aria-hidden="true"></div>
+      <div class="brand-copy"><div class="brand-name" id="brand-name">Keshwani Computers</div><span class="brand-sub">Quote Maker</span></div>
+    </div>
+    <nav class="workspace-nav" aria-label="Main">
+      <button class="nav-btn" type="button" data-action="page" data-page="quote" aria-label="Current quote"><span data-icon="file"></span><span>Quote</span></button>
+      <button class="nav-btn" type="button" data-action="page" data-page="history" aria-label="Saved quotes"><span data-icon="history"></span><span>Saved quotes</span></button>
+      <button class="nav-btn" type="button" data-action="page" data-page="settings" aria-label="Shop settings"><span data-icon="settings"></span><span>Settings</span></button>
+      <button class="nav-btn" type="button" data-action="page" data-page="builds"><span data-icon="builds"></span><span>Edit builds</span></button>
+      <button class="nav-btn mobile-only install-app" type="button" id="install-app" data-action="install" hidden><span data-icon="download"></span><span>Install app</span></button>
+    </nav>
+    <div class="top-actions"><span class="save-status" id="save-status" role="status"></span><button class="btn" type="button" data-action="new"><span data-icon="plus"></span>New quote</button></div>
+  </header>
+  <main class="stage">
+    <div class="content">
+      <div id="quote-view">
+        <div class="quote-heading"><h1 id="quote-title" tabindex="-1">New quotation</h1><span class="context" id="quote-reference"></span><button class="btn text" id="back-to-draft" type="button" data-action="back-to-draft" hidden>Back to draft</button></div>
+        <details class="quote-customer" id="quote-customer" open>
+          <summary><span><strong id="customer-summary">Customer details</strong><small id="preparer-summary">Choose who prepared this quote</small></span><span data-icon="down"></span></summary>
+          <div class="customer-grid">
+          <label class="field">Customer name <input id="customer-name" data-customer="name" type="text" placeholder="Optional" maxlength="160" autocomplete="off"></label>
+          <label class="field">Mobile number <input id="customer-phone" data-customer="phone" type="tel" placeholder="Optional" maxlength="40" autocomplete="off"></label>
+          <label class="field">Prepared by <select id="preparer" name="preparer"><option value="">Select name</option></select></label>
+          </div>
+        </details>
+        <div class="workgrid">
+          <div class="editor">
+            <section class="card build-card" aria-labelledby="build-heading">
+                <div class="card-head"><h2 id="build-heading"><span class="build-heading-label">Quick builds</span><span class="mobile-only build-current" id="build-current"></span></h2><button class="btn text" type="button" data-action="browse"><span class="build-browse-label">All builds</span><span class="mobile-only build-change">Change build</span><span data-icon="chevron"></span></button></div>
+              <div class="build-list" id="quick-builds"></div>
+            </section>
+            <section class="card items-card" aria-labelledby="items-heading">
+              <div class="card-head">
+                <h2 id="items-heading">Quote items <span class="items-count" id="items-sub"></span></h2>
+                <div class="items-actions">
+                  <div class="part-picker-slot" id="part-picker-slot"><div class="part-picker" id="part-picker">
+                    <label class="search"><span data-icon="search"></span><input type="search" id="part-query" aria-label="Search parts to add" placeholder="Search parts to add" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="part-results" autocomplete="off"></label>
+                    <div class="part-shortcuts mobile-only" aria-label="Popular part searches">
+                      <button type="button" class="btn" data-action="part-shortcut" data-query="SSD" aria-pressed="false">SSD</button>
+                      <button type="button" class="btn" data-action="part-shortcut" data-query="RAM" aria-pressed="false">RAM</button>
+                      <button type="button" class="btn" data-action="part-shortcut" data-query="graphics card" aria-pressed="false">Graphics</button>
+                      <button type="button" class="btn" data-action="part-shortcut" data-query="monitor" aria-pressed="false">Monitors</button>
+                    </div>
+                    <div class="part-dropdown" id="part-dropdown" hidden><div id="part-results" role="listbox" aria-label="Matching parts"></div><p class="empty-results" id="part-message" hidden></p></div>
+                    <span class="sr-only" id="part-status" role="status"></span>
+                  </div></div>
+                  <button class="btn" type="button" data-action="blank-item"><span data-icon="plus"></span>Custom item</button>
+                </div>
+              </div>
+              <div id="import-check"></div>
+              <div id="lines"></div>
+              <div class="option-strip" id="optional-strip" hidden><button class="btn text" type="button" id="optional-toggle" data-action="optional" aria-expanded="false"></button></div>
+            </section>
+          </div>
+          <aside class="card quote-summary" id="quote-summary" aria-labelledby="summary-heading">
+            <div class="card-head"><h2 id="summary-heading">Quote summary</h2></div>
+            <dl class="quote-breakdown" id="quote-breakdown"></dl>
+            <div class="summary-actions">
+              <div class="quote-total"><span>Total</span><b class="money" id="live-total"></b></div>
+              <p class="preview-message" id="print-warning" role="status" hidden></p>
+              <button class="btn primary" type="button" data-action="save"><span data-icon="check"></span><span id="save-label">Save quote</span></button>
+              <div class="output-actions">
+                <button class="btn" type="button" data-action="preview"><span data-icon="eye"></span>Preview</button>
+                <button class="btn" type="button" data-action="print"><span data-icon="print"></span>Print</button>
+              </div>
+            </div>
+            <details class="extra-settings" id="extra-settings">
+                <summary>Discount, charges &amp; notes</summary>
+                <p class="preview-message" id="charge-error" role="status" hidden></p>
+                <div class="charge-grid">
+                  <label class="field">Discount (₹)<input data-charge="discount" inputmode="decimal" placeholder="0"></label>
+                  <label class="field">Assembly charge (₹)<input data-charge="assembly" inputmode="decimal" placeholder="0"></label>
+                  <label class="field">GST<select data-charge="gstMode"><option value="none">No GST line</option><option value="extra">Add GST to total</option></select></label>
+                  <label class="field" id="tax-rate">GST rate (%)<input data-charge="gstRate" inputmode="decimal" placeholder="18"></label>
+                  <label class="field wide">Note for the customer<textarea data-customer="note" maxlength="900" placeholder="Any details to print on the quotation"></textarea></label>
+                </div>
+            </details>
+          </aside>
+        </div>
+        <div class="mobile-dock mobile-only" aria-label="Quote actions">
+          <button class="dock-review" type="button" data-action="review"><span class="dock-caption">Review &amp; save <span data-icon="chevron"></span></span><strong class="money" id="dock-total"></strong></button>
+          <button class="btn primary" type="button" data-action="mobile-parts"><span data-icon="plus"></span>Add parts</button>
+        </div>
+      </div>
+      <section id="history-view" hidden><div class="page-head"><h1>Saved quotes</h1></div><div class="card history-list" id="history-list"></div></section>
+      <section id="settings-view" hidden><div class="page-head"><div><h1>Shop settings</h1><p>Set the shop details that appear on the quotation.</p></div></div><form class="card settings-card" id="settings-form">
+        <section class="logo-setting" aria-labelledby="logo-heading">
+          <div class="logo-sample" id="logo-sample" aria-hidden="true"></div>
+          <div class="logo-details">
+            <h2 id="logo-heading">Shop logo</h2>
+            <p id="logo-hint">Saved on this device for quote previews and prints. PNG, JPG or WebP, up to 10 MB.</p>
+            <input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp" hidden>
+            <div class="logo-actions">
+              <button class="btn" type="button" id="logo-upload" aria-describedby="logo-hint">Upload logo</button>
+              <button class="btn text danger" type="button" id="logo-remove" hidden>Remove logo</button>
+            </div>
+            <p id="logo-error" role="status" hidden></p>
+          </div>
+        </section>
+        <div class="settings-grid">
+          <label class="field">Shop name<input name="shop" required maxlength="100"></label>
+          <label class="field">Shop phone<input name="phone" type="tel" maxlength="85"></label>
+          <label class="field wide">Shop address<input name="address" maxlength="200"></label>
+          <label class="field">Default assembly charge (₹)<input name="assembly" inputmode="decimal"></label>
+          <label class="field">Quote valid for (days)<input name="valid" type="number" min="0" max="365"></label>
+          <label class="field wide">Terms on the quotation<textarea name="terms" maxlength="750"></textarea></label>
+        </div>
+        <div class="settings-actions"><button class="btn primary" type="submit">Save shop settings</button></div>
+      </form></section>
+      <section id="builds-view" hidden>
+        <header class="page-head builds-heading">
+          <h1>Edit builds</h1>
+          <button class="btn primary" type="button" data-action="new-build"><span data-icon="plus"></span>New build</button>
+        </header>
+        <div class="builds-layout">
+          <section class="card build-library" aria-label="Build library">
+            <div class="build-library-search">
+              <label class="search"><span data-icon="search"></span><input id="build-search" type="search" placeholder="Search builds" aria-label="Search build library" autocomplete="off"></label>
+            </div>
+            <div class="build-library-list" id="build-library-list"></div>
+          </section>
+          <section class="card build-editor" aria-labelledby="build-editor-title">
+            <header class="card-head build-editor-heading">
+              <button class="btn text mobile-only" type="button" data-action="build-library">‹ Builds</button>
+              <h2 id="build-editor-title" tabindex="-1">Build details</h2>
+            </header>
+            <p class="empty-results" id="build-editor-empty">Choose a build to edit its parts and prices.</p>
+            <form id="build-editor-form" novalidate hidden>
+              <div class="build-details">
+                <label class="field">Build name<input name="name" maxlength="160" required></label>
+                <label class="field">Category<select name="group"></select></label>
+              </div>
+              <div id="build-source-notes"></div>
+              <div class="card-head build-parts-head">
+                <div><h2>Parts <span class="items-count" id="build-part-count"></span></h2><p class="build-optional-note">Quantity 0 keeps a part optional.</p></div>
+                <div class="build-part-actions">
+                  <button class="btn" type="button" data-action="build-catalog"><span data-icon="search"></span>Find part</button>
+                  <button class="btn" type="button" data-action="build-row-add"><span data-icon="plus"></span>Custom part</button>
+                </div>
+              </div>
+              <div id="build-part-rows"></div>
+              <p class="empty-results" id="build-parts-empty">Add a catalogue part or enter a custom part.</p>
+              <p id="build-error" role="alert" hidden></p>
+              <footer class="build-editor-footer">
+                <div class="field">Build total<strong class="money" id="build-editor-total"></strong></div>
+                <div class="build-editor-actions">
+                  <button class="btn" type="button" data-action="build-library">Cancel</button>
+                  <button class="btn primary" type="submit">Save build</button>
+                </div>
+              </footer>
+            </form>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title" tabindex="-1"></h2><button class="icon-btn" type="button" data-action="close" aria-label="Close" title="Close"><span data-icon="close"></span></button></div>
+  <div class="dialog-body" id="dialog-body"></div>
+  <div class="dialog-actions" id="dialog-actions" hidden></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<section class="paper" id="print-page" aria-label="Quotation"></section>
+<script type="application/json" id="data">{"presets":[{"id":"A17","name":"Core 2 Duo","group":"Intel","source":"A4:D17","alias":"core 2 deo","items":[["Core 2 duo+ fan",600,1],["Mb h41 ZEBRO d3",2100,1],["4gb ram",750,1],["Hdd 500gb",1100,0],["Ssd 256gb evm",1200,1],["Cabinet",1300,1],["Led 15.4 led",2500,1],["Key mouse",450,1],["Max secure antivirus",300,1],["Wifi",250,1],["Ups",1900,0],["Speaker 2.0",300,0]],"checks":[]},{"id":"A32","name":"Core i5 2nd Gen","group":"Intel","source":"A21:D32","alias":"i5/ 2100","items":[["I5 2nd GENRATION+ fa",1500,1],["Mb h61",2000,1],["8gb 3 evm",1600,1],["Ssd 256gb sata",3500,1],["CABINET zebronics",3900,1],["Led 32\"",11500,1],["Key mouse RGB",750,1],["WIFI",200,0],["NET P",300,0]],"checks":[]},{"id":"A49","name":"Core i7 4th Gen","group":"Intel","source":"A36:D49","alias":"","items":[["Procc i7 4th GEN WITH FAN",3500,1],["Mb zebro h81",2700,1],["8GB DDR3 RAM evm",2000,1],["SSD 256GB SATA foxin",3500,1],["Cabinet WHITE zebro smps ANT",3000,1],["LED INTEX 24\"",6500,1],["KEY MOUSE WIRELESS LAPCARE",800,1]],"checks":[]},{"id":"A66","name":"Core i5 6th Gen · basic","group":"Intel","source":"A52:D66","alias":"i5 4100","items":[["I5 6th with fan",2200,1],["MB ZEBRONICS Z310",5100,1],["RAM 8GB4 CONSISTENT",4500,1],["Ssd 256gb sata FOXIN PRO",2900,0],["CABINET ant esports",2500,1],["KEY MOSUE ZEBRO WLESS",850,0],["USB WIFI",200,0],["LED ZEBSTER 19''",2500,0]],"checks":[["A58","Sheet amount ₹850 differs from rate × quantity."],["D66","Sheet total ₹15150. Recalculated total ₹14300."]]},{"id":"A83","name":"Core i5 4th Gen","group":"Intel","source":"A70:D83","alias":"","items":[["I5 4TH With fan",2600,1],["Mb intex /lapcare H81",2900,1],["Ram 8gb ddr3 evm",1700,1],["Ssd 256gb sata",2900,1],["Cabinet zebroincs and smps otek",1800,1],["LED 22\" zebronics./enter /",5400,1],["KEY MOUSE zebro",400,1],["USB WIFI",200,1]],"checks":[]},{"id":"A101","name":"Core i3 7th Gen · DDR3","group":"Intel","source":"A87:D101","alias":"","items":[["I3 7th gen with fan",1500,1],["Mb zebronics h110 d3",4700,1],["8GB D3",2100,1],["Ssd 256gb sata",3400,1],["Cabinet fingers",2400,1],["LED LAPCARE/frontech 19\"",2500,1],["Key mouse HP",800,1],["Wifi",200,1],["Net p",300,1]],"checks":[]},{"id":"A119","name":"Core i5 6th Gen · DDR3","group":"Intel","source":"A105:D119","alias":"","items":[["I5 6th Gen with fan",2000,1],["Motherboard zebroZ310",4900,1],["8GB RAM DDR4",3600,1],["SSD 512GB NVME",4500,1],["Cabinet WHITE WITH SMPS",3100,1],["GRAPHICS 4GB",4100,1],["Wifi + BT",350,1]],"checks":[]},{"id":"A139","name":"Core i5 7th Gen · H110","group":"Intel","source":"A125:D139","alias":"","items":[["I5 7TH WITH FAN",2600,1],["Mb zebronics H110",5100,1],["8gb3 ram",1700,2],["Ssd 256gb sata",2900,1],["Ant cabinet with artis smps",4000,1],["Key mouse dell",700,1],["USB WIFI",200,1],["HDD 500GB",1950,1]],"checks":[]},{"id":"A157","name":"Core i7-12700K","group":"Intel","source":"A145:D157","alias":"i7 12th","items":[["I7 12th 12700k",30500,1],["MB ASUS 790 m plus d4",20900,1],["8gb xpg d4 3200 rgb",2500,2],["Ssd WD 500gb blud nvme",3100,1],["Cabinet Ant Esport Gaming",3500,1],["1050ti GRAPHIC Asus 4gb",13200,1],["POW SUP 650W COOLER MS",5500,1],["Hyper 212 spectrum v3",2600,1],["Hard disc 2tb wd",4900,1]],"checks":[]},{"id":"A179","name":"Core i7-12700F · Gigabyte","group":"Intel","source":"A167:D179","alias":"i7 12th","items":[["I7 12th 12700f",23000,1],["MB gigabyte prime b760ma d4",9300,1],["16gb corssair d4 3200",3900,2],["Ssd WD 1000gb blud nvme",11700,1],["Cabinet Ant Esport Gaming",3500,1],["Rtx 3050 GRAPHIC Asus 6gb",21500,1],["POW SUP 650W COOLER MS",5500,1],["Led samsung 24\"",8500,1],["Wifi",250,1],["Net protector",300,1]],"checks":[]},{"id":"A196","name":"Core i7 12th Gen F · ASUS","group":"Intel","source":"A183:D196","alias":"i7 12th","items":[["I7 12th f procc",21200,1],["MB ASUS 760 mcs d4",11300,1],["8gb4 xpg d4 d30",3400,1],["Ssd 512gb nvme crucial",3700,1],["Cabinet antec elite 360",3600,1],["Hdd 1tb wd blue",4500,1],["Power supply 550wt coolerms",4300,1],["Led hp 24f",10900,1],["Key mosuse rgb ant/zebro",1300,1],["Usb wifi n300 fingers/artis",450,1],["Net pro",300,1],["Graphics 4gb 1650 asus dual",13600,1]],"checks":[]},{"id":"A226","name":"Core i5 9th Gen · ASRock","group":"Intel","source":"A212:D226","alias":"","items":[["Procc i5 9th gen with fan",6500,1],["Mb asrock H370",5500,1],["8gb4 EVM",4200,2],["Ssd 256gb sata",3500,1],["CABINET ant/FINGURES",2500,1],["Led intex 24\"\"",6200,0],["Key mouse dell",850,0],["Wifi",250,0],["ANTIVIRUS",300,0],["Graphic card 6500 4gb",11900,0]],"checks":[]},{"id":"A243","name":"Dell server & office bundle","group":"Other","source":"A232:D243","alias":"","items":[["DELL DESKTOP SERVER T150",84500,1],["DELL DESKTOP VOSTRO I312TH/8GBRAM/512GB SSD/20\"LED WIN11",41000,3],["EPSON TMT82 PRINTER",11000,3],["TSC 244 PRO LABLE PRINTER",12900,1],["HONNEYWELL HF680 BARCODE SCANNER",6500,1]],"checks":[]},{"id":"A268","name":"Dell Vostro & printers","group":"Other","source":"A258:D268","alias":"","items":[["Dell Vostro DT 3710 with 20-inch monitor — I5-12/8GB / 512 GB SSD W11+ MSO/03 YRS",56200,1],["Dell Vostro DT 3710 with 20-inch monitor — I3-12/8GB / 512 GB SSD W11+ MSO/03 YRS",41200,3],["EPSON TMT82 THERMAL PRINTER",11000,3],["TSC LABLE PRINTER 244 PRO",12900,1],["HF 680 HONNEYWELL 2D SCANNER",8300,3]],"checks":[["A260","Sheet amount ₹124500 differs from rate × quantity."],["D268","Sheet total ₹251500. Recalculated total ₹250600."]]},{"id":"A286","name":"Core i5 10th Gen · ASRock","group":"Intel","source":"A274:D286","alias":"","items":[["Procc i5 10th gen with fan",10500,1],["Mb ASROCK 410",5000,1],["8gb ram ddr4 crucial 3200mhz",2300,1],["SSD evm 500GB NVME",4000,1],["Cabinet fingers",2500,0],["USB WIFI",250,1],["ANTIVIRUS",300,1],["LED ZEBRONICS 24\"",6100,0],["KEY MOUSE DELL",850,0],["SMPS COOLER MASTER",3400,0],["HYPERX COOLER MASTER",2300,0]],"checks":[]},{"id":"A308","name":"Core i5 8th Gen","group":"Intel","source":"A294:D308","alias":"","items":[["Mb zebronics H310",5100,1],["8GB RAM DDR4",4800,1],["SSD 512gb sata PNY",6200,1],["CABINET fingures/artis",2500,1],["LED DELL 22\"",6600,1],["KEY MOUSE dell",800,1],["WIFI zebro",250,1],["NET P",300,1]],"checks":[]},{"id":"A331","name":"Core i5 6th Gen · Z110","group":"Intel","source":"A317:D331","alias":"","items":[["I5 6th gen with fan",2600,1],["Mb zebronics z110",4300,1],["8gb DDR3",1800,1],["Ssd 256gb sata",3500,1],["Cabinet zebro",1500,1],["LED Zebronics 25\"",6500,1],["Key mouse HP",800,1],["Wifi",250,1],["Net p",300,1]],"checks":[]},{"id":"A353","name":"Core i5 12th Gen · with monitor","group":"Intel","source":"A339:D353","alias":"","items":[["I5 12TH GEN WITH FAN",15600,1],["Mb ASus 610",6500,1],["8gb ram ddr4 hikvision 3200mhz",1900,2],["NVME 500GB SSD xpg",3600,1],["Cabinet fingures/artis",2500,1],["Usb wifi",250,1],["Net protector",300,1],["Led enter 24\"",5500,1],["Key mouse hp",800,1]],"checks":[]},{"id":"A382","name":"Core i3 7th Gen · H310","group":"Intel","source":"A368:D382","alias":"","items":[["I3 7TH GEN WITH FAN intel",1400,1],["Mb zebro h310",4500,1],["8gb DDR4 evm / hik",4200,1],["SSD 128 NVME ACER",3500,1],["Cabinet FINGURES",2500,1],["Key mouse hp",800,1],["Anti virus",300,1],["Wifi",200,1],["LED LAPCARE 19\"",2500,1],["Hdd 500 gb",2400,1]],"checks":[]},{"id":"A400","name":"Core i5 11th Gen","group":"Intel","source":"A387:D400","alias":"i5 11 TH","items":[["I5 11th gen inbuild graphic",12200,1],["MB ASUS H510 D4",6500,1],["16GB DDR4 (8gbx2pcs)",7800,1],["SSD 256 foxin sata",3100,1],["Cabinet rgb fingures",2500,1],["Key mouse hp",800,1],["Wifi",250,1],["LED zebronics 25\"",6100,1],["Hdd consistant 1tb",5400,1]],"checks":[]},{"id":"A421","name":"Core i5 10th Gen · with monitor","group":"Intel","source":"A406:D421","alias":"","items":[["Procc i5 10th gen with fan",12700,1],["Mb msi 410",6900,1],["8gb ram ddr4 HIKVISION/evm",4800,1],["Ssd 500gb SATA COLOURFUL",6000,1],["CABINET fingures",2500,1],["Led dell 22\"",6400,1],["Key mouse dell",850,1],["Wifi",250,1],["ANTIVIRUS",300,1]],"checks":[]},{"id":"F18","name":"Core i5 12th Gen","group":"Intel","source":"F4:I18","alias":"i5 12th","items":[["INTEL I5 12TH INBUILD",15500,1],["Mb asus h610 d4",6500,1],["SSD 500GB SATA",6100,1],["8gbddr4 evm 3200mhz",4600,1],["Cabinet fingers",2500,1],["Usb wifi",200,1],["Key mouse hp wired",850,1]],"checks":[]},{"id":"F32","name":"Core i7 14th Gen · RTX 5060 Ti","group":"Intel","source":"F21:I32","alias":"i7 14th","items":[["I7 14th F",34100,1],["MB MSI B760 D5 WIFI 4 RAM",15300,1],["16GB DDR5 CORSAIR 6000mhz",30500,1],["Ssd nvme wd blue 1tb gen",16900,1],["Cabinet ant x7",5100,1],["Graphics 5060ti GIGABYTE 16GB",97000,1],["Smps coolermaster 850wt gold",10900,1],["AIO DEEPCOOL LE360 V2",6900,1]],"checks":[]},{"id":"F48","name":"Ryzen 5 5500","group":"Ryzen","source":"F35:I48","alias":"","items":[["RYZEN 5 5500",9800,1],["MB MSI A520",5400,1],["8gb evm ram ddr4",4300,2],["SSD 512GB COLORFUL SATA",6200,1],["CABINET RGB WITH 500WT SMPS",4500,1],["GRAPHICS 4GB 1050TI NEXTRAN",14300,1],["Usb wifi",200,1],["NET PRO PRO",300,1],["Key mouse dell",850,1]],"checks":[]},{"id":"F64","name":"Core Ultra 9 · Gaming","group":"Intel","source":"F52:I64","alias":"","items":[["CORE 9 285K",56500,1],["MB ASUS B890 prime wifi d5",28500,1],["Ram XPG RIPJAWS S5 48gb D5 5200mhz",11100,1],["Cabinet MSI 120",3800,1],["SSD Crucial 1tb p3 plus",5600,1],["Smps ant 850wt gold",7100,1],["Grphics msi rtx 4060ti 16gb d6",53500,1],["AIO MSI M240 LIQUID COOLER",5900,1]],"checks":[["F53","Sheet amount ₹58500 differs from rate × quantity."],["I64","Sheet total ₹202000. Recalculated total ₹172000."]]},{"id":"F89","name":"Refurbished Core i3 4th Gen","group":"Refurbished","source":"F77:I89","alias":"","items":[["I3 4th gen",1000,1],["Zebro h81 mb",2300,1],["8gb ram EVM",1100,1],["Ssd evm 256gb",1400,1],["Net pro",300,1],["Key mouse zebro",400,1],["Wifi dongle",250,1],["Cabinet evm",1400,1],["Monitor frontech 19\"",2600,1]],"checks":[]},{"id":"F105","name":"Core i5 14th Gen F","group":"Intel","source":"F94:I105","alias":"i5 (14th gen)","items":[["I5 14TH F",16900,1],["MB ASUS H610",6300,1],["16gb ddr4 EVM",7600,1],["SSD NVME ACER 512GB",7500,1],["CABINET RGB 3/4 FAN",3500,1],["SMPS 55O WT COOLERMASTER",4400,1],["GRAPHICS msi 4 hdmi",9500,1]],"checks":[]},{"id":"F125","name":"Core i5 6th Gen · Z310","group":"Intel","source":"F111:I125","alias":"","items":[["I5 6th Gen with fan",2400,1],["Motherboard zebro Z310 d4",5000,1],["8GB RAM DDR4 evm",4600,1],["Ssd 256gbevmSATA",2900,1],["Cabinet fingures/ant",2500,1],["Key mouse HP",800,1],["Net Pro Antivirus",300,1],["Wifi",250,1],["HDD 1TB CONSISTENT",4900,1]],"checks":[]},{"id":"F140","name":"Core i7 12th Gen F · MSI","group":"Intel","source":"F128:I140","alias":"i7 12700th","items":[["I7 12th F",32800,1],["Mb msi b760d4",8400,1],["16gb d4 hikvision 3200mhz",9200,1],["SSD 480GB NVME CRUCIAL",6800,1],["CABINET ZEBRONICS 3 RGB FAN",3800,1],["POWER SUPPLY COOLERMASTER 750WT",6600,1],["CPU FAN COOLERMASTER SINGLE",2400,1],["GRAPHICS 8GB 5060 MSI",35700,1],["KEY MECHNICAL HP",1900,1],["LED BENQ 2791",9700,1],["Mouse hp wired",280,1]],"checks":[["F137","Sheet amount ₹2500 differs from rate × quantity."],["I140","Sheet total ₹118180. Recalculated total ₹117580."]]},{"id":"F157","name":"Core i5 12th Gen F · RX 550","group":"Intel","source":"F144:I157","alias":"i5 12 TH","items":[["I5 12th f gen",14500,1],["MB ASUS H610 D4",6000,1],["8GB DDR4 EVM 3200MHZ",4800,1],["SSD 256GB SATA SSD",4200,1],["Cabinet rgb",2500,1],["SMPS 500 WT ARTIS",2000,1],["Hdd 500gb",2500,1],["LED zebronics 25\"",6000,1],["4GB ASROCK RX550",9700,1]],"checks":[]},{"id":"F174","name":"Ryzen 5 5500GT","group":"Ryzen","source":"F162:I174","alias":"R5 5000 SERIES","items":[["RYZEN 5 5500gt",17000,1],["MB asus a520",5600,1],["8gb4 evm",4600,1],["Ssd foxin/evm/colourfull 512gb",6000,1],["CABINET fingures",3500,1],["Key mouse dell",850,1],["Wifi",250,1],["ANTIVIRUS",300,1],["Artis gaming smps",1300,1],["Led 27\" frontech curved",8900,1]],"checks":[]},{"id":"F195","name":"PC upgrade","group":"Other","source":"F184:I195","alias":"","items":[["4gb ram",750,1],["Ssd crucial 500gb",2700,1],["Cabinet RGB",2500,1],["Graphics 4gb 730 MSI",6500,1]],"checks":[]},{"id":"F220","name":"Core i3 10th Gen · Crucial SSD","group":"Intel","source":"F207:I220","alias":"i3 10 th","items":[["I3 10th",7900,1],["Unnamed item",5500,1],["8gb crucial ram 3200mhz",1700,1],["SSD crucial 500GB CRUCIAL",3400,1],["ARTIS VIP GOLD SMPS",2100,1],["CABINET ANTESPORTS",2800,1]],"checks":[["F209","The sheet has a priced line with no item name."]]},{"id":"F239","name":"Core i7 12th Gen F · DDR5","group":"Intel","source":"F227:I239","alias":"i7 12th","items":[["I7 12F",22500,1],["ASUS B760 D5 WIFI",11700,1],["16GB ram CORSAIR D5 5200mhz",16500,1],["SSD GIGABYTE 500GB NVME",5800,1],["CABINET MSI 3 RGB FAN",3700,1],["SMPS 550 WT COOLERMASTER",4400,1],["GRAPHICS MSI 6GB 3050",16900,1],["CPUCOOLER MASTER",2100,1],["HDD 2TBDESKTOP WD/TOSHIBA",8700,1]],"checks":[]},{"id":"F257","name":"Intel 14th Gen · KF build","group":"Intel","source":"F245:I257","alias":"i5 14th","items":[["I5 14700 KF No Fan",28500,1],["B790MA WIFI D5",19900,1],["16GB ram XPG LANCER D5 6000mhz",6200,1],["SSD P3 PLUS CRUCIAL 1TB NVME",5500,1],["CABINET ANT gaming",5500,1],["SMPS COOLERMASTER 750WT BROWNGE",6900,1],["GRAPHICS GIGABYTE 8GB 4060",28750,1],["COOLANT ANT LS 520",4500,1]],"checks":[]},{"id":"F282","name":"Core i5 10th Gen · starter","group":"Intel","source":"F271:I282","alias":"","items":[["Procc i5 10TH GEN INBUILD GRP",11500,1],["MB ASUS H510",5900,1],["RAM 8GB CRUCIAL 3200MHZ",1700,1],["Ssd crucial nvme 500gb p3",3400,1],["CABINET fingers/artis",2500,1]],"checks":[]},{"id":"F310","name":"Core Ultra 5 245K","group":"Intel","source":"F295:I310","alias":"","items":[["INTEL ULTRA 5 245K",22100,1],["MB GIGA GAMING D5 WIFI",15100,1],["16GB RAM DDR5 CORSAIR 6000MHZ",19200,1],["GRAPHICS GIGA 6GB 3050",17800,1],["SSD GIGABYTE 500GB NVM",6100,1],["SMPS COOLERMASTER 650 WT",5600,1],["COOLERMASTER HYPER 620S",3700,1],["HDD BARACUDA 2TB",8900,1],["CYSTAL X7 ANT",5100,1]],"checks":[]},{"id":"F327","name":"Core i5 12th Gen F · starter","group":"Intel","source":"F315:I327","alias":"i5 12th inbuild","items":[["I5 12th procc F SERIES",10900,1],["MB Asus h610",6200,1],["16gb d4 XPG",2800,1],["Ssd 1TB CRUCIAL nvm P3 PLUS",5400,0],["Cabinet fingers/artis",2500,0],["LED DELL 24\" BORDERLESS",11100,0]],"checks":[]},{"id":"F342","name":"HP 24-inch All-in-One & printer","group":"Other","source":"F335:I342","alias":"","items":[["HP all in one desktop 24-cr0271in (Shell White):-- — AMD Ryzen 5 7520U, 16 GB DDR5 RAM, 512 GB SSD, UMA Graphics, USB C type, USB Type A, 1 HDMI Out, 24” Antiglare IPS FHD display, IR web camera, HP White Wireless keyboard + Mouse, Windows 11 Home Basic, MS Office H&S 2024, 1 year warranty.",80000,2],["PRINTER CANON 6030",14200,1]],"checks":[]},{"id":"F382","name":"Label printer, UPS & battery","group":"Other","source":"F368:I382","alias":"","items":[["TSC 244 PRO",13500,1],["TVS BSL 100",2150,1],["MICROTEK 1550VA",6800,1],["SOLATUBLAR EXIDE 200AH",16500,2]],"checks":[]},{"id":"K19","name":"Ryzen 7 5700G","group":"Ryzen","source":"K5:N19","alias":"","items":[["RYZEN 7 5700G",21600,1],["MB MSI B550 D4 2 RAM SLOT",6600,1],["CABINET FINGERS",1800,1],["16GB D4 XPG ADATA 3200MHZ",13400,1],["SMPS 550 WT COOLERMASTER",4400,1],["SSD 500 GB PNY SATA",6000,1],["LED DELL 24\"IPS",8600,1],["KEY MOUSE DELL WIRED",850,1],["USB WIFI DLINK",650,1]],"checks":[]},{"id":"K32","name":"Core 2 Duo · with monitor","group":"Intel","source":"K22:N32","alias":"","items":[["C2D + FAN",600,1],["Mb 412",2300,1],["4gb ram ddr 3",1250,1],["HDD 500GB",1350,1],["Cabinet",1350,1],["LED 19\" ZABION",4800,1],["Key mouse",700,1]],"checks":[]},{"id":"K47","name":"Core i5 6th Gen · H110","group":"Intel","source":"K36:N47","alias":"","items":[["I5 6th Procc",4000,1],["MB zebro h110",3700,1],["8gb ram ddr4",1600,1],["SSD 256gb",1700,1],["Cabinet fingures/artis",2500,1],["Wfi and antivirus",550,0],["K+m zebronics",400,1],["Led",2900,0]],"checks":[]},{"id":"K65","name":"Core i7 14th Gen · ASUS","group":"Intel","source":"K51:N65","alias":"i7 (14th gen)","items":[["Procc i7 14th F",32900,1],["AYW B760 ASUS 2RAM WFI D5",11500,1],["16GB D5 CRUCIAL D5 5200 MHZ",26500,1],["SMPS COOLERMATER 850WT GOLD",9600,1],["GRAPHICS ASUS 16GB 5060TI",97000,1],["CABINET MSI A120",4200,1],["SSD WD BLUE 1TB NVME",16500,1],["COOLANT 2 FAN COOLERMASTER RGB",6800,1],["WIN 11 LEGAL KEY",2000,1]],"checks":[]},{"id":"K83","name":"Core i5 12th Gen · RTX 4060","group":"Intel","source":"K71:N83","alias":"","items":[["CPU FAN INTEL ORG",700,1],["SSD CRUCIAL P3 PLUS 1TB NVME",5700,1],["16GB D4 CORSAIR 3200MHZ",2900,1],["GIGABYTE 3060 12GB",null,0],["GIGABYTE 8GB 4060 3 FAN",30700,1],["Coolermaster 650 wt",5700,1]],"checks":[]},{"id":"K110","name":"Core i3 10th Gen · MSI","group":"Intel","source":"K100:N110","alias":"","items":[["I3 10TH processor inbuild",10100,1],["MB MSI H410",6000,1],["Ssd foxin 256gb sata",3200,1],["4gb evm ram ddr4",2100,1],["Cabinet REGULAR heavy smps WHITE",2600,1],["Key mouse hp",800,1],["LED DELL 20\"",6000,1],["Ups zebronics",1900,1],["HDD CONSISTENT 500GB",1900,1],["USB WIFI/ANTI VIRUS",500,1]],"checks":[]},{"id":"K126","name":"Projector & installation","group":"Other","source":"K114:N126","alias":"PROJECTOR","items":[["ZEBRONICS PIXA PLAY 16",21500,1],["SCREEN 4 BY 6",3000,1],["CEIL MOUNTING KIT",1200,1],["CABLE HDMI 15 MTR",1500,1],["INSTALATION CHARGES",1500,1]],"checks":[]},{"id":"K143","name":"Ryzen 5 5600G","group":"Ryzen","source":"K131:N143","alias":"R5 5000 SERIES","items":[["Ryzen 5 5600g",13000,1],["Msi b550 d4",6250,1],["16gb4 xpg /corsair",10600,1],["Ssd 480gb crucial nvme e100",7800,1],["Cabinet 4 rgb",3500,1],["Smps ant rx650",3300,1],["Graphics rx6600",27100,1],["Msi 25\" 144hz",7250,1]],"checks":[]},{"id":"K159","name":"Ryzen 5 5600GT","group":"Ryzen","source":"K147:N159","alias":"R5 5000 SERIES","items":[["RYZEN 5 5600GT",16900,1],["MB MSI A520",5100,1],["8gb ram ddr4",4800,1],["Ssd 256gb evm nvme",4900,1],["CABINET enter white",3500,1],["Led 27\" frontech curved",8700,1],["Key mouse white rgb",1300,1],["Wifi",250,1],["ANTIVIRUS",300,1],["Printer canon g2012",10500,1]],"checks":[]},{"id":"K179","name":"Core i5 10th Gen · MSI","group":"Intel","source":"K165:N179","alias":"i5 10 th","items":[["I5 10TH procc intel",13700,1],["MB MSI H410",6900,1],["8GB RAM DDR4",4800,1],["SSD 512gb sata PNY",6200,1],["CABINET fingures/artis",2500,1],["LED INTEX 22\"",6600,1],["KEY MOUSE dell",800,1],["WIFI zebro",250,1],["NET P",300,1]],"checks":[]},{"id":"K200","name":"Core i5 12th Gen · H610","group":"Intel","source":"K188:N200","alias":"","items":[["I5 12th Processor",17500,1],["Motherboard H610",6300,1],["16gb ram 4 crucial 3200 mhz",4000,1],["Ssd crucial 512 Nvme",3500,1],["Cabinet fingures/artis",2500,1],["Power Supply artis 450R",1300,1],["LED samsung 24\" borderless full hd",7800,1],["Keyboard mouse dell wireless",1300,1],["Graphic card 4gb asrock rx550",7500,1]],"checks":[]},{"id":"K221","name":"Ryzen 5 4500","group":"Ryzen","source":"K209:N221","alias":"","items":[["R5 4500 Processor",8900,1],["Motherboard 450 msi",6400,1],["8gb ram 4 crucial",1700,1],["Ssd crucial 512 Nvme",3100,1],["Cabinet fingures/artis",2500,1],["Power Supply 800watt frontech",1300,1],["LED samsung 24\" borderless full hd",8600,0],["Keyboard mouse dell wireless",1300,0],["WINDOWS 10 DIGITAL KEY",1000,0],["Graphic card 4gb3 zebronics 730",3400,1]],"checks":[]},{"id":"K240","name":"Core i5-12400 · ASUS","group":"Intel","source":"K228:N240","alias":"","items":[["I5 12400 Processor",17500,1],["Motherboard h610 asus",6500,1],["8gb ram 4 evm",4800,2],["Ssd 512 sata pny/colorful",5900,1],["Cabinet zebronics /lapcare",2500,1],["Keyboard mouse dell",null,1],["Net p",300,1],["Wifi usb",250,1]],"checks":[["K234","The sheet shows rate 0 and quantity 850. Confirm the rate and quantity."]]},{"id":"K257","name":"Core i5 10th Gen · H510","group":"Intel","source":"K245:N257","alias":"","items":[["I5 10th Processor",13500,1],["Motherboard H510",7200,1],["8gb ram 4",4800,2],["Ssd 512 sata",5900,1],["Cabinet fingures/artis",2500,1],["LED samsung 27\" borderless full hd",9900,1],["Keyboard mouse dell",800,1],["Net p",300,1],["Wifi usb",250,1]],"checks":[]},{"id":"K275","name":"Dell Vostro & Epson printer","group":"Other","source":"K261:N275","alias":"","items":[["DELL DESKTOP VOSTRO WITHN ABOVE CONFIG — I3 14TH GENRATION, 8GB RAM, 512 GB SSD, 20\" LED, KEYBOARD MOUSE DELL",45000,5],["PRINTER EPSON PLQ 35",24500,1]],"checks":[]},{"id":"K297","name":"Ryzen 7 7700X","group":"Ryzen","source":"K285:N297","alias":"R7 7000","items":[["RYZEN 7 7700X NO FAN",28200,1],["GIGABYTE X850 GAMING PLUSWI",16900,1],["RAM 16GB CORSAIR RGB",22900,1],["CRUCIAL E100 1TB GEN 4 NVME",11000,1],["CPU FAN COOLERMASTER SINGLE",2500,1],["SMPS COOLERMASTER 750WT GOLD",10900,1],["12GB 5070 GIGABYTE OC",72500,1],["CABINET DEEPCOOL/CIRCLE",6000,1]],"checks":[]},{"id":"K318","name":"Biometric & SMS package","group":"Other","source":"K305:N318","alias":"","items":[["MANTRA MSD1K — THUMB FACE CARD",6900,1],["SMS PACK 100000 SMS",30680,1],["SMS PACK 50000 SMS",17700,1],["SMS PACK 10000 SMS",3540,1]],"checks":[]},{"id":"K339","name":"Ryzen 7 5700X","group":"Ryzen","source":"K326:N339","alias":"","items":[["RYZEN 7 5700x with fan",17200,1],["Mb msi b550 wifi d4",10500,1],["8+8gb evm ram ddr4 3200mhz",4600,2],["Ssd acer nvme 512gb",8500,1],["Smps coolermaster 550wt",4500,1],["Cabinet zebronics 4 fan",3900,1],["Graphics 6500xt gigabyte 4gb",17900,1]],"checks":[]},{"id":"P17","name":"Core i3 9th Gen","group":"Intel","source":"P5:S17","alias":"","items":[["I3+ fan (9th gen",7000,1],["Mb h310",4900,1],["8gb ram",2500,1],["Hdd 500gb",1300,1],["SSD 120GB",1900,1],["Cabinet",1600,1],["Led 20\" dell",5500,0],["Key mouse dell",750,0],["Max secure antivirus",400,1],["WIFI USB",250,1],["Graphic c ard · 1gb",2500.0,1]],"checks":[["P16","Rate inferred from the sheet amount."]]},{"id":"P33","name":"Core i3 10th Gen · H510","group":"Intel","source":"P22:S33","alias":"","items":[["I3 + fan (10th gen)",10000,1],["Mb h510 asus/asrock/msi",5600,1],["8gb ram 4 hikvision/crucial",4800,1],["Ssd foxin 256gb",3600,1],["Cabinet fingures/artis/lapcare",2400,1],["Hdd toshiba 500gb",3000,0],["Key mouse",400,0],["Led frontech 18.5\"",4000,0],["Max secure antivirus",300,0],["Wifi/antivirus",500,1],["Graphic card 1gb",2500,0]],"checks":[]},{"id":"P48","name":"Refurbished Acer Core i3 6th Gen","group":"Refurbished","source":"P36:S48","alias":"","items":[["I3+ fan (6th gen)",3500,1],["BAREBONE",4500,1],["8gb ram ddr3",1800,1],["Ssd 500gb",2500,1],["Cabinet ZEBRONICS",1700,0],["Ssd evm 512gb",4000,0],["K+m dell",750,1],["Max secure antivirus",350,1],["WIFI USB",250,1],["Led samsung 22\"",7900,1],["Ups artis",2200,0],["Graphic card 2gb5",4400,0]],"checks":[]},{"id":"P66","name":"Core i3 14th Gen · Gigabyte","group":"Intel","source":"P54:S66","alias":"","items":[["I3 14TH Procc",13700,1],["GIGABYTE 610",6400,1],["COOLERMASTER 450WT",3400,1],["8GB RAM DDR4 EVM",4800,2],["LED DELL 24\" IPS",10900,1],["Ssd 500gb NVME CRUCIAL",9600,1],["Cabinet fingers",2500,1],["KEY MOUSE USB DELL",850,1],["WIFI USB DLINK",700,1]],"checks":[]},{"id":"P85","name":"Core i9 14th Gen","group":"Intel","source":"P74:S85","alias":"i9 (14th gen)","items":[["CORE I9 14900K",46700,1],["MB Z790 AERO G",33500,1],["GEN 4 990 PRO SSD SAMSUNG 1TB NVME",10600,1],["NON RGB CORSAIR KIT",10500,1],["SMPS COOLERMASTER 1250GOLD",20800,1],["GRAPHIC CARD 8GB 4060 GIGABYTE",31000,1],["CABINET TD500 COOLER MASTER",9200,1],["DEEPCOOL",null,1]],"checks":[["P81","Rate missing in the sheet."]]},{"id":"P124","name":"Refurbished Acer Core i7 6th Gen","group":"Refurbished","source":"P112:S124","alias":"i7 6th ACER","items":[["I7 6th",6750,1],["BAREBONE",4500,1],["8GB RAM DDR4 CRUCIAL",1500,1],["SSD 512gb SATA",1950,1],["GRAPHIC CARD ZEBRONICS 2gb3",2200,1]],"checks":[]},{"id":"P143","name":"Core i7 13th Gen F","group":"Intel","source":"P131:S143","alias":"i5 12th","items":[["I7 13th f procc",35900,1],["MB ASUS 610",7800,1],["16gb ddr5 corssair 3200",4900,1],["Ssd wd 512gb nvme blue",5500,1],["Cabinet gaming antec",2600,1],["GRAPHIC CARD asus 1650 4gb",12400,1],["POWER SUPPLY 450W COOLER MS",3300,1]],"checks":[]},{"id":"P165","name":"Core i7 12th Gen F · RTX 3050","group":"Intel","source":"P152:S165","alias":"i7 12 th","items":[["PROCC I7 12TH F",22500,1],["MSI/ASUS B760 WIFI D5",11700,1],["16GB D5 XPG/GSKILL 6000MHZ",4900,1],["SSD 1000GB NVME CRUCIAL",5700,1],["CABINET FRONTECH",3000,1],["ARTIS VIP GOLD 500WATT",2300,1],["GRAPHIC CARD 3050 6GB",17500,1]],"checks":[]},{"id":"P182","name":"Core i7 9th Gen","group":"Intel","source":"P170:S182","alias":"","items":[["Procc i7 9 th with fan",11200,1],["Mb ZEBRONICS h310",4500,1],["8GB DDR 4 HIKVISION",4500,1],["HDD 1TB CONSISTANT",5500,1],["Cabinet fingers RGB",2500,1],["Led LG 19\"",5500,1],["Net p",300,1],["USB WIFI",200,1]],"checks":[]},{"id":"U17","name":"Ryzen 5 3400G","group":"Ryzen","source":"U5:X17","alias":"","items":[["Ryzen 5 3400g",7900,1],["Mb msi a520",5100,1],["8gb4 evm 3200mhz",4400,2],["Ssd acer nvme 512gb",7500,1],["Cabinet microatx white",2900,1],["Smps coolermaster 450wt",3400,1],["Led 22\" zebronics",5400,1],["Key mouse gaming white",1400,1]],"checks":[]},{"id":"U33","name":"Ryzen 7 8700F","group":"Ryzen","source":"U22:X33","alias":"","items":[["Ryzen 7 8700f",24400,1],["Mb gigabyte b650 d5 wifi",10600,1],["16gb DDR5 CORSAIR RGB 6000MHZ",21900,1],["256GB SSD WD BLUE NVME",5500,1],["SMPS COOLERMASTER 750WT",6600,1],["Cabinet zebro zebro/ant rgb",3500,1],["Gigabyte 8gb 5050",34500,1],["2tb hdd toshiba",10100,1]],"checks":[]},{"id":"U47","name":"Core i3 10th Gen · ASUS","group":"Intel","source":"U36:X47","alias":"","items":[["I3 + fan (10th gen)",7000,1],["Mb h510 asus",6000,1],["8gb ram adata",2500,1],["SSD 256 ssd",2000,1],["Cabinet IBALL",2200,1],["Hdd toshiba 1000gb",3000,1],["Key mouse dell",750,1],["Led dell 20\"",9000,0],["Max secure antivirus",350,1],["Wifi",250,1],["Graphic card 730",4500,1]],"checks":[]},{"id":"U66","name":"Ahuja sound system","group":"Other","source":"U54:X66","alias":"","items":[["AMPLIFIER AHUJA 30WATT BT AND USB",6500,1],["SPEAKER 6W WHITE",1850,4],["CABLE 90 MTR",1800,1]],"checks":[]},{"id":"Z17","name":"Refurbished Dell 4th Gen","group":"Refurbished","source":"Z5:AC17","alias":"","items":[["DELL 4TH GEN BAREBONE",4850,1],["PROCESSOR i5 4TH GEN",2000,1],["8gb ram3",1800,1],["SSD 256 sata",4200,1]],"checks":[]},{"id":"Z33","name":"Refurbished HP 4th Gen","group":"Refurbished","source":"Z22:AC33","alias":"","items":[["Hp 4th gen barebone",4100,1],["Processor i3 4th",2000,1],["4gb ram3",1500,1],["1 tb hdd toshiba",3100,1],["SSD 128 evm",1600,1],["Key mouse DELL",750,1],["Antivirus",350,1],["Wifi usb",250,1],["Led 18.5\"",5500,1],["Graphic card 1050ti",21000,0]],"checks":[]},{"id":"Z50","name":"Microtek inverter & accessories","group":"Other","source":"Z39:AC50","alias":"","items":[["Inver Microtek dual batt 1825",8500,1],["Batt Exide 200ah Solatublar",18900,2],["Wifi",250,1],["Key mouse HP",800,1],["Antivirus",350,1],["LED enter 18.5\"",4500,1]],"checks":[]},{"id":"Z67","name":"Intercom package","group":"Other","source":"Z55:AC67","alias":"","items":[["HANDSET C51 CALLER ID",1150,8],["CABLE FINOLEX 90MTR",1300,3]],"checks":[]},{"id":"AE17","name":"Refurbished Dell 7th Gen","group":"Refurbished","source":"AE5:AH17","alias":"","items":[["Dell 7TH GEN BAREBONE",7900,1],["PROCESSOR i5 7TH GEN",3200,1],["8gb ram4",4700,1],["SSD 256GB",3200,1],["Key mouse dell",800,1],["Antivirus",300,1],["Wifi usb",250,1],["Led lapcare 19\"",2500,1]],"checks":[]},{"id":"AE33","name":"Refurbished Acer 4th Gen","group":"Refurbished","source":"AE23:AH33","alias":"","items":[["ACER 4TH GEN BAREBONE",4000,1],["PROCESSOR i5 4TH GEN",2200,1],["8gb ram3",1700,1],["SSD 256GB evm",1600,1],["Key mouse dell",750,0],["Antivirus",300,0],["Wifi usb",250,0]],"checks":[]},{"id":"AE50","name":"Refurbished Dell 7th Gen · combo","group":"Refurbished","source":"AE38:AH50","alias":"REFURBISHED DESKTOP","items":[["Dell 7TH GEN BAREBONE with proccesor",6800,1],["I5 6th",2100,1],["8gb ram 256gb ssd evm",3400,1],["Ram 8gb4",4600,1],["Key mouse dell",800,1],["Antivirus",300,1],["Wifi usb",200,1]],"checks":[]}],"extras":[["HP 1108 · LASER (BLACK) · PRINT ONLY",12600,1],["CANON 6030 · LASER (BLACK) · PRINT ONLY",11400,1],["CANON MF 3010 · LASER (BLACK) · PRINT SCAN COPY",15600,1],["HP 126A · LASER (BLACK) · PRINT SCAN COPY",17200,1],["HP 126NW · LASER (BLACK) · PRINT SCAN COPY WIFI",20200,1],["EPSON 3210 · INKJET (COLOUR) · PRINT SCAN COPY",12000,1],["EPSON 3250 · INKJET (COLOUR) · PRINT SCAN COPY WIFI",14000,1],["CANON 2010 · INKJET (COLOUR) · PRINT SCAN COPY",12000,1],["CANON 3010 · INKJET (COLOUR) · PRINT SCAN COPY WIFI",14000,1],["HP 525 · INKJET (COLOUR) · PRINT SCAN COPY",12000,1],["HP 585 · INKJET (COLOUR) · PRINT SCAN COPY WIFI",14000,1],["MICROTEK UPS 3KVA (72V)",32700,1],["MICROTEK UPS 1KVA (36V)",19500,1],["BATTERY EXIDE 26AH",3500,1],["LED SAMSUNG · 24\" BORDERLESS,IPS",13000,1],["RAM 4GB CRUCIAL",2000,1],["GRAPHIC CARD ASUS · 2GB DDR5",4200,1],["max secure antivirus ROTECTOR",350,1],["HP DESKTOP S01-PF2889IN — INTEL CORE I3 12TH| 8GB RAM|512GB SSD|INTEL HD| 19.5\" MONITOR|USB KBM| WIN 11+MSO 21",42500,1],["HP DESKTOP M01-F2389IN — INTEL CORE I3 12TH| 8GB RAM|512GB SSD|INTEL HD| 19.5\" MONITOR|USB KBM| WIN 11+MSO 21",43000,1],["HP DESKTOP S01-PF2369IN — INTEL CORE I5 12TH GEN|8GB RAM|1TB HDD+256GB SSD|INTEL HD| 19.5\" MONITOR|USB KBM| WIN 11+MSO 21",54000,1],["HP DESKTOP M01-F2489IN — INTEL CORE I5 12TH GEN|8GB RAM|1TB HDD+256GB SSD|INTEL HD| 19.5\" MONITOR|USB KBM| WIN 11+MSO 21",54000,1],["HP DESKTOP M01-F2689IN — INTEL CORE I5 12TH| 8GB RAM|512GB SSD|INTEL HD| 19.5\" MONITOR|USB KBM| WIN 11+MSO 21",53500,1],["DELL DESKTOP VOSTRO — INTEL CORE I3 12TH GEN|8 GB RAM| 512 GB SSD|INTEL HD| 19.5\" MONITOR|USB KBM| WIN 11+MSO",45000,1],["PRINTER EPSON TMT82",11600,1],["BARCODE SCANNER 2D HONNEYWELL HF680",8900,1],["LAPTOP DELL INSPIRION · I3 12THGEN, 8GB RAM, 512GB SSD, 15.6\" W11+MSOFFICE · BAG, SCREEN GUARD,KEY GAURD",36500,1],["HP G10 LAPTOP · RYZEN 3, 8GB RAM, 512GB SSD, 15.6\" · SCREEN GUARD,KEY GAURD",26500,1],["ACER LAPTOP · RYZEN 3, 8GB RAM, 512GB SSD, 14\", WIN 11 · SCREEN GUARD,KEY GAURD",25500,1],["LAPTOP DELL INSPIRION · I5 12THGEN, 8GB RAM, 512GB SSD, 15.6\" W11+MSOFFICE · BAG, SCREEN GUARD,KEY GAURD",48500,1],["LAPTOP HP FD0070TU · I5 12THGEN, 8GB RAM, 512GB SSD, 15.6\" W11+MSOFFICE · BAG, SCREEN GUARD,KEY GAURD",48000,1],["HP LAPTOP · I5 7TH GEN 8GB RAM 256GB SSD 14\" · 1 YEAR WARANTEE",20500,1],["DELL LAPTOP · I5 7TH GEN 8GB RAM 256GB SSD 14\" · 1 YEAR WARANTEE",20500,1],["HP DESKTOP S01-PF3077IN — INTEL CORE I3 13TH GEN|8GB RAM|512GB SSD|INTEL HD| 19.5\" MONITOR|USB KBM| WIN 11+MSO 24| 3 YEAR",42000,1],["HP DESKTOP S01-PF2123IN — INTEL CORE I5 12TH| 8GB RAM|512GB SSD|INTEL HD| 19.5\" MONITOR|USB KBM|WIN 11+MSO| 3 YEAR *",53000,1]],"original":{"cats":[{"id":"cpu","name":"Processor","icon":"🧠","page":"build","req":1,"hint":"The brain of your PC. Pick this first — we will only suggest boards that fit."},{"id":"mb","name":"Motherboard","icon":"🔌","page":"build","req":1,"hint":"Must match your processor. Boards that do not fit are greyed out."},{"id":"ram","name":"Memory (RAM)","icon":"💾","page":"build","req":1,"multi":1,"qty":1,"max":4,"hint":"Use + to add more sticks. Type (DDR3 / DDR4 / DDR5) must match the board."},{"id":"storage","name":"Storage","icon":"💽","page":"build","req":1,"multi":1,"qty":1,"max":4,"hint":"SSD makes the PC much faster. You can add more than one drive."},{"id":"gpu","name":"Graphics Card","icon":"🎮","page":"build","hint":"Needed for gaming / editing, or when the processor has no built-in graphics. Otherwise optional."},{"id":"case","name":"Cabinet","icon":"🖥️","page":"build","req":1,"hint":"Some cabinets already include an SMPS."},{"id":"psu","name":"Power Supply","icon":"⚡","page":"build","req":1,"hint":"Skip this if your cabinet already includes an SMPS."},{"id":"cooler","name":"CPU Cooler","icon":"❄️","page":"build","hint":"Optional upgrade. Required if your processor comes without a cooler."},{"id":"monitor","name":"Monitor","icon":"🖵","page":"build","hint":"Skip if you already have one."},{"id":"kbm","name":"Keyboard & Mouse","icon":"⌨️","page":"build"},{"id":"extra","name":"Extras","icon":"➕","page":"build","multi":1,"qty":1,"max":10,"hint":"WiFi, antivirus, Windows, UPS and more."}],"items":[{"id":"c2d","cat":"cpu","name":"Core 2 Duo + Fan","desc":"Very basic · typing & billing","price":600,"on":1,"stock":1,"socket":"LGA775","grp":"Old Gen (Core 2 – 4th)","fan":1,"igpu":1},{"id":"i5_2","cat":"cpu","name":"Intel Core i5 2nd Gen + Fan","desc":"Basic office work","price":1500,"on":1,"stock":1,"socket":"LGA1155","grp":"Old Gen (Core 2 – 4th)","fan":1,"igpu":1},{"id":"i3_4","cat":"cpu","name":"Intel Core i3 4th Gen + Fan","desc":"Entry level","price":1000,"on":1,"stock":1,"socket":"LGA1150","grp":"Old Gen (Core 2 – 4th)","fan":1,"igpu":1},{"id":"i5_4","cat":"cpu","name":"Intel Core i5 4th Gen + Fan","desc":"Office & browsing","price":2600,"on":1,"stock":1,"socket":"LGA1150","grp":"Old Gen (Core 2 – 4th)","fan":1,"igpu":1},{"id":"i7_4","cat":"cpu","name":"Intel Core i7 4th Gen + Fan","desc":"Budget multitasking","price":3500,"on":1,"stock":1,"socket":"LGA1150","grp":"Old Gen (Core 2 – 4th)","fan":1,"igpu":1},{"id":"i3_6","cat":"cpu","name":"Intel Core i3 6th Gen + Fan","desc":"Office & browsing","price":3500,"on":1,"stock":1,"socket":"LGA1151","grp":"6th – 9th Gen","fan":1,"igpu":1},{"id":"i3_7","cat":"cpu","name":"Intel Core i3 7th Gen + Fan","desc":"Office & browsing","price":1500,"on":1,"stock":1,"socket":"LGA1151","grp":"6th – 9th Gen","fan":1,"igpu":1},{"id":"i5_6","cat":"cpu","name":"Intel Core i5 6th Gen + Fan","desc":"Home & office","price":2400,"on":1,"stock":1,"socket":"LGA1151","grp":"6th – 9th Gen","fan":1,"igpu":1},{"id":"i5_7","cat":"cpu","name":"Intel Core i5 7th Gen + Fan","desc":"Home & office","price":2600,"on":1,"stock":1,"socket":"LGA1151","grp":"6th – 9th Gen","fan":1,"igpu":1},{"id":"i5_8","cat":"cpu","name":"Intel Core i5 8th Gen + Fan","desc":"Smooth multitasking","price":5400,"on":1,"stock":1,"socket":"LGA1151 v2","grp":"6th – 9th Gen","fan":1,"igpu":1},{"id":"i3_9","cat":"cpu","name":"Intel Core i3 9th Gen + Fan","desc":"Office & browsing","price":7000,"on":1,"stock":1,"socket":"LGA1151 v2","grp":"6th – 9th Gen","fan":1,"igpu":1},{"id":"i5_9","cat":"cpu","name":"Intel Core i5 9th Gen + Fan","desc":"Multitasking","price":6500,"on":1,"stock":1,"socket":"LGA1151 v2","grp":"6th – 9th Gen","fan":1,"igpu":1},{"id":"i7_9","cat":"cpu","name":"Intel Core i7 9th Gen + Fan","desc":"Heavy multitasking","price":11200,"on":1,"stock":1,"socket":"LGA1151 v2","grp":"6th – 9th Gen","fan":1,"igpu":1},{"id":"i3_10","cat":"cpu","name":"Intel Core i3 10th Gen","desc":"Office & browsing","price":7900,"on":1,"stock":1,"socket":"LGA1200","grp":"10th – 11th Gen","fan":1,"igpu":1},{"id":"i5_10","cat":"cpu","name":"Intel Core i5 10th Gen + Fan","desc":"Great value all-rounder","price":10500,"on":1,"stock":1,"socket":"LGA1200","grp":"10th – 11th Gen","fan":1,"igpu":1},{"id":"i5_11","cat":"cpu","name":"Intel Core i5 11th Gen","desc":"Fast all-rounder","price":12200,"on":1,"stock":1,"socket":"LGA1200","grp":"10th – 11th Gen","fan":1,"igpu":1},{"id":"i3_14","cat":"cpu","name":"Intel Core i3 14th Gen","desc":"Modern office PC","price":13700,"on":1,"stock":1,"socket":"LGA1700","grp":"12th – 14th Gen","fan":1,"igpu":1},{"id":"i5_12f","cat":"cpu","name":"Intel Core i5 12th Gen F","desc":"Needs graphics card","price":14500,"on":1,"stock":1,"socket":"LGA1700","grp":"12th – 14th Gen","fan":1,"igpu":0},{"id":"i5_12","cat":"cpu","name":"Intel Core i5 12th Gen + Fan","desc":"Best seller · built-in graphics","price":15600,"on":1,"stock":1,"socket":"LGA1700","grp":"12th – 14th Gen","fan":1,"igpu":1},{"id":"i5_12400","cat":"cpu","name":"Intel Core i5 12400","desc":"Home, office, light editing","price":17500,"on":1,"stock":1,"socket":"LGA1700","grp":"12th – 14th Gen","fan":1,"igpu":1},{"id":"i5_14f","cat":"cpu","name":"Intel Core i5 14th Gen F","desc":"Gaming & editing · needs graphics card","price":16900,"on":1,"stock":1,"socket":"LGA1700","grp":"12th – 14th Gen","fan":1,"igpu":0},{"id":"i7_12f","cat":"cpu","name":"Intel Core i7 12th Gen F","desc":"Editing & heavy work · needs graphics card","price":22500,"on":1,"stock":1,"socket":"LGA1700","grp":"12th – 14th Gen","fan":1,"igpu":0},{"id":"i7_12k","cat":"cpu","name":"Intel Core i7 12700K (no fan)","desc":"Unlocked · needs a cooler","price":30500,"on":1,"stock":1,"socket":"LGA1700","grp":"12th – 14th Gen","fan":0,"igpu":1},{"id":"i7_13f","cat":"cpu","name":"Intel Core i7 13th Gen F","desc":"High performance · needs graphics card","price":35900,"on":1,"stock":1,"socket":"LGA1700","grp":"12th – 14th Gen","fan":1,"igpu":0},{"id":"i7_14f","cat":"cpu","name":"Intel Core i7 14th Gen F","desc":"High performance · needs graphics card","price":32900,"on":1,"stock":1,"socket":"LGA1700","grp":"12th – 14th Gen","fan":1,"igpu":0},{"id":"i7_14kf","cat":"cpu","name":"Intel Core i7 14700KF (no fan)","desc":"Unlocked · needs cooler & graphics card","price":28500,"on":1,"stock":1,"socket":"LGA1700","grp":"12th – 14th Gen","fan":0,"igpu":0},{"id":"i9_14k","cat":"cpu","name":"Intel Core i9 14900K (no fan)","desc":"Flagship · needs a good cooler","price":46700,"on":1,"stock":1,"socket":"LGA1700","grp":"12th – 14th Gen","fan":0,"igpu":1},{"id":"u5_245k","cat":"cpu","name":"Intel Core Ultra 5 245K (no fan)","desc":"Latest generation","price":22100,"on":1,"stock":1,"socket":"LGA1851","grp":"Core Ultra","fan":0,"igpu":1},{"id":"u9_285k","cat":"cpu","name":"Intel Core Ultra 9 285K (no fan)","desc":"Latest flagship","price":56500,"on":1,"stock":1,"socket":"LGA1851","grp":"Core Ultra","fan":0,"igpu":1},{"id":"r3400g","cat":"cpu","name":"AMD Ryzen 5 3400G","desc":"Built-in Vega graphics","price":7900,"on":1,"stock":1,"socket":"AM4","grp":"Ryzen AM4","fan":1,"igpu":1},{"id":"r4500","cat":"cpu","name":"AMD Ryzen 5 4500","desc":"Needs graphics card","price":8900,"on":1,"stock":1,"socket":"AM4","grp":"Ryzen AM4","fan":1,"igpu":0},{"id":"r5500","cat":"cpu","name":"AMD Ryzen 5 5500","desc":"Needs graphics card","price":9800,"on":1,"stock":1,"socket":"AM4","grp":"Ryzen AM4","fan":1,"igpu":0},{"id":"r5500gt","cat":"cpu","name":"AMD Ryzen 5 5500GT","desc":"Built-in graphics","price":17000,"on":1,"stock":1,"socket":"AM4","grp":"Ryzen AM4","fan":1,"igpu":1},{"id":"r5600g","cat":"cpu","name":"AMD Ryzen 5 5600G","desc":"Built-in graphics · great value","price":13000,"on":1,"stock":1,"socket":"AM4","grp":"Ryzen AM4","fan":1,"igpu":1},{"id":"r5600gt","cat":"cpu","name":"AMD Ryzen 5 5600GT","desc":"Built-in graphics","price":16900,"on":1,"stock":1,"socket":"AM4","grp":"Ryzen AM4","fan":1,"igpu":1},{"id":"r7_5700g","cat":"cpu","name":"AMD Ryzen 7 5700G","desc":"8 core with built-in graphics","price":21600,"on":1,"stock":1,"socket":"AM4","grp":"Ryzen AM4","fan":1,"igpu":1},{"id":"r7_5700x","cat":"cpu","name":"AMD Ryzen 7 5700X","desc":"8 core · needs graphics card","price":17200,"on":1,"stock":1,"socket":"AM4","grp":"Ryzen AM4","fan":1,"igpu":0},{"id":"r7_7700x","cat":"cpu","name":"AMD Ryzen 7 7700X (no fan)","desc":"Latest AM5 · needs a cooler","price":28200,"on":1,"stock":1,"socket":"AM5","grp":"Ryzen AM5","fan":0,"igpu":1},{"id":"r7_8700f","cat":"cpu","name":"AMD Ryzen 7 8700F","desc":"Needs graphics card","price":24400,"on":1,"stock":1,"socket":"AM5","grp":"Ryzen AM5","fan":1,"igpu":0},{"id":"m_h41","cat":"mb","name":"Zebronics H41 (DDR3)","desc":"","price":2100,"on":1,"stock":1,"socket":"LGA775","ram":"DDR3","slots":2,"grp":"LGA775"},{"id":"m_h61","cat":"mb","name":"H61 Motherboard (DDR3)","desc":"","price":2000,"on":1,"stock":1,"socket":"LGA1155","ram":"DDR3","slots":2,"grp":"LGA1155"},{"id":"m_h81","cat":"mb","name":"Zebronics H81 (DDR3)","desc":"","price":2700,"on":1,"stock":1,"socket":"LGA1150","ram":"DDR3","slots":2,"grp":"LGA1150"},{"id":"m_h81b","cat":"mb","name":"Intex / Lapcare H81 (DDR3)","desc":"","price":2900,"on":1,"stock":1,"socket":"LGA1150","ram":"DDR3","slots":2,"grp":"LGA1150"},{"id":"m_h110d3","cat":"mb","name":"Zebronics H110 (DDR3)","desc":"","price":4700,"on":1,"stock":1,"socket":"LGA1151","ram":"DDR3","slots":2,"grp":"LGA1151"},{"id":"m_h110","cat":"mb","name":"Zebronics H110 (DDR4)","desc":"","price":5100,"on":1,"stock":1,"socket":"LGA1151","ram":"DDR4","slots":2,"grp":"LGA1151"},{"id":"m_z310","cat":"mb","name":"Zebronics Z310 (DDR4)","desc":"6th / 7th gen","price":4900,"on":1,"stock":1,"socket":"LGA1151","ram":"DDR4","slots":2,"grp":"LGA1151"},{"id":"m_h310","cat":"mb","name":"Zebronics H310 (DDR4)","desc":"8th / 9th gen","price":5100,"on":1,"stock":1,"socket":"LGA1151 v2","ram":"DDR4","slots":2,"grp":"LGA1151 v2"},{"id":"m_h370","cat":"mb","name":"ASRock H370 (DDR4)","desc":"8th / 9th gen","price":5500,"on":1,"stock":1,"socket":"LGA1151 v2","ram":"DDR4","slots":2,"grp":"LGA1151 v2"},{"id":"m_h410a","cat":"mb","name":"ASRock H410 (DDR4)","desc":"","price":5000,"on":1,"stock":1,"socket":"LGA1200","ram":"DDR4","slots":2,"grp":"LGA1200"},{"id":"m_h410","cat":"mb","name":"MSI H410 (DDR4)","desc":"","price":6900,"on":1,"stock":1,"socket":"LGA1200","ram":"DDR4","slots":2,"grp":"LGA1200"},{"id":"m_h510","cat":"mb","name":"ASUS H510 (DDR4)","desc":"","price":6000,"on":1,"stock":1,"socket":"LGA1200","ram":"DDR4","slots":2,"grp":"LGA1200"},{"id":"m_h610","cat":"mb","name":"ASUS H610 (DDR4)","desc":"","price":6500,"on":1,"stock":1,"socket":"LGA1700","ram":"DDR4","slots":2,"grp":"LGA1700"},{"id":"m_h610g","cat":"mb","name":"Gigabyte H610 (DDR4)","desc":"","price":6400,"on":1,"stock":1,"socket":"LGA1700","ram":"DDR4","slots":2,"grp":"LGA1700"},{"id":"m_b760d4","cat":"mb","name":"MSI B760 (DDR4)","desc":"","price":8400,"on":1,"stock":1,"socket":"LGA1700","ram":"DDR4","slots":2,"grp":"LGA1700"},{"id":"m_b760gd4","cat":"mb","name":"Gigabyte B760M Prime (DDR4)","desc":"","price":9300,"on":1,"stock":1,"socket":"LGA1700","ram":"DDR4","slots":2,"grp":"LGA1700"},{"id":"m_b760ad4","cat":"mb","name":"ASUS B760M (DDR4)","desc":"","price":11300,"on":1,"stock":1,"socket":"LGA1700","ram":"DDR4","slots":2,"grp":"LGA1700"},{"id":"m_b760d5","cat":"mb","name":"ASUS B760 WiFi (DDR5)","desc":"WiFi · 2 RAM slots","price":11700,"on":1,"stock":1,"socket":"LGA1700","ram":"DDR5","slots":2,"grp":"LGA1700"},{"id":"m_b760msi5","cat":"mb","name":"MSI B760 WiFi (DDR5)","desc":"WiFi · 4 RAM slots","price":15300,"on":1,"stock":1,"socket":"LGA1700","ram":"DDR5","slots":4,"grp":"LGA1700"},{"id":"m_b790","cat":"mb","name":"Gigabyte B790M WiFi (DDR5)","desc":"WiFi","price":19900,"on":1,"stock":1,"socket":"LGA1700","ram":"DDR5","slots":4,"grp":"LGA1700"},{"id":"m_790m","cat":"mb","name":"ASUS 790-M Plus (DDR4)","desc":"","price":20900,"on":1,"stock":1,"socket":"LGA1700","ram":"DDR4","slots":4,"grp":"LGA1700"},{"id":"m_z790","cat":"mb","name":"Gigabyte Z790 Aero G (DDR5)","desc":"Premium · overclocking","price":33500,"on":1,"stock":1,"socket":"LGA1700","ram":"DDR5","slots":4,"grp":"LGA1700"},{"id":"m_giga1851","cat":"mb","name":"Gigabyte Gaming WiFi (DDR5)","desc":"For Core Ultra","price":15100,"on":1,"stock":1,"socket":"LGA1851","ram":"DDR5","slots":2,"grp":"LGA1851"},{"id":"m_b890","cat":"mb","name":"ASUS Prime B890 WiFi (DDR5)","desc":"For Core Ultra","price":28500,"on":1,"stock":1,"socket":"LGA1851","ram":"DDR5","slots":4,"grp":"LGA1851"},{"id":"m_a520","cat":"mb","name":"MSI A520 (DDR4)","desc":"","price":5100,"on":1,"stock":1,"socket":"AM4","ram":"DDR4","slots":2,"grp":"AM4"},{"id":"m_a520a","cat":"mb","name":"ASUS A520 (DDR4)","desc":"","price":5600,"on":1,"stock":1,"socket":"AM4","ram":"DDR4","slots":2,"grp":"AM4"},{"id":"m_b450","cat":"mb","name":"MSI B450 (DDR4)","desc":"","price":6400,"on":1,"stock":1,"socket":"AM4","ram":"DDR4","slots":2,"grp":"AM4"},{"id":"m_b550","cat":"mb","name":"MSI B550 (DDR4)","desc":"2 RAM slots","price":6600,"on":1,"stock":1,"socket":"AM4","ram":"DDR4","slots":2,"grp":"AM4"},{"id":"m_b550w","cat":"mb","name":"MSI B550 WiFi (DDR4)","desc":"WiFi","price":10500,"on":1,"stock":1,"socket":"AM4","ram":"DDR4","slots":4,"grp":"AM4"},{"id":"m_b650","cat":"mb","name":"Gigabyte B650 WiFi (DDR5)","desc":"WiFi","price":10600,"on":1,"stock":1,"socket":"AM5","ram":"DDR5","slots":2,"grp":"AM5"},{"id":"m_x850","cat":"mb","name":"Gigabyte X850 Gaming Plus WiFi (DDR5)","desc":"Premium","price":16900,"on":1,"stock":1,"socket":"AM5","ram":"DDR5","slots":4,"grp":"AM5"},{"id":"ram_d3_4","cat":"ram","name":"4GB DDR3 RAM","desc":"","price":1250,"on":1,"stock":1,"ram":"DDR3","grp":"DDR3"},{"id":"ram_d3_8","cat":"ram","name":"8GB DDR3 RAM","desc":"","price":2000,"on":1,"stock":1,"ram":"DDR3","grp":"DDR3"},{"id":"ram_d4_8","cat":"ram","name":"8GB DDR4 3200MHz (EVM)","desc":"","price":4600,"on":1,"stock":1,"ram":"DDR4","grp":"DDR4"},{"id":"ram_d4_8h","cat":"ram","name":"8GB DDR4 3200MHz (Hikvision / Crucial)","desc":"","price":4800,"on":1,"stock":1,"ram":"DDR4","grp":"DDR4"},{"id":"ram_d4_16","cat":"ram","name":"16GB DDR4 3200MHz (EVM)","desc":"","price":7600,"on":1,"stock":1,"ram":"DDR4","grp":"DDR4"},{"id":"ram_d4_16x","cat":"ram","name":"16GB DDR4 3200MHz (XPG / Corsair)","desc":"","price":10600,"on":1,"stock":1,"ram":"DDR4","grp":"DDR4"},{"id":"ram_d5_16c","cat":"ram","name":"16GB DDR5 5200MHz Crucial","desc":"","price":26500,"on":1,"stock":1,"ram":"DDR5","grp":"DDR5"},{"id":"ram_d5_16k","cat":"ram","name":"16GB DDR5 6000MHz Corsair","desc":"","price":19200,"on":1,"stock":1,"ram":"DDR5","grp":"DDR5"},{"id":"ram_d5_16r","cat":"ram","name":"16GB DDR5 6000MHz Corsair RGB","desc":"","price":21900,"on":1,"stock":1,"ram":"DDR5","grp":"DDR5"},{"id":"s_128","cat":"storage","name":"128GB SATA SSD","desc":"","price":1600,"on":1,"stock":1,"grp":"SATA SSD"},{"id":"s_256","cat":"storage","name":"256GB SATA SSD","desc":"","price":3500,"on":1,"stock":1,"grp":"SATA SSD"},{"id":"s_500","cat":"storage","name":"500GB SATA SSD (PNY)","desc":"","price":6000,"on":1,"stock":1,"grp":"SATA SSD"},{"id":"s_512","cat":"storage","name":"512GB SATA SSD (Colorful)","desc":"","price":6200,"on":1,"stock":1,"grp":"SATA SSD"},{"id":"n_256","cat":"storage","name":"256GB NVMe SSD (EVM)","desc":"Very fast","price":4900,"on":1,"stock":1,"grp":"NVMe SSD"},{"id":"n_512","cat":"storage","name":"512GB NVMe SSD (Acer)","desc":"Very fast","price":7500,"on":1,"stock":1,"grp":"NVMe SSD"},{"id":"n_500g","cat":"storage","name":"500GB NVMe SSD (Gigabyte)","desc":"Very fast","price":6100,"on":1,"stock":1,"grp":"NVMe SSD"},{"id":"n_wd256","cat":"storage","name":"256GB NVMe SSD WD Blue","desc":"Very fast","price":5500,"on":1,"stock":1,"grp":"NVMe SSD"},{"id":"n_1tb_e100","cat":"storage","name":"1TB NVMe Gen4 Crucial E100","desc":"Fastest","price":11000,"on":1,"stock":1,"grp":"NVMe SSD"},{"id":"n_1tb_990","cat":"storage","name":"1TB NVMe Samsung 990 Pro","desc":"Fastest","price":10600,"on":1,"stock":1,"grp":"NVMe SSD"},{"id":"n_1tb_wd","cat":"storage","name":"1TB NVMe WD Blue","desc":"Very fast","price":16900,"on":1,"stock":1,"grp":"NVMe SSD"},{"id":"h_500","cat":"storage","name":"500GB HDD","desc":"","price":1300,"on":1,"stock":1,"grp":"HDD"},{"id":"h_1t","cat":"storage","name":"1TB HDD (Toshiba)","desc":"","price":3100,"on":1,"stock":1,"grp":"HDD"},{"id":"h_2t","cat":"storage","name":"2TB HDD (WD / Toshiba)","desc":"","price":8700,"on":1,"stock":1,"grp":"HDD"},{"id":"g_1gb","cat":"gpu","name":"1GB Graphics Card","desc":"Basic display","price":2500,"on":1,"stock":1,"watt":300,"grp":"Basic"},{"id":"g_2gb","cat":"gpu","name":"2GB DDR5 Graphics Card (Asus)","desc":"Basic display","price":4200,"on":1,"stock":1,"watt":300,"grp":"Basic"},{"id":"g_730","cat":"gpu","name":"GT 730 4GB (Zebronics)","desc":"Basic display","price":3400,"on":1,"stock":1,"watt":300,"grp":"Basic"},{"id":"g_rx550","cat":"gpu","name":"RX 550 4GB (ASRock)","desc":"Light games","price":7500,"on":1,"stock":1,"watt":350,"grp":"Entry"},{"id":"g_1050ti","cat":"gpu","name":"GTX 1050 Ti 4GB","desc":"Light games","price":14300,"on":1,"stock":1,"watt":350,"grp":"Entry"},{"id":"g_1650","cat":"gpu","name":"GTX 1650 4GB (Asus)","desc":"1080p esports","price":12400,"on":1,"stock":1,"watt":350,"grp":"Entry"},{"id":"g_3050","cat":"gpu","name":"RTX 3050 6GB","desc":"1080p gaming","price":16900,"on":1,"stock":1,"watt":450,"grp":"Gaming"},{"id":"g_6500xt","cat":"gpu","name":"RX 6500 XT 4GB (Gigabyte)","desc":"1080p esports","price":17900,"on":1,"stock":1,"watt":400,"grp":"Gaming"},{"id":"g_6600","cat":"gpu","name":"RX 6600 8GB","desc":"1080p high settings","price":27100,"on":1,"stock":1,"watt":450,"grp":"Gaming"},{"id":"g_4060","cat":"gpu","name":"RTX 4060 8GB (Gigabyte)","desc":"1080p / 1440p gaming","price":28750,"on":1,"stock":1,"watt":550,"grp":"Gaming"},{"id":"g_5050","cat":"gpu","name":"RTX 5050 8GB (Gigabyte)","desc":"1080p gaming","price":34500,"on":1,"stock":1,"watt":450,"grp":"Gaming"},{"id":"g_5060","cat":"gpu","name":"RTX 5060 8GB (MSI)","desc":"1080p / 1440p gaming","price":35700,"on":1,"stock":1,"watt":550,"grp":"Gaming"},{"id":"g_4060ti","cat":"gpu","name":"RTX 4060 Ti 16GB (MSI)","desc":"1440p gaming & editing","price":53500,"on":1,"stock":1,"watt":550,"grp":"High-end"},{"id":"g_5070","cat":"gpu","name":"RTX 5070 12GB (Gigabyte OC)","desc":"1440p / 4K gaming","price":72500,"on":1,"stock":1,"watt":650,"grp":"High-end"},{"id":"g_5060ti","cat":"gpu","name":"RTX 5060 Ti 16GB (Gigabyte)","desc":"1440p gaming & editing","price":97000,"on":1,"stock":1,"watt":600,"grp":"High-end"},{"id":"cs_zeb_smps","cat":"case","name":"Zebronics Cabinet + SMPS (Otek)","desc":"Basic","price":1800,"on":1,"stock":1,"incPsu":350},{"id":"cs_zeb","cat":"case","name":"Zebronics Cabinet (without SMPS)","desc":"Basic","price":1500,"on":1,"stock":1},{"id":"cs_fing","cat":"case","name":"Cabinet + SMPS (Fingers / Artis)","desc":"Standard","price":2500,"on":1,"stock":1,"incPsu":450},{"id":"cs_white_smps","cat":"case","name":"White Cabinet + SMPS","desc":"Standard","price":3100,"on":1,"stock":1,"incPsu":450},{"id":"cs_rgb500","cat":"case","name":"RGB Cabinet + 500W SMPS","desc":"RGB fans","price":4500,"on":1,"stock":1,"incPsu":500},{"id":"cs_ant","cat":"case","name":"Ant Esports Gaming Cabinet","desc":"Gaming · without SMPS","price":3500,"on":1,"stock":1},{"id":"cs_msi","cat":"case","name":"MSI 3 RGB Fan Cabinet","desc":"Gaming · without SMPS","price":3700,"on":1,"stock":1},{"id":"cs_antec","cat":"case","name":"Antec Elite 360 Cabinet","desc":"Gaming · without SMPS","price":3600,"on":1,"stock":1},{"id":"cs_x7","cat":"case","name":"Ant Esports Crystal X7","desc":"Glass panel · without SMPS","price":5100,"on":1,"stock":1},{"id":"cs_deep","cat":"case","name":"DeepCool Cabinet","desc":"Premium · without SMPS","price":6000,"on":1,"stock":1},{"id":"cs_td500","cat":"case","name":"Cooler Master TD500","desc":"Premium · without SMPS","price":9200,"on":1,"stock":1},{"id":"p_450a","cat":"psu","name":"Artis 450W SMPS","desc":"","price":1300,"on":1,"stock":1,"watt":450},{"id":"p_450cm","cat":"psu","name":"Cooler Master 450W","desc":"","price":3400,"on":1,"stock":1,"watt":450},{"id":"p_500a","cat":"psu","name":"Artis VIP Gold 500W","desc":"","price":2300,"on":1,"stock":1,"watt":500},{"id":"p_550","cat":"psu","name":"Cooler Master 550W","desc":"","price":4400,"on":1,"stock":1,"watt":550},{"id":"p_650","cat":"psu","name":"Cooler Master 650W","desc":"","price":5500,"on":1,"stock":1,"watt":650},{"id":"p_750","cat":"psu","name":"Cooler Master 750W","desc":"","price":6600,"on":1,"stock":1,"watt":750},{"id":"p_850a","cat":"psu","name":"Ant Esports 850W Gold","desc":"","price":7100,"on":1,"stock":1,"watt":850},{"id":"p_850g","cat":"psu","name":"Cooler Master 850W Gold","desc":"","price":9600,"on":1,"stock":1,"watt":850},{"id":"p_750g","cat":"psu","name":"Cooler Master 750W Gold","desc":"","price":10900,"on":1,"stock":1,"watt":750},{"id":"p_1250","cat":"psu","name":"Cooler Master 1250W Gold","desc":"For flagship builds","price":20800,"on":1,"stock":1,"watt":1250},{"id":"k_intel","cat":"cooler","name":"Intel Original CPU Fan","desc":"","price":700,"on":1,"stock":1},{"id":"k_cm","cat":"cooler","name":"Cooler Master Single Fan Cooler","desc":"","price":2400,"on":1,"stock":1},{"id":"k_212","cat":"cooler","name":"Hyper 212 Spectrum V3","desc":"","price":2600,"on":1,"stock":1},{"id":"k_620","cat":"cooler","name":"Cooler Master Hyper 620S","desc":"","price":3700,"on":1,"stock":1},{"id":"k_ls520","cat":"cooler","name":"Ant LS520 Liquid Cooler","desc":"","price":4500,"on":1,"stock":1},{"id":"k_cm2","cat":"cooler","name":"Cooler Master 2-Fan RGB Cooler","desc":"","price":6800,"on":1,"stock":1},{"id":"k_m240","cat":"cooler","name":"MSI M240 Liquid Cooler","desc":"","price":5900,"on":1,"stock":1},{"id":"k_le360","cat":"cooler","name":"DeepCool LE360 V2 Liquid Cooler","desc":"","price":6900,"on":1,"stock":1},{"id":"mo_19","cat":"monitor","name":"19\" LED (Lapcare / Frontech)","desc":"","price":2500,"on":1,"stock":1,"grp":"19\"–20\""},{"id":"mo_20d","cat":"monitor","name":"20\" Dell LED","desc":"","price":5500,"on":1,"stock":1,"grp":"19\"–20\""},{"id":"mo_22z","cat":"monitor","name":"22\" Zebronics LED","desc":"","price":5400,"on":1,"stock":1,"grp":"22\""},{"id":"mo_22d","cat":"monitor","name":"22\" Dell LED","desc":"","price":6600,"on":1,"stock":1,"grp":"22\""},{"id":"mo_22s","cat":"monitor","name":"22\" Samsung LED","desc":"","price":7900,"on":1,"stock":1,"grp":"22\""},{"id":"mo_24z","cat":"monitor","name":"24\" Zebronics LED","desc":"","price":5500,"on":1,"stock":1,"grp":"24\""},{"id":"mo_24i","cat":"monitor","name":"24\" Intex LED","desc":"","price":6500,"on":1,"stock":1,"grp":"24\""},{"id":"mo_24s","cat":"monitor","name":"24\" Samsung Borderless IPS","desc":"","price":7800,"on":1,"stock":1,"grp":"24\""},{"id":"mo_24d","cat":"monitor","name":"24\" Dell IPS","desc":"","price":8600,"on":1,"stock":1,"grp":"24\""},{"id":"mo_24hp","cat":"monitor","name":"24\" HP 24f","desc":"","price":10900,"on":1,"stock":1,"grp":"24\""},{"id":"mo_25z","cat":"monitor","name":"25\" Zebronics LED","desc":"","price":6000,"on":1,"stock":1,"grp":"25\"+"},{"id":"mo_25m","cat":"monitor","name":"25\" MSI 144Hz","desc":"Gaming","price":7250,"on":1,"stock":1,"grp":"25\"+"},{"id":"mo_27f","cat":"monitor","name":"27\" Frontech Curved","desc":"","price":8700,"on":1,"stock":1,"grp":"25\"+"},{"id":"mo_27b","cat":"monitor","name":"27\" BenQ","desc":"","price":9700,"on":1,"stock":1,"grp":"25\"+"},{"id":"mo_27s","cat":"monitor","name":"27\" Samsung Borderless","desc":"","price":9900,"on":1,"stock":1,"grp":"25\"+"},{"id":"mo_32","cat":"monitor","name":"32\" LED","desc":"","price":11500,"on":1,"stock":1,"grp":"25\"+"},{"id":"kb_zeb","cat":"kbm","name":"Zebronics Keyboard + Mouse","desc":"","price":400,"on":1,"stock":1},{"id":"kb_zebw","cat":"kbm","name":"Zebronics Wireless Combo","desc":"","price":850,"on":1,"stock":1},{"id":"kb_hp","cat":"kbm","name":"HP Wired Combo","desc":"","price":850,"on":1,"stock":1},{"id":"kb_dell","cat":"kbm","name":"Dell Wired Combo","desc":"","price":800,"on":1,"stock":1},{"id":"kb_lap","cat":"kbm","name":"Lapcare Wireless Combo","desc":"","price":800,"on":1,"stock":1},{"id":"kb_dellw","cat":"kbm","name":"Dell Wireless Combo","desc":"","price":1300,"on":1,"stock":1},{"id":"kb_rgb","cat":"kbm","name":"RGB Keyboard + Mouse","desc":"","price":750,"on":1,"stock":1},{"id":"kb_game","cat":"kbm","name":"Gaming Keyboard + Mouse (White)","desc":"","price":1400,"on":1,"stock":1},{"id":"kb_mech","cat":"kbm","name":"HP Mechanical Keyboard","desc":"","price":1900,"on":1,"stock":1},{"id":"x_wifi","cat":"extra","name":"USB WiFi Adapter","desc":"","price":250,"on":1,"stock":1},{"id":"x_wbt","cat":"extra","name":"WiFi + Bluetooth Adapter","desc":"","price":350,"on":1,"stock":1},{"id":"x_av","cat":"extra","name":"Max Secure Antivirus","desc":"","price":300,"on":1,"stock":1},{"id":"x_np","cat":"extra","name":"Net Protector Antivirus","desc":"","price":300,"on":1,"stock":1},{"id":"x_w11","cat":"extra","name":"Windows 11 (Legal Key)","desc":"","price":2000,"on":1,"stock":1},{"id":"x_w10","cat":"extra","name":"Windows 10 (Digital Key)","desc":"","price":1000,"on":1,"stock":1},{"id":"x_ups_z","cat":"extra","name":"UPS (Zebronics)","desc":"","price":1900,"on":1,"stock":1},{"id":"x_ups_m","cat":"extra","name":"UPS (Microtek 1550VA)","desc":"","price":6800,"on":1,"stock":1},{"id":"x_spk","cat":"extra","name":"Speaker 2.0","desc":"","price":300,"on":1,"stock":1}],"settings":{"shop":"Keshwani Computers","tag":"Custom PCs · Sales · Service","phone":"","addr":"","footer":"Prices are subject to change and stock availability. Warranty as per manufacturer terms.","valid":3,"assembly":0,"gstMode":"none","gstPct":18}}}</script>
+<script>
+'use strict';
+
+const paths = {
+  brand: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4m-2-13-3 2.5 3 2.5m4-5 3 2.5-3 2.5"/>',
+  device: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>',
+  chip: '<rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/>',
+  file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h6"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+  user: '<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2"/>',
+  history: '<path d="M3 12a9 9 0 1 1 2.6 6.4M3 12V6m0 6h6m3-5v5l3 2"/>',
+  settings: '<circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.5-1.8 1L5 5.9 3 9.3l2 1.8v1.8l-2 1.8L5 18l2.6-.6 1.8 1L10 21h4l.6-2.6 1.8-1 2.6.6 2-3.3-2-1.8v-1.8l2-1.8-2-3.4-2.6.6-1.8-1L14 3z"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  builds: '<rect x="4" y="3" width="16" height="7" rx="1"/><rect x="4" y="14" width="16" height="7" rx="1"/><path d="M8 6.5h.01M8 17.5h.01m4-11h4m-4 11h4"/>',
+  download: '<path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  chevron: '<path d="m9 18 6-6-6-6"/>',
+  down: '<path d="m6 9 6 6 6-6"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  eye: '<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/>',
+  print: '<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 15h12v6H6zM6 12h.01"/>',
+  expand: '<path d="M14 4h6v6M10 20H4v-6m16-10-6 6M4 20l6-6"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+  bin: '<path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/>',
+  alert: '<path d="M10.3 4.1a2 2 0 0 1 3.4 0l7.7 13.4a2 2 0 0 1-1.7 3H4.3a2 2 0 0 1-1.7-3L10.3 4.1ZM12 9v4m0 3.5h.01"/>'
+};
+const icon = name => `<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">${paths[name]}</svg>`;
+const $ = selector => document.querySelector(selector);
+const $$ = selector => Array.from(document.querySelectorAll(selector));
+const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[c]));
+const money = new Intl.NumberFormat('en-IN', {
+  style:'currency', currency:'INR', minimumFractionDigits:0, maximumFractionDigits:2
+});
+const dateFormat = new Intl.DateTimeFormat('en-IN', { day:'numeric', month:'short', year:'numeric' });
+const amount = paise => money.format(paise / 100);
+const round = value => Math.round(value + Number.EPSILON);
+const readNumber = value => {
+  const raw = String(value ?? '').trim().replace(/,/g, '');
+  return /^\d{0,7}(?:\.\d{0,2})?$/.test(raw) && /\d/.test(raw) ? Number(raw) : null;
+};
+const readQty = value => /^\d{1,4}$/.test(String(value).trim()) ? Number(value) : null;
+const uid = () => globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36) + Math.random().toString(36).slice(2);
+const emptyCustomer = () => ({name:'', phone:'', note:''});
+const storageKey = 'kc_quote_desk_v1';
+const logoKey = 'kc_quote_desk_logo';
+const preparers = {
+  rishabh: 'Rishabh Keshwani',
+  amit: 'Amit Keshwani'
+};
+const preparerName = draft => Object.hasOwn(preparers, draft.preparer) ? preparers[draft.preparer] : '';
+
+const {presets, extras, original} = JSON.parse($('#data').textContent);
+const featured = ['A17','F18','K19'];
+const buildGroups = ['Intel','Ryzen','Refurbished','Other'];
+const normalise = value => String(value ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const matches = (source, query) => normalise(query).split(' ').every(word => source.includes(word));
+const starterTotal = preset => preset.items.reduce((sum, [, rate, qty]) => sum + round((rate || 0) * 100) * qty, 0);
+
+function fromStorage(key) {
+  try { return JSON.parse(localStorage.getItem(key)); }
+  catch { return null; }
+}
+
+const previous = fromStorage('kc_quote_v2');
+const stored = fromStorage(storageKey);
+let shopLogo = fromStorage(logoKey);
+if (!/^data:image\/(?:webp|png);base64,[a-z0-9+/=]+$/i.test(shopLogo)) shopLogo = '';
+const oldSettings = previous?.D?.settings ?? {};
+const defaults = {
+  shop: oldSettings.shop || original.settings.shop,
+  phone: oldSettings.phone ?? original.settings.phone,
+  address: oldSettings.addr ?? original.settings.addr,
+  terms: oldSettings.footer ?? original.settings.footer,
+  valid: oldSettings.valid ?? original.settings.valid,
+  assembly: String(oldSettings.assembly ?? original.settings.assembly),
+  gstMode: oldSettings.gstMode ?? original.settings.gstMode,
+  gstRate: String(oldSettings.gstPct ?? original.settings.gstPct)
+};
+const model = stored ?? {seq:Math.max(1, Number(previous?.D?.seq) || 1), settings:defaults, history:[], recent:[]};
+const originalPresets = new Map(presets.map(preset => [preset.id, preset]));
+const presetById = new Map(originalPresets);
+for (const preset of Object.values(model.builds ?? {})) presetById.set(preset.id, preset);
+const makeLine = (name, rate, qty = 1, optional = false) => ({
+  id:uid(), name, rate:rate == null ? '' : String(rate), qty:String(qty), optional
+});
+function makeDraft() {
+  return {
+    number:model.seq, date:new Date().toISOString(), presetId:null, lines:[], checks:[],
+    customer:emptyCustomer(), preparer:null, edited:false,
+    charges:{discount:'', assembly:String(model.settings.assembly || ''), gstMode:model.settings.gstMode, gstRate:String(model.settings.gstRate)}
+  };
+}
+const originalItems = previous?.D?.items ?? original.items;
+if (!model.draft) {
+  model.draft = makeDraft();
+  if (previous?.S) {
+    const legacy = previous.S;
+    model.draft.customer = {...emptyCustomer(), ...legacy.cust};
+    model.draft.charges.discount = String(legacy.adj?.disc || '');
+    model.draft.charges.assembly = String(legacy.adj?.asm ?? model.settings.assembly ?? '');
+    for (const category of original.cats) {
+      for (const selected of legacy.sel?.[category.id] ?? []) {
+        const item = originalItems.find(candidate => candidate.id === selected.id);
+        if (item) model.draft.lines.push(makeLine(item.name, item.price, selected.qty));
+      }
+    }
+    model.draft.edited = model.draft.lines.length > 0;
+  }
+}
+
+function buildCatalog() {
+  const items = new Map();
+  const categories = new Map(original.cats.map(category => [category.id, category.name]));
+  const add = (name, rate, source, category = '') => {
+    if (!name || rate == null || !Number.isFinite(+rate)) return;
+    const nameKey = normalise(name);
+    const key = nameKey + '|' + rate;
+    const saved = items.get(key);
+    if (!saved) items.set(key, {name, rate, source, nameKey, search:normalise(name + ' ' + source + ' ' + category)});
+    else if (category) saved.search += ' ' + normalise(category);
+  };
+  for (const preset of presetById.values()) for (const [name, rate] of preset.items) {
+    if (name !== 'Unnamed item') add(name, rate, preset.name);
+  }
+  for (const [name, rate] of extras) add(name, rate, 'ASSEMBLED');
+  for (const item of originalItems) add(item.name, item.price, 'Previous catalogue', categories.get(item.cat));
+  return [...items.values()];
+}
+let catalog = buildCatalog();
+const ui = {page:'quote', options:false, modal:null, filter:'All', snapshot:null, stored:true};
+const phoneLayout = window.matchMedia('(max-width: 780px)');
+const activeDraft = () => model.editQuote?.draft ?? model.draft;
+const activeQuote = () => model.editQuote ?? {draft:model.draft, settings:model.settings};
+const savedQuote = number => model.history.find(entry => entry.draft.number === number);
+const sameDraft = (first, second) => JSON.stringify(first) === JSON.stringify(second);
+let undoRemoval = null;
+let toastTimer;
+let printHTML;
+const dialog = $('#dialog');
+const quoteCustomer = $('#quote-customer');
+const quoteSummary = $('#quote-summary');
+const summarySlot = quoteSummary.parentElement;
+
+function persist() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(model));
+    ui.stored = true;
+  } catch {
+    ui.stored = false;
+  }
+  const status = $('#save-status');
+  status.classList.toggle('fail', !ui.stored);
+  const label = ui.stored ? 'Draft autosaved' : 'Storage unavailable';
+  if (status.textContent.trim() !== label) status.innerHTML = `${icon(ui.stored ? 'check' : 'alert')} ${label}`;
+  return ui.stored;
+}
+
+function toast(message, withUndo = false) {
+  const el = $('#toast');
+  el.innerHTML = escapeHTML(message) + (withUndo ? ' <button type="button" class="toast-undo" data-action="undo">Undo</button>' : '');
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, withUndo ? 6500 : 2800);
+}
+
+const quoteNumber = draft => 'KC-' + String(draft.number).padStart(4, '0');
+const dateText = date => dateFormat.format(new Date(date));
+const logoHTML = () => shopLogo ? `<img src="${shopLogo}" alt="">` : icon('brand');
+
+function renderBranding() {
+  $('#brand-name').textContent = model.settings.shop;
+  const markup = logoHTML();
+  for (const mark of [$('#brand-mark'), $('#logo-sample')]) {
+    mark.innerHTML = markup;
+    mark.classList.toggle('has-logo', Boolean(shopLogo));
+  }
+  $('#logo-upload').textContent = shopLogo ? 'Replace logo' : 'Upload logo';
+  $('#logo-remove').hidden = !shopLogo;
+}
+
+function showLogoError(message = '') {
+  const error = $('#logo-error');
+  error.textContent = message;
+  error.hidden = !message;
+}
+
+function saveLogo(logo) {
+  try {
+    if (logo) localStorage.setItem(logoKey, JSON.stringify(logo));
+    else localStorage.removeItem(logoKey);
+  } catch {
+    showLogoError('The browser could not save the logo on this device.');
+    return false;
+  }
+  shopLogo = logo;
+  renderBranding();
+  renderTotals();
+  return true;
+}
+
+async function resizeLogo(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    const scale = Math.min(1, 720 / image.naturalWidth, 360 / image.naturalHeight);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    canvas.getContext('2d').drawImage(image, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/webp', 0.94);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function calculate(draft) {
+  const lines = [];
+  let invalid = 0;
+  for (const line of draft.lines) {
+    const qty = readQty(line.qty);
+    const rate = readNumber(line.rate);
+    if (qty === 0) continue;
+    if (qty === null || rate === null || !line.name.trim() || line.name.trim() === 'Unnamed item') {
+      invalid++;
+      continue;
+    }
+    const price = round(rate * 100);
+    lines.push({name:line.name.trim(), qty, price, total:qty * price});
+  }
+  const subtotal = lines.reduce((sum, line) => sum + line.total, 0);
+  const assembly = lines.length ? round((readNumber(draft.charges.assembly) || 0) * 100) : 0;
+  const discount = Math.min(round((readNumber(draft.charges.discount) || 0) * 100), subtotal + assembly);
+  const net = subtotal + assembly - discount;
+  const gstRate = readNumber(draft.charges.gstRate) || 0;
+  const gst = draft.charges.gstMode === 'extra' ? round(net * gstRate / 100) : 0;
+  return {lines, invalid, subtotal, assembly, discount, gstRate, gst, total:net + gst};
+}
+
+function documentHTML(draft, settings) {
+  const quote = calculate(draft);
+  const info = [settings.phone, settings.address].filter(Boolean).map(escapeHTML);
+  const {name, phone, note} = draft.customer;
+  const preparedBy = preparerName(draft);
+  const terms = [settings.terms, Number(settings.valid) > 0 ? `Valid for ${settings.valid} ${Number(settings.valid) === 1 ? 'day' : 'days'} from the quote date.` : ''].filter(Boolean);
+  return `<div class="paper-head">
+    <div class="paper-brand"><span class="paper-mark${shopLogo ? ' has-logo' : ''}">${logoHTML()}</span><div><h3>${escapeHTML(settings.shop)}</h3>${info.map(line => `<div class="paper-meta">${line}</div>`).join('')}</div></div>
+    <div class="paper-doc"><strong>QUOTATION</strong><div class="paper-meta">${quoteNumber(draft)}</div><div class="paper-meta">${dateText(draft.date)}</div></div>
+  </div>
+  ${preparedBy ? `<div class="paper-meta paper-preparer">Prepared by <b>${escapeHTML(preparedBy)}</b></div>` : ''}
+  ${name.trim() || phone.trim() ? `<div class="paper-customer">${name.trim() ? `<span>Prepared for <b>${escapeHTML(name.trim())}</b></span>` : ''}${phone.trim() ? `<span>${escapeHTML(phone.trim())}</span>` : ''}</div>` : ''}
+  ${quote.lines.length ? `<table class="paper-table"><colgroup><col><col><col><col></colgroup><thead><tr><th scope="col">Part / description</th><th scope="col">Qty</th><th scope="col">Rate</th><th scope="col">Amount</th></tr></thead>
+    <tbody>${quote.lines.map(line => `<tr><td>${escapeHTML(line.name)}</td><td>${line.qty}</td><td>${amount(line.price)}</td><td>${amount(line.total)}</td></tr>`).join('')}</tbody></table>`
+    : '<div class="paper-empty">Your items will appear here.</div>'}
+  <div class="paper-summary">
+    ${quote.assembly || quote.discount || quote.gst ? `<div><span>Subtotal</span><b>${amount(quote.subtotal)}</b></div>` : ''}
+    ${quote.assembly ? `<div><span>Assembly</span><b>${amount(quote.assembly)}</b></div>` : ''}
+    ${quote.discount ? `<div><span>Discount</span><b>−${amount(quote.discount)}</b></div>` : ''}
+    ${quote.gst ? `<div><span>GST (${quote.gstRate}%)</span><b>${amount(quote.gst)}</b></div>` : ''}
+    <div class="paper-total"><span>Quotation total</span><b>${amount(quote.total)}</b></div>
+  </div>
+  ${note.trim() ? `<p class="paper-foot"><b>Note</b> ${escapeHTML(note.trim())}</p>` : ''}
+  ${terms.length ? `<p class="paper-foot">${terms.map(escapeHTML).join('<br>')}</p>` : ''}`;
+}
+
+function updatePrintPage(html) {
+  if (printHTML === html) return;
+  $('#print-page').innerHTML = html;
+  printHTML = html;
+}
+
+function renderTotals() {
+  const draft = activeDraft();
+  const quote = calculate(draft);
+  const breakdown = [
+    ['Subtotal', amount(quote.subtotal)],
+    ...(quote.assembly ? [['Assembly', amount(quote.assembly)]] : []),
+    ...(quote.discount ? [['Discount', '−' + amount(quote.discount)]] : []),
+    ...(quote.gst ? [[`GST (${quote.gstRate}%)`, amount(quote.gst)]] : [])
+  ];
+  $('#quote-breakdown').innerHTML = breakdown.map(([label, value]) =>
+    `<div><dt>${label}</dt><dd class="money">${value}</dd></div>`
+  ).join('');
+  $('#live-total').textContent = amount(quote.total);
+  $('#dock-total').textContent = amount(quote.total);
+  if (ui.modal === 'parts') $('#parts-total').textContent = amount(quote.total);
+  const count = quote.lines.length + quote.invalid;
+  $('#items-sub').textContent = count ? `${count} ${count === 1 ? 'item' : 'items'}` : '';
+  const warning = $('#print-warning');
+  warning.hidden = !quote.invalid;
+  warning.textContent = quote.invalid ? `${quote.invalid} ${quote.invalid === 1 ? 'item needs' : 'items need'} a name, rate or quantity.` : '';
+  $$('.summary-actions [data-action="save"], .summary-actions [data-action="print"]').forEach(button => {
+    button.disabled = !count;
+  });
+}
+
+function renderBuilds() {
+  const draft = activeDraft();
+  const current = presetById.get(draft.presetId);
+  $('.build-card').classList.toggle('has-build', Boolean(current));
+  $('#build-current').textContent = draft.presetName ?? originalPresets.get(current?.id)?.name ?? current?.name ?? '';
+  const shown = current ? [current.id, ...model.recent, ...featured] : [...model.recent, ...featured];
+  $('#quick-builds').innerHTML = [...new Set(shown)].slice(0, 3).map(id => {
+    const preset = presetById.get(id);
+    if (!preset) return '';
+    const selected = current?.id === id && (preset.revision ?? 0) === (draft.presetRevision ?? 0);
+    return `<button type="button" class="preset" data-action="preset" data-id="${id}" aria-pressed="${selected}">
+      <strong>${escapeHTML(preset.name)}</strong>
+      <span class="preset-price money">${amount(starterTotal(preset))}</span>
+      <span class="preset-status">${icon(selected ? 'check' : 'chevron')}</span>
+    </button>`;
+  }).join('');
+}
+
+function renderRows() {
+  const draft = activeDraft();
+  const lines = draft.lines.filter(line => ui.options || !line.optional || readQty(line.qty) !== 0);
+  const lineHTML = line => {
+    const qty = readQty(line.qty);
+    const rate = readNumber(line.rate);
+    const off = qty === 0;
+    return `<tr data-id="${line.id}"${off ? ' class="row-off"' : ''}>
+      <td><textarea rows="1" class="edit-name${!off && (!line.name.trim() || line.name === 'Unnamed item') ? ' invalid' : ''}" data-field="name" aria-label="Item name" placeholder="Enter item name" maxlength="600">${escapeHTML(line.name)}</textarea></td>
+      <td><label class="line-rate"><span class="mobile-only" aria-hidden="true">₹</span><input class="edit-num${!off && rate === null ? ' invalid' : ''}" data-field="rate" aria-label="Rate in rupees" inputmode="decimal" maxlength="13" placeholder="Rate" value="${escapeHTML(line.rate)}"></label></td>
+      <td><div class="qty-controls">
+        <button class="qty-step mobile-only" type="button" data-action="step-qty" data-step="-1" aria-label="Decrease quantity" ${qty === 0 ? 'disabled' : ''}>−</button>
+        <input class="edit-num${qty === null ? ' invalid' : ''}" data-field="qty" aria-label="Quantity" inputmode="numeric" maxlength="4" placeholder="0" value="${escapeHTML(line.qty)}">
+        <button class="qty-step mobile-only" type="button" data-action="step-qty" data-step="1" aria-label="Increase quantity" ${qty === 9999 ? 'disabled' : ''}>+</button>
+      </div></td>
+      <td data-cell="amount">${off ? '—' : qty === null || rate === null ? '—' : amount(qty * round(rate * 100))}</td>
+      <td><button type="button" class="icon-btn remove" data-action="remove" data-id="${line.id}" title="Remove item" aria-label="Remove ${escapeHTML(line.name || 'item')}">${icon('bin')}</button></td>
+    </tr>`;
+  };
+  $('#lines').innerHTML = lines.length ? `<table class="lines" aria-labelledby="items-heading">
+    <colgroup><col class="part"><col class="rate"><col class="qty"><col class="amount"><col class="remove"></colgroup>
+    <thead><tr><th scope="col">Part / description</th><th scope="col">Rate (₹)</th><th scope="col">Qty</th><th scope="col">Amount</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead>
+    <tbody>${lines.map(lineHTML).join('')}</tbody></table>` : '<div class="lines-empty"><strong>No items yet</strong>Choose a build or add a part.</div>';
+  renderOptionalToggle();
+  $('#import-check').innerHTML = sheetNotes(draft.checks);
+}
+
+function renderOptionalToggle() {
+  const optionalCount = activeDraft().lines.filter(line => line.optional && readQty(line.qty) === 0).length;
+  $('#optional-strip').hidden = !optionalCount;
+  const toggle = $('#optional-toggle');
+  toggle.innerHTML = `${icon(ui.options ? 'down' : 'chevron')} ${ui.options ? 'Hide' : 'Show'} ${optionalCount} optional ${optionalCount === 1 ? 'item' : 'items'}`;
+  toggle.setAttribute('aria-expanded', ui.options);
+}
+
+function renderQuoteHeading() {
+  const draft = activeDraft();
+  const saved = Boolean(savedQuote(draft.number));
+  $('#quote-title').textContent = model.editQuote ? 'Edit quotation' : saved ? 'Quotation' : 'New quotation';
+  $('#quote-reference').textContent = `${quoteNumber(draft)} · ${dateText(draft.date)}`;
+  $('#save-label').textContent = saved ? 'Save changes' : 'Save quote';
+  $('#back-to-draft').hidden = !model.editQuote;
+}
+
+function renderCustomerSummary() {
+  const draft = activeDraft();
+  $('#customer-summary').textContent = draft.customer.name.trim() || 'Customer details';
+  const preparer = preparerName(draft);
+  $('#preparer-summary').textContent = preparer ? 'Prepared by ' + preparer : 'Choose who prepared this quote';
+}
+
+function renderQuote() {
+  const draft = activeDraft();
+  renderQuoteHeading();
+  renderCustomerSummary();
+  $('#preparer').value = preparerName(draft) ? draft.preparer : '';
+  renderBuilds();
+  renderRows();
+  for (const input of $$('[data-customer]')) input.value = draft.customer[input.dataset.customer];
+  for (const input of $$('[data-charge]')) input.value = draft.charges[input.dataset.charge];
+  $('#tax-rate').hidden = draft.charges.gstMode !== 'extra';
+  renderTotals();
+}
+
+function renderHistory() {
+  $('#history-list').innerHTML = model.history.length ? model.history.map(entry => {
+    const {draft} = entry;
+    const title = draft.customer.name.trim() || draft.presetName || originalPresets.get(draft.presetId)?.name || 'Quotation';
+    const details = [quoteNumber(draft), dateText(draft.date), preparerName(draft)].filter(Boolean);
+    return `<div class="history-row"><div><strong>${escapeHTML(title)}</strong><p>${details.map(escapeHTML).join(' · ')}</p></div><b class="money">${amount(calculate(draft).total)}</b>
+      <div class="history-actions"><button class="btn" type="button" data-action="open-history" data-number="${draft.number}" aria-label="View quote ${quoteNumber(draft)}">View</button>
+      <button class="btn soft" type="button" data-action="edit-history" data-id="${draft.number}" aria-label="Edit quote ${quoteNumber(draft)}">Edit</button></div></div>`;
+  }).join('') : '<div class="history-empty"><h2>No saved quotes yet</h2><p>Use Save quote or Print to add a quotation here.</p></div>';
+}
+
+const buildView = $('#builds-view');
+const buildForm = $('#build-editor-form');
+const buildList = $('#build-library-list');
+const buildRows = $('#build-part-rows');
+const buildSearch = $('#build-search');
+let editingBuild = null;
+let buildBaseline = '';
+let buildListScroll = 0;
+
+function renderBuildLibrary() {
+  const query = buildSearch.value;
+  const scroll = buildList.scrollTop;
+  const builds = [...presetById.values()].filter(build =>
+    matches(normalise([build.name, build.alias, build.group].join(' ')), query)
+  );
+  builds.sort((a, b) => Number(originalPresets.has(a.id)) - Number(originalPresets.has(b.id)));
+  buildList.innerHTML = builds.map(build => {
+    const count = build.items.filter(([, , qty]) => qty > 0).length;
+    return `<button class="build-library-row" type="button" data-action="edit-build" data-id="${escapeHTML(build.id)}"${editingBuild?.id === build.id ? ' aria-current="true"' : ''}>
+      <span><strong>${escapeHTML(build.name)}</strong><small>${escapeHTML(build.group)} · ${count} ${count === 1 ? 'part' : 'parts'}</small></span>
+      <span class="money">${amount(starterTotal(build))}</span>${icon('chevron')}
+    </button>`;
+  }).join('') || '<p class="empty-results">No builds match your search.</p>';
+  buildList.scrollTop = scroll;
+}
+
+function renderBuildPart([name, rate, qty]) {
+  buildRows.insertAdjacentHTML('beforeend', `<div class="build-part-row">
+    <label class="field">Part name<input data-build-part="name" maxlength="600" value="${escapeHTML(name)}" placeholder="Enter part name"></label>
+    <label class="field">Rate (₹)<input data-build-part="rate" inputmode="decimal" maxlength="13" value="${escapeHTML(rate)}" placeholder="0.00"></label>
+    <label class="field">Qty<input data-build-part="qty" inputmode="numeric" maxlength="4" value="${escapeHTML(qty)}"></label>
+    <button class="icon-btn remove" type="button" data-action="build-row-remove" aria-label="Remove part">${icon('bin')}</button>
+  </div>`);
+}
+
+function readBuildEditor() {
+  return {
+    name: buildForm.elements.name.value.trim(),
+    group: buildForm.elements.group.value,
+    items: Array.from(buildRows.children, row => Array.from(row.querySelectorAll('input'), input => input.value.trim()))
+  };
+}
+
+function updateBuildTotals() {
+  const rows = readBuildEditor().items;
+  const items = rows.map(([name, rate, qty]) => [name, readNumber(rate), readQty(qty)]);
+  const active = items.filter(([name, rate, qty]) => name && name !== 'Unnamed item' && rate !== null && qty > 0);
+  $('#build-editor-total').textContent = amount(starterTotal({items:active}));
+  $('#build-part-count').textContent = rows.length ? `${rows.length} ${rows.length === 1 ? 'part' : 'parts'}` : '';
+  $('#build-parts-empty').hidden = rows.length > 0;
+}
+
+function openBuildEditor(id) {
+  closeDialog();
+  if (id && editingBuild?.id === id) return;
+  if (!editingBuild) buildListScroll = window.scrollY;
+  editingBuild = presetById.get(id) ?? {id:uid(), name:'', group:'Other', alias:'', checks:[], items:[]};
+  buildView.classList.add('editing');
+  $('#build-editor-empty').hidden = true;
+  buildForm.hidden = false;
+  $('#build-editor-title').textContent = id ? editingBuild.name : 'New build';
+  buildForm.elements.name.value = editingBuild.name;
+  buildForm.elements.group.value = editingBuild.group;
+  buildForm.elements.name.removeAttribute('aria-invalid');
+  $('#build-error').hidden = true;
+  $('#build-source-notes').innerHTML = sheetNotes(editingBuild.checks);
+  buildRows.replaceChildren();
+  for (const part of editingBuild.items) renderBuildPart(part);
+  buildBaseline = JSON.stringify(readBuildEditor());
+  updateBuildTotals();
+  renderBuildLibrary();
+  if (phoneLayout.matches) window.scrollTo(0, 0);
+  $('#build-editor-title').focus({preventScroll:true});
+}
+
+function closeBuildEditor(id = '') {
+  closeDialog();
+  editingBuild = null;
+  buildView.classList.remove('editing');
+  $('#build-editor-title').textContent = 'Build details';
+  $('#build-editor-empty').hidden = false;
+  buildForm.hidden = true;
+  renderBuildLibrary();
+  if (phoneLayout.matches) window.scrollTo(0, buildListScroll);
+  const row = Array.from(buildList.children).find(item => item.dataset.id === id);
+  (row || buildSearch).focus({preventScroll:true});
+}
+
+function chooseBuildEditor(id = '') {
+  if (id && editingBuild?.id === id) return;
+  if (editingBuild && JSON.stringify(readBuildEditor()) !== buildBaseline) {
+    confirmAction('Discard build changes?', 'Save this build to keep your changes.', 'build-edit-confirm', 'Discard changes', id);
+  } else openBuildEditor(id);
+}
+
+function returnToBuildLibrary() {
+  if (JSON.stringify(readBuildEditor()) !== buildBaseline) {
+    confirmAction('Discard build changes?', 'Save this build to keep your changes.', 'build-library-confirm', 'Discard changes');
+  } else closeBuildEditor(editingBuild.id);
+}
+
+function buildEditorError(message, input) {
+  const error = $('#build-error');
+  error.textContent = message;
+  error.hidden = false;
+  if (input) {
+    input.setAttribute('aria-invalid', 'true');
+    input.focus();
+  } else error.scrollIntoView({block:'nearest'});
+}
+
+buildForm.addEventListener('input', event => {
+  event.target.removeAttribute('aria-invalid');
+  $('#build-error').hidden = true;
+  updateBuildTotals();
+});
+
+buildForm.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!editingBuild) return;
+  const {name, group, items} = readBuildEditor();
+  if (!name) return buildEditorError('Enter a build name.', buildForm.elements.name);
+  const parts = [];
+  for (const [index, [part, price, count]] of items.entries()) {
+    const [nameField, rateField, qtyField] = buildRows.children[index].querySelectorAll('input');
+    const rate = readNumber(price);
+    const qty = readQty(count);
+    if (!part || part === 'Unnamed item') return buildEditorError('Enter a name for this part.', nameField);
+    if (qty === null) return buildEditorError('Enter a quantity from 0 to 9,999.', qtyField);
+    if (rate === null && (price || qty > 0)) return buildEditorError('Enter a valid rate in rupees.', rateField);
+    parts.push([part, rate, qty]);
+  }
+  if (!parts.some(([, , qty]) => qty > 0)) return buildEditorError('Add at least one part with a quantity above zero.');
+  const changedParts = JSON.stringify(parts) !== JSON.stringify(editingBuild.items);
+  const preset = {
+    ...editingBuild, name, group, items:parts,
+    revision: (editingBuild.revision ?? 0) + 1,
+    checks: changedParts ? [] : editingBuild.checks
+  };
+  const previousBuilds = model.builds;
+  model.builds = {...previousBuilds, [preset.id]:preset};
+  if (!persist()) {
+    model.builds = previousBuilds;
+    return buildEditorError('Could not save this build on this device. Try again.');
+  }
+  presetById.set(preset.id, preset);
+  catalog = buildCatalog();
+  buildSearch.value = '';
+  closeBuildEditor(preset.id);
+  buildList.querySelector(`[data-id="${CSS.escape(preset.id)}"]`)?.scrollIntoView({block:'nearest'});
+  toast('Build saved');
+});
+
+function openBuildPartPicker() {
+  showDialog('build-catalog', 'Find a part', searchField('Search parts') + '<div class="dialog-list" id="picker-list"></div>');
+  renderBuildPartPicker();
+}
+
+function renderBuildPartPicker() {
+  const query = normalise($('#picker-query').value);
+  const results = query ? findCatalogParts(query) : quickParts().map(index => ({item:catalog[index], index}));
+  const list = $('#picker-list');
+  list.innerHTML = results.slice(0, 40).map(({item, index}) =>
+    `<button class="result-btn" type="button" data-action="build-part-pick" data-index="${index}">
+      <span><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.source)}</small></span>
+      <span class="money">${amount(round(item.rate * 100))}</span>
+    </button>`
+  ).join('') || '<p class="empty-results">No parts match your search.</p>';
+  list.scrollTop = 0;
+}
+
+function sheetNotes(checks) {
+  if (!checks.length) return '';
+  return `<details class="note-band"><summary>Check the sheet values for this build</summary><ul>${checks.map(([ref, message]) =>
+    `<li>${escapeHTML(ref)} · ${escapeHTML(message)}</li>`
+  ).join('')}</ul></details>`;
+}
+
+function goTo(page) {
+  clearPartSearch();
+  ui.page = page;
+  for (const key of ['quote','history','settings','builds']) {
+    $('#' + key + '-view').hidden = key !== page;
+    const nav = `[data-page="${key}"]`;
+    if (key === page) $(nav).setAttribute('aria-current','page');
+    else $(nav).removeAttribute('aria-current');
+  }
+  if (page === 'builds') renderBuildLibrary();
+  if (phoneLayout.matches) {
+    const nav = $('.workspace-nav');
+    const active = nav.querySelector('[aria-current="page"]');
+    const viewport = nav.getBoundingClientRect();
+    const tab = active.getBoundingClientRect();
+    if (tab.left < viewport.left) nav.scrollLeft += tab.left - viewport.left;
+    else if (tab.right > viewport.right) nav.scrollLeft += tab.right - viewport.right;
+  }
+  if (page === 'quote') renderQuote();
+  if (page === 'history') renderHistory();
+  if (page === 'settings') {
+    for (const input of $('#settings-form').elements) {
+      if (input.name) input.value = model.settings[input.name] ?? '';
+    }
+  }
+  window.scrollTo(0, 0);
+}
+
+function showDialog(type, title, body, footer = '') {
+  restoreDialogContent();
+  ui.modal = type;
+  for (const name of ['preview', 'parts', 'review', 'custom-item']) dialog.classList.toggle(name + '-dialog', type === name);
+  $('#dialog-title').textContent = title;
+  const panel = $('#dialog-body');
+  if (typeof body === 'string') panel.innerHTML = body;
+  else panel.replaceChildren(body);
+  panel.scrollTop = 0;
+  $('#dialog-actions').innerHTML = footer;
+  $('#dialog-actions').hidden = !footer;
+  if (!dialog.open) dialog.showModal();
+  fitDialogToViewport();
+  const focusTarget = dialog.querySelector('[data-focus]') || (type === 'parts' || type === 'review' ? $('#dialog-title') : dialog.querySelector('button'));
+  focusTarget.focus({preventScroll:true});
+}
+
+function restoreDialogContent() {
+  if (ui.modal === 'parts') {
+    clearPartSearch();
+    $('#part-picker-slot').append($('#part-picker'));
+  }
+  if (ui.modal === 'review') summarySlot.append(quoteSummary);
+}
+
+function closeDialog() {
+  if (dialog.open) dialog.close();
+  restoreDialogContent();
+  ui.modal = null;
+  ui.snapshot = null;
+}
+
+function fitDialogToViewport() {
+  const viewport = window.visualViewport;
+  if (!dialog.open || !phoneLayout.matches || !viewport || Math.abs(viewport.scale - 1) > .05) {
+    dialog.style.removeProperty('--visible-height');
+    dialog.style.removeProperty('--keyboard-inset');
+    return;
+  }
+  dialog.style.setProperty('--visible-height', `${viewport.height}px`);
+  dialog.style.setProperty('--keyboard-inset', `${Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)}px`);
+}
+window.visualViewport?.addEventListener('resize', fitDialogToViewport);
+window.visualViewport?.addEventListener('scroll', fitDialogToViewport);
+
+dialog.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeDialog();
+});
+dialog.addEventListener('click', event => {
+  if (event.target === dialog) {
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) closeDialog();
+  }
+});
+
+function searchField(placeholder) {
+  return `<label class="search">${icon('search')}<input id="picker-query" type="search" placeholder="${placeholder}" aria-label="${placeholder}" autocomplete="off" data-focus></label>`;
+}
+
+function buildPicker() {
+  ui.filter = 'All';
+  const filters = ['All', ...buildGroups].map(key =>
+    `<button type="button" class="btn" data-action="filter" data-group="${key}" aria-pressed="${key === ui.filter}">${key}</button>`
+  ).join('');
+  showDialog('build','Choose a build',searchField('Search builds') +
+    `<div class="filters" aria-label="Build type">${filters}</div><div class="dialog-list" id="picker-list"></div>`);
+  updatePicker();
+}
+
+const partQuery = $('#part-query');
+const partDropdown = $('#part-dropdown');
+const partResults = $('#part-results');
+const quickPartIds = ['n_512', 'ram_d4_8', 'kb_hp', 'x_wifi', 'x_w11', 'mo_24s'];
+function quickParts() {
+  return quickPartIds.map(id => {
+    const source = originalItems.find(item => item.id === id);
+    return source && catalog.findIndex(item => item.name === source.name && +item.rate === +source.price);
+  }).filter(index => Number.isInteger(index) && index >= 0);
+}
+let selectedPart = 0;
+
+function openMobileParts(query = '') {
+  clearPartSearch();
+  partQuery.enterKeyHint = 'go';
+  showDialog('parts', 'Add parts', $('#part-picker'),
+    `<div class="parts-footer">
+      <p class="parts-receipt" id="parts-receipt" role="status"></p>
+      <div class="dialog-buttons"><button class="btn" type="button" data-action="blank-item">${icon('plus')} Custom item</button>
+      <button class="btn primary" type="button" data-action="close">Done <span class="money" id="parts-total"></span></button></div>
+    </div>`);
+  partQuery.value = query;
+  renderTotals();
+  searchParts();
+}
+
+let customItemSearch = '';
+
+function openCustomItem() {
+  customItemSearch = partQuery.value;
+  showDialog('custom-item', 'Custom item',
+    `<form class="custom-item-form" id="custom-item-form" novalidate>
+      <label class="field">Item name
+        <textarea rows="2" name="itemName" maxlength="600" placeholder="e.g. PC assembly and testing" enterkeyhint="next" required data-focus></textarea>
+      </label>
+      <div class="custom-item-numbers">
+        <label class="field">Rate (₹)<input name="rate" inputmode="decimal" maxlength="13" placeholder="0.00" enterkeyhint="next" required></label>
+        <label class="field">Quantity<input name="quantity" inputmode="numeric" maxlength="4" value="1" enterkeyhint="done" required></label>
+      </div>
+      <p class="preview-message" id="custom-item-error" role="alert" hidden></p>
+    </form>`,
+    `<div class="dialog-buttons">
+      <button class="btn" type="button" data-action="parts-back">Back to parts</button>
+      <button class="btn primary" type="submit" form="custom-item-form">${icon('plus')} Add item</button>
+    </div>`);
+}
+
+function saveCustomItem(event) {
+  event.preventDefault();
+  const form = event.target;
+  const name = form.elements.itemName.value.trim();
+  const rate = readNumber(form.elements.rate.value);
+  const quantity = readQty(form.elements.quantity.value);
+  const error = $('#custom-item-error');
+  const invalid = [
+    [!name || name === 'Unnamed item', 'itemName', 'Enter an item name.'],
+    [rate === null, 'rate', 'Enter a valid rate in rupees.'],
+    [quantity === null || quantity === 0, 'quantity', 'Enter a quantity from 1 to 9,999.']
+  ].find(([invalid]) => invalid);
+  if (invalid) {
+    const [, field, message] = invalid;
+    const input = form.elements[field];
+    input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', error.id);
+    error.textContent = message;
+    error.hidden = false;
+    input.focus();
+    return;
+  }
+  const line = makeLine(name, rate, quantity);
+  closeDialog();
+  addLine(line, false);
+  const row = $(`#lines [data-id="${line.id}"]`);
+  row.scrollIntoView({block:'nearest'});
+  toast('Custom item added');
+}
+
+dialog.addEventListener('submit', event => {
+  if (event.target.id === 'custom-item-form') saveCustomItem(event);
+});
+
+function highlightPart(index) {
+  const options = partResults.children;
+  if (!options.length) {
+    partQuery.removeAttribute('aria-activedescendant');
+    return;
+  }
+  options[selectedPart]?.setAttribute('aria-selected', 'false');
+  selectedPart = (index + options.length) % options.length;
+  const option = options[selectedPart];
+  option.setAttribute('aria-selected', 'true');
+  partQuery.setAttribute('aria-activedescendant', option.id);
+  const top = option.getBoundingClientRect().top - partDropdown.getBoundingClientRect().top + partDropdown.scrollTop;
+  if (top < partDropdown.scrollTop) partDropdown.scrollTop = top;
+  if (top + option.offsetHeight > partDropdown.scrollTop + partDropdown.clientHeight) {
+    partDropdown.scrollTop = top + option.offsetHeight - partDropdown.clientHeight;
+  }
+}
+
+function closePartSearch() {
+  partDropdown.hidden = true;
+  partQuery.setAttribute('aria-expanded', 'false');
+  partQuery.removeAttribute('aria-activedescendant');
+}
+
+function clearPartSearch() {
+  partQuery.value = '';
+  partQuery.removeAttribute('enterkeyhint');
+  updatePartShortcuts('');
+  $('#part-status').textContent = '';
+  closePartSearch();
+}
+
+function searchParts() {
+  const mobile = ui.modal === 'parts';
+  const query = normalise(partQuery.value);
+  if (!query && !mobile) { clearPartSearch(); return; }
+  updatePartShortcuts(query);
+  const results = query ? findCatalogParts(query) : quickParts().map(index => ({item:catalog[index], index}));
+  const count = results.length;
+  partResults.innerHTML = results.slice(0, 40).map(({item,index}) =>
+    `<div class="result-btn" id="part-option-${index}" role="option" aria-selected="false" data-index="${index}">
+      <span><strong>${escapeHTML(item.name)}</strong><small>${escapeHTML(item.source)}</small></span>
+      <span class="money">${amount(round(+item.rate * 100))}</span>
+      ${mobile ? `<span class="part-add-mark">${icon('plus')}</span>` : ''}</div>`
+  ).join('');
+  const message = $('#part-message');
+  message.textContent = count ? 'Type more to narrow your search.' : query ? 'No matching parts.' : 'Search the parts catalogue above.';
+  message.hidden = count > 0 && count <= 40;
+  $('#part-status').textContent = count ? `${Math.min(count, 40)} matches shown` : message.textContent;
+  partDropdown.hidden = false;
+  partDropdown.scrollTop = 0;
+  partQuery.setAttribute('aria-expanded', 'true');
+  highlightPart(0);
+}
+
+function findCatalogParts(query) {
+  const results = [];
+  const related = [];
+  catalog.forEach((item, index) => {
+    if (matches(item.nameKey, query)) results.push({item, index});
+    else if (matches(item.search, query)) related.push({item, index});
+  });
+  return results.concat(related);
+}
+
+function updatePartShortcuts(query) {
+  for (const button of $$('.part-shortcuts button')) button.setAttribute('aria-pressed', query === normalise(button.dataset.query));
+}
+
+function addCatalogPart(option) {
+  const item = catalog[Number(option?.dataset.index)];
+  if (!item) return;
+  if (ui.modal === 'parts') {
+    const draft = activeDraft();
+    const existing = draft.lines.find(line => line.name === item.name && readNumber(line.rate) === +item.rate && readQty(line.qty) !== null && readQty(line.qty) < 9999);
+    if (existing) {
+      existing.qty = String(readQty(existing.qty) + 1);
+      draft.edited = true;
+      persist();
+      renderRows();
+      renderTotals();
+    } else addLine(makeLine(item.name, item.rate), false);
+    $('#parts-receipt').textContent = `${item.name} · ${existing ? existing.qty : 1} in quote`;
+    return;
+  }
+  addLine(makeLine(item.name, item.rate), false);
+  clearPartSearch();
+  partQuery.focus({preventScroll:true});
+  $('#part-status').textContent = item.name + ' added';
+}
+
+function updatePicker() {
+  const query = $('#picker-query').value;
+  const list = $('#picker-list');
+  const results = [...presetById.values()].filter(p => (ui.filter === 'All' || p.group === ui.filter) && matches(normalise(p.name + ' ' + p.alias), query));
+  list.innerHTML = results.map(p => {
+    const qty = p.items.filter(([, , count]) => count > 0).length;
+    return `<button class="result-btn" type="button" data-action="preset" data-id="${p.id}">
+      <span><strong>${escapeHTML(p.name)}</strong><small>${qty} items · ${escapeHTML(p.source || p.group)}</small>${p.checks.length ? '<small class="warn">Check sheet values</small>' : ''}</span><span class="money">${amount(starterTotal(p))}</span>
+    </button>`;
+  }).join('') || '<p class="empty-results">No builds match your search.</p>';
+  list.scrollTop = 0;
+}
+
+function confirmAction(title, description, action, label, id = '') {
+  showDialog('confirm', title, `<p>${escapeHTML(description)}</p><div class="dialog-buttons">
+    <button class="btn" type="button" data-action="close" data-focus>Cancel</button>
+    <button class="btn primary" type="button" data-action="${action}" data-id="${escapeHTML(id)}">${escapeHTML(label)}</button></div>`);
+}
+
+function applyPreset(id) {
+  const preset = presetById.get(id);
+  if (!preset) return;
+  closeDialog();
+  const draft = activeDraft();
+  draft.presetId = id;
+  draft.presetName = preset.name;
+  draft.presetRevision = preset.revision ?? 0;
+  draft.lines = preset.items.map(([name, rate, qty]) => makeLine(name, rate, qty, qty === 0));
+  draft.checks = preset.checks;
+  draft.edited = false;
+  model.recent = [id, ...model.recent.filter(other => other !== id)].slice(0, 3);
+  ui.options = false;
+  undoRemoval = null;
+  persist();
+  renderQuote();
+  const button = phoneLayout.matches ? $('.build-card [data-action="browse"]') : $$('.preset').find(element => element.dataset.id === id);
+  if (button) button.focus({preventScroll:true});
+  toast(preset.name + ' added to quote');
+}
+
+function addLine(line, focusLine = true) {
+  const draft = activeDraft();
+  draft.lines.push(line);
+  draft.edited = true;
+  persist();
+  renderRows();
+  renderTotals();
+  if (focusLine) $(`[data-id="${line.id}"] [data-field="name"]`)?.focus();
+}
+
+const hasQuoteWork = draft => draft.lines.length || draft.preparer ||
+  Object.values(draft.customer).some(value => value.trim()) ||
+  draft.charges.discount.trim() || draft.charges.assembly !== String(model.settings.assembly || '') ||
+  draft.charges.gstMode !== model.settings.gstMode || draft.charges.gstRate !== String(model.settings.gstRate);
+
+function hasUnsavedDraft(draft) {
+  const saved = savedQuote(draft.number);
+  return saved ? !sameDraft(saved.draft, draft) : Boolean(hasQuoteWork(draft));
+}
+
+function resetEditor() {
+  ui.options = false;
+  undoRemoval = null;
+  $('#extra-settings').open = false;
+  $('#charge-error').hidden = true;
+  quoteCustomer.open = !phoneLayout.matches;
+  persist();
+  goTo('quote');
+}
+
+function newDraft() {
+  closeDialog();
+  if (hasQuoteWork(model.draft) || savedQuote(model.draft.number)) {
+    model.seq = Math.max(model.seq, model.draft.number, ...model.history.map(entry => entry.draft.number)) + 1;
+  }
+  model.draft = makeDraft();
+  delete model.editQuote;
+  resetEditor();
+  (phoneLayout.matches ? $('#quote-title') : $('#customer-name')).focus({preventScroll:true});
+  toast('New quote ready');
+}
+
+function editSavedQuote(number) {
+  const entry = savedQuote(number);
+  if (!entry) return;
+  closeDialog();
+  if (model.editQuote?.draft.number !== number) {
+    const draft = model.draft.number === number ? model.draft : entry.draft;
+    model.editQuote = structuredClone({draft, settings:entry.settings});
+    resetEditor();
+  } else goTo('quote');
+  $('#quote-title').focus({preventScroll:true});
+}
+
+function backToDraft() {
+  closeDialog();
+  delete model.editQuote;
+  resetEditor();
+  $('#quote-title').focus({preventScroll:true});
+}
+
+function showPreview(snapshot = null) {
+  ui.snapshot = snapshot;
+  const current = snapshot ?? activeQuote();
+  showDialog('preview', 'Print preview',
+    `<div id="full-paper" class="paper full-paper">${documentHTML(current.draft,current.settings)}</div>`,
+    `<div class="dialog-buttons"><button class="btn" type="button" data-action="copy">Copy text</button>
+    <button class="btn" type="button" data-action="whatsapp">WhatsApp</button>
+    <button class="btn primary" type="button" data-action="print">${icon('print')} Print quotation</button></div>`);
+}
+
+function ensureReady() {
+  const draft = activeDraft();
+  const quote = calculate(draft);
+  if (quote.invalid) {
+    closeDialog();
+    toast('Enter the missing item details, or set quantity to 0 to leave it off.');
+    $('#lines .invalid')?.focus();
+    return false;
+  }
+  const gst = readNumber(draft.charges.gstRate);
+  if (draft.charges.gstMode === 'extra' && (gst === null || gst > 100)) {
+    focusInvalidCharge('gstRate', 'Enter a GST rate from 0 to 100.');
+    return false;
+  }
+  for (const key of ['discount','assembly']) {
+    const raw = draft.charges[key];
+    if (raw.trim() && readNumber(raw) === null) {
+      focusInvalidCharge(key, 'Enter a valid amount in rupees.');
+      return false;
+    }
+  }
+  if (!quote.lines.length) {
+    toast('Add at least one item to the quotation.');
+    return false;
+  }
+  return true;
+}
+
+function focusInvalidCharge(key, message) {
+  const showReview = phoneLayout.matches && ui.modal !== 'review';
+  if (showReview) showDialog('review', 'Review quotation', quoteSummary);
+  else if (!phoneLayout.matches) closeDialog();
+  $('#extra-settings').open = true;
+  const field = $(`[data-charge="${key}"]`);
+  const error = $('#charge-error');
+  error.textContent = message;
+  error.hidden = false;
+  field.focus();
+}
+
+function saveQuote() {
+  if (!ensureReady()) return false;
+  const entry = structuredClone(activeQuote());
+  const {history, draft} = model;
+  model.history = [entry, ...history.filter(old => old.draft.number !== entry.draft.number)];
+  if (model.editQuote && draft.number === entry.draft.number) model.draft = structuredClone(entry.draft);
+  if (!persist()) {
+    model.history = history;
+    model.draft = draft;
+    toast('Could not save this quotation on this device.');
+    return false;
+  }
+  renderQuoteHeading();
+  return true;
+}
+
+async function printQuote() {
+  if (!ui.snapshot && !saveQuote()) return;
+  const current = ui.snapshot ?? activeQuote();
+  updatePrintPage(documentHTML(current.draft, current.settings));
+  const logo = $('#print-page img');
+  if (logo) await logo.decode().catch(() => {});
+  document.title = current.settings.shop + ' – Quotation ' + quoteNumber(current.draft);
+  try { window.print(); }
+  catch { toast('Open this HTML file in Chrome or Edge to print.'); }
+  finally { document.title = model.settings.shop + ' · Quote Maker'; }
+}
+
+window.addEventListener('beforeprint', () => {
+  const current = ui.snapshot ?? activeQuote();
+  updatePrintPage(documentHTML(current.draft, current.settings));
+});
+
+function shareText(current) {
+  const {draft,settings} = current;
+  const quote = calculate(draft);
+  const rows = [settings.shop, `Quotation ${quoteNumber(draft)} · ${dateText(draft.date)}`];
+  const preparedBy = preparerName(draft);
+  if (preparedBy) rows.push('Prepared by ' + preparedBy);
+  if (draft.customer.name.trim()) rows.push('Prepared for ' + draft.customer.name.trim());
+  rows.push('', ...quote.lines.map(line => `${line.name} × ${line.qty} — ${amount(line.total)}`));
+  if (quote.assembly) rows.push('Assembly ' + amount(quote.assembly));
+  if (quote.discount) rows.push('Discount −' + amount(quote.discount));
+  if (quote.gst) rows.push(`GST (${quote.gstRate}%) ${amount(quote.gst)}`);
+  rows.push('', 'Total ' + amount(quote.total));
+  if (draft.customer.note.trim()) rows.push(draft.customer.note.trim());
+  if (settings.terms) rows.push(settings.terms);
+  if (Number(settings.valid) > 0) rows.push(`Valid for ${settings.valid} ${Number(settings.valid) === 1 ? 'day' : 'days'}.`);
+  return rows.join('\n');
+}
+
+async function shareQuote(channel) {
+  if (!ui.snapshot && !ensureReady()) return;
+  const current = ui.snapshot ?? activeQuote();
+  const content = shareText(current);
+  if (channel === 'whatsapp') {
+    const digits = current.draft.customer.phone.replace(/\D/g, '');
+    const phone = digits.length === 10 ? '91' + digits : digits;
+    window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(content),'_blank','noopener,noreferrer');
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(content);
+    if (dialog.open) $('#dialog-title').textContent = 'Quotation copied';
+    else toast('Quotation copied');
+  } catch {
+    showDialog('copy','Copy quotation', `<label class="field">Select and copy this text<textarea readonly data-focus>${escapeHTML(content)}</textarea></label>`);
+    dialog.querySelector('textarea').select();
+  }
+}
+
+document.addEventListener('click', event => {
+  const option = event.target.closest('#part-results [role="option"]');
+  if (option) { addCatalogPart(option); return; }
+  if (!event.target.closest('#part-picker')) closePartSearch();
+  const button = event.target.closest('button[data-action]');
+  if (!button || button.disabled) return;
+  const {action,id,page,group,number,index} = button.dataset;
+  const draft = activeDraft();
+  switch (action) {
+    case 'page': goTo(page); break;
+    case 'new-build': chooseBuildEditor(); break;
+    case 'edit-build': chooseBuildEditor(id); break;
+    case 'build-edit-confirm': openBuildEditor(id); break;
+    case 'build-library': returnToBuildLibrary(); break;
+    case 'build-library-confirm': closeBuildEditor(editingBuild.id); break;
+    case 'build-catalog': openBuildPartPicker(); break;
+    case 'build-row-add':
+      renderBuildPart(['', '', 1]);
+      updateBuildTotals();
+      buildRows.lastElementChild.querySelector('input').focus();
+      break;
+    case 'build-row-remove':
+      button.closest('.build-part-row').remove();
+      $('#build-error').hidden = true;
+      updateBuildTotals();
+      break;
+    case 'build-part-pick': {
+      const item = catalog[Number(index)];
+      if (!item) break;
+      closeDialog();
+      renderBuildPart([item.name, item.rate, 1]);
+      updateBuildTotals();
+      buildRows.lastElementChild.scrollIntoView({block:'nearest'});
+      break;
+    }
+    case 'install': installApp(); break;
+    case 'mobile-parts': openMobileParts(); break;
+    case 'part-shortcut':
+      partQuery.value = button.getAttribute('aria-pressed') === 'true' ? '' : button.dataset.query;
+      searchParts();
+      break;
+    case 'review': showDialog('review', 'Review quotation', quoteSummary); break;
+    case 'browse': buildPicker(); break;
+    case 'filter':
+      ui.filter = group;
+      dialog.querySelectorAll('[data-action="filter"]').forEach(filter => filter.setAttribute('aria-pressed', filter.dataset.group === group));
+      updatePicker();
+      break;
+    case 'preset':
+      if (id === draft.presetId && (presetById.get(id)?.revision ?? 0) === (draft.presetRevision ?? 0)) { closeDialog(); break; }
+      if ((draft.edited || model.editQuote) && draft.lines.length) confirmAction('Replace quote items?', 'Using this build will replace all items and prices on this quote.', 'apply-preset', 'Use this build', id);
+      else applyPreset(id);
+      break;
+    case 'apply-preset': applyPreset(id); break;
+    case 'optional':
+      ui.options = !ui.options;
+      renderRows();
+      break;
+    case 'blank-item':
+      if (ui.modal === 'parts') openCustomItem();
+      else addLine(makeLine('',null));
+      break;
+    case 'parts-back':
+      if (phoneLayout.matches) openMobileParts(customItemSearch);
+      else {
+        closeDialog();
+        partQuery.value = customItemSearch;
+        partQuery.focus();
+      }
+      break;
+    case 'step-qty': {
+      const input = button.parentElement.querySelector('[data-field="qty"]');
+      input.value = String(Math.min(9999, Math.max(0, (readQty(input.value) ?? 0) + Number(button.dataset.step))));
+      input.dispatchEvent(new Event('input', {bubbles:true}));
+      break;
+    }
+    case 'remove': {
+      const position = draft.lines.findIndex(line => line.id === id);
+      if (position < 0) break;
+      undoRemoval = {line:draft.lines[position], position};
+      draft.lines.splice(position,1);
+      draft.edited = true;
+      persist();
+      renderRows();
+      renderTotals();
+      toast('Item removed', true);
+      break;
+    }
+    case 'undo':
+      if (undoRemoval) {
+        draft.lines.splice(undoRemoval.position,0,undoRemoval.line);
+        undoRemoval = null;
+        persist();
+        renderRows();
+        renderTotals();
+        toast('Item restored');
+      }
+      break;
+    case 'new': {
+      if (hasUnsavedDraft(draft) || (model.editQuote && hasUnsavedDraft(model.draft))) {
+        confirmAction('Start a new quote?', 'Starting a new quote will discard unsaved changes. Use Save quote or Save changes to keep them.', 'new-confirm', 'Start new quote');
+      } else newDraft();
+      break;
+    }
+    case 'new-confirm': newDraft(); break;
+    case 'preview': showPreview(); break;
+    case 'open-history': {
+      const entry = savedQuote(Number(number));
+      if (entry) showPreview(entry);
+      break;
+    }
+    case 'edit-history': {
+      if (model.editQuote && draft.number !== Number(id) && hasUnsavedDraft(draft)) {
+        confirmAction('Open another quote?', `The unsaved changes to ${quoteNumber(draft)} will be discarded.`, 'edit-history-confirm', 'Open quote', id);
+      } else editSavedQuote(Number(id));
+      break;
+    }
+    case 'edit-history-confirm': editSavedQuote(Number(id)); break;
+    case 'back-to-draft':
+      if (hasUnsavedDraft(draft)) confirmAction('Return to draft?', `The unsaved changes to ${quoteNumber(draft)} will be discarded.`, 'back-to-draft-confirm', 'Back to draft');
+      else backToDraft();
+      break;
+    case 'back-to-draft-confirm': backToDraft(); break;
+    case 'save':
+      if (saveQuote()) {
+        if (ui.modal === 'review') closeDialog();
+        toast(`${quoteNumber(draft)} saved`);
+      }
+      break;
+    case 'print': printQuote(); break;
+    case 'copy': shareQuote('copy'); break;
+    case 'whatsapp': shareQuote('whatsapp'); break;
+    case 'close': closeDialog(); break;
+  }
+});
+
+const installButton = $('#install-app');
+const standaloneMode = window.matchMedia('(display-mode: standalone)');
+const canServePwa = window.isSecureContext && ['http:', 'https:'].includes(location.protocol);
+let installPrompt;
+let appInstalled = false;
+
+function updateInstallButton() {
+  installButton.hidden = appInstalled || standaloneMode.matches || navigator.standalone === true;
+}
+
+window.addEventListener('beforeinstallprompt', event => {
+  if (!phoneLayout.matches) return;
+  event.preventDefault();
+  installPrompt = event;
+});
+window.addEventListener('appinstalled', () => {
+  appInstalled = true;
+  installPrompt = null;
+  updateInstallButton();
+});
+standaloneMode.addEventListener('change', updateInstallButton);
+
+async function installApp() {
+  if (installPrompt) {
+    const prompt = installPrompt;
+    installPrompt = null;
+    installButton.disabled = true;
+    try {
+      await prompt.prompt();
+      const {outcome} = await prompt.userChoice;
+      if (outcome === 'accepted') appInstalled = true;
+      return;
+    } catch {
+      // The browser may withdraw the prompt. The menu steps are still available.
+    } finally {
+      installButton.disabled = false;
+      updateInstallButton();
+    }
+  }
+
+  const appleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let instructions;
+  if (!canServePwa) {
+    instructions = '<p>Open the hosted HTTPS link on your phone to install Quote Maker.</p>';
+  } else if (appleMobile) {
+    instructions = '<ol class="install-steps"><li>Open this page in Safari and tap <strong>Share</strong>.</li><li>Choose <strong>Add to Home Screen</strong>.</li><li>Turn on <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.</li></ol>';
+  } else {
+    instructions = '<ol class="install-steps"><li>Open this page in Chrome and tap the <strong>⋮</strong> menu.</li><li>Choose <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Follow the browser’s prompt to finish.</li></ol>';
+  }
+  showDialog('install', 'Install Quote Maker', instructions);
+}
+
+document.addEventListener('input', event => {
+  const input = event.target;
+  if (input.form?.id === 'custom-item-form') {
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
+    if (!input.form.querySelector('[aria-invalid]')) $('#custom-item-error').hidden = true;
+    return;
+  }
+  if (input === partQuery) { searchParts(); return; }
+  if (input === buildSearch) {
+    buildList.scrollTop = 0;
+    renderBuildLibrary();
+    return;
+  }
+  if (input.id === 'picker-query') {
+    if (ui.modal === 'build-catalog') renderBuildPartPicker();
+    else updatePicker();
+    return;
+  }
+  const {field,customer,charge} = input.dataset;
+  const draft = activeDraft();
+  if (input.name === 'preparer') {
+    draft.preparer = input.value || null;
+  } else if (field) {
+    const row = input.closest('tr');
+    const line = draft.lines.find(item => item.id === row.dataset.id);
+    if (!line) return;
+    line[field] = input.value;
+    draft.edited = true;
+    const qty = readQty(line.qty);
+    const rate = readNumber(line.rate);
+    row.classList.toggle('row-off', qty === 0);
+    row.querySelector('[data-field="name"]').classList.toggle('invalid',qty !== 0 && (!line.name.trim() || line.name.trim() === 'Unnamed item'));
+    row.querySelector('[data-field="qty"]').classList.toggle('invalid',qty === null);
+    row.querySelector('[data-step="-1"]').disabled = qty === 0;
+    row.querySelector('[data-step="1"]').disabled = qty === 9999;
+    row.querySelector('[data-field="rate"]').classList.toggle('invalid',qty !== 0 && rate === null);
+    row.querySelector('[data-cell="amount"]').textContent = qty && rate !== null ? amount(qty * round(rate * 100)) : '—';
+    row.querySelector('[data-action="remove"]').setAttribute('aria-label','Remove ' + (line.name.trim() || 'item'));
+    if (field === 'qty') renderOptionalToggle();
+  } else if (customer) {
+    draft.customer[customer] = input.value;
+  } else if (charge) {
+    draft.charges[charge] = input.value;
+    $('#tax-rate').hidden = draft.charges.gstMode !== 'extra';
+    $('#charge-error').hidden = true;
+  } else return;
+  if (customer || input.name === 'preparer') renderCustomerSummary();
+  persist();
+  renderTotals();
+});
+
+document.addEventListener('keydown', event => {
+  if (event.isComposing) return;
+  if (event.key === 'Enter' && !event.shiftKey && event.target.form?.id === 'custom-item-form') {
+    const form = event.target.form;
+    const next = event.target === form.elements.itemName ? form.elements.rate :
+      event.target === form.elements.rate ? form.elements.quantity : null;
+    if (next) {
+      event.preventDefault();
+      next.focus();
+      next.select();
+    }
+    return;
+  }
+  if (event.target === partQuery && !partDropdown.hidden) {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      highlightPart(selectedPart + (event.key === 'ArrowDown' ? 1 : -1));
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      addCatalogPart(partResults.children[selectedPart]);
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      closePartSearch();
+    } else if (event.key === 'Tab') closePartSearch();
+    return;
+  }
+  if (event.key !== 'Enter' || event.shiftKey) return;
+  if (event.target.id === 'picker-query') {
+    event.preventDefault();
+    $('#picker-list .result-btn')?.click();
+  } else if (event.target.matches('[data-field]')) {
+    event.preventDefault();
+    const fields = $$('#lines [data-field]');
+    const next = fields[fields.indexOf(event.target) + 1];
+    if (next) { next.focus(); next.select(); }
+    else if (phoneLayout.matches) event.target.blur();
+    else partQuery.focus();
+  }
+});
+
+partQuery.addEventListener('focus', () => { if (partQuery.value.trim()) searchParts(); });
+$('#part-picker').addEventListener('focusout', event => {
+  if (ui.modal !== 'parts' && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closePartSearch();
+});
+phoneLayout.addEventListener('change', () => {
+  if (ui.modal === 'parts' || ui.modal === 'review') closeDialog();
+  else fitDialogToViewport();
+  quoteCustomer.open = !phoneLayout.matches;
+});
+const logoFile = $('#logo-file');
+const logoUpload = $('#logo-upload');
+const logoRemove = $('#logo-remove');
+logoUpload.addEventListener('click', () => logoFile.click());
+logoFile.addEventListener('change', async () => {
+  const file = logoFile.files[0];
+  logoFile.value = '';
+  if (!file) return;
+  showLogoError();
+  if (!['image/png','image/jpeg','image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) {
+    showLogoError('Choose a PNG, JPG or WebP image up to 10 MB.');
+    return;
+  }
+  logoUpload.disabled = true;
+  logoRemove.disabled = true;
+  try {
+    if (saveLogo(await resizeLogo(file))) toast('Shop logo saved');
+  } catch {
+    showLogoError('This image could not be opened. Choose another image.');
+  } finally {
+    logoUpload.disabled = false;
+    logoRemove.disabled = false;
+    if (ui.page === 'settings' && document.activeElement === document.body) logoUpload.focus();
+  }
+});
+logoRemove.addEventListener('click', () => {
+  showLogoError();
+  if (saveLogo('')) {
+    logoUpload.focus();
+    toast('Shop logo removed');
+  }
+});
+
+$('#settings-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const values = Object.fromEntries(new FormData(event.target));
+  for (const key of Object.keys(values)) values[key] = values[key].trim();
+  if (!values.shop) { toast('Enter the shop name.'); return; }
+  if (values.assembly && readNumber(values.assembly) === null) { toast('Enter a valid assembly charge.'); return; }
+  model.settings = {...model.settings,...values};
+  renderBranding();
+  document.title = model.settings.shop + ' · Quote Maker';
+  persist();
+  renderTotals();
+  toast('Shop settings saved');
+});
+
+$$('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
+for (const group of buildGroups) buildForm.elements.group.add(new Option(group));
+for (const [id, name] of Object.entries(preparers)) $('#preparer').add(new Option(name, id));
+renderBranding();
+document.title = model.settings.shop + ' · Quote Maker';
+persist();
+quoteCustomer.open = !phoneLayout.matches;
+goTo('quote');
+updateInstallButton();
+if (canServePwa && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(error => {
+    console.warn('Offline setup for Quote Maker failed:', error);
+  });
+}
+</script>
+</body>
+</html>

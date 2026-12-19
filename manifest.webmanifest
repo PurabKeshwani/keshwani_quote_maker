@@ -1,0 +1,25 @@
+{
+  "id": "./Keshwani-Quote-Maker.html",
+  "name": "Keshwani Computers Quote Maker",
+  "short_name": "Quote Maker",
+  "description": "Build, save and print PC quotations from the sales counter.",
+  "start_url": "./Keshwani-Quote-Maker.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdfdfa",
+  "theme_color": "#f3f2ef",
+  "icons": [
+    {
+      "src": "./icons/quote-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/quote-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
