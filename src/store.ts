@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 import { get, set, del } from "idb-keyval";
-import { fresh, defaults, type Desk, type Quote } from "./model";
+import { fresh, defaults, type Desk, type Quote, type Build } from "./model";
 
 export const db = createClient(
   import.meta.env.VITE_SUPABASE_URL ||
@@ -141,7 +141,7 @@ export class Workspace {
     }
     return true;
   }
-  async open() {
+  async open(starter?: Build) {
     this.failure = "";
     try {
       const local = await get<Cache>(this.key);
@@ -149,7 +149,7 @@ export class Workspace {
       if (!this.owner) {
         const old = local ? undefined : legacy();
         this.cache = local ?? {
-          desk: old ?? fresh(),
+          desk: old ?? fresh(starter),
           revision: 0,
           dirty: !!old,
           pending: [],
@@ -176,7 +176,7 @@ export class Workspace {
       } else {
         const offline = await get<Cache>(guest);
         if (this.disposed) return;
-        const desk = offline?.dirty ? offline.desk : fresh();
+        const desk = offline?.dirty ? offline.desk : fresh(starter);
         this.cache = {
           desk,
           revision: 0,

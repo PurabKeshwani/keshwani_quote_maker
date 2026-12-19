@@ -1,3 +1,5 @@
+import { buildGroups, useShop } from "./Catalog";
+import { BuildMark } from "./BuildMark";
 import { memo, useLayoutEffect, useMemo, useRef, useState } from "react";
 import {
   Star,
@@ -19,69 +21,8 @@ import {
   dateLabel,
   calculate,
   active,
-  groups,
 } from "./model";
 
-function Tower({ build: b }: { build: Build }) {
-  const gaming = /graphics|rtx|gaming|gtx|radeon/i.test(
-    b.name + b.items.map((i) => i[0]).join(" "),
-  );
-  const monitor = b.items.some(
-    ([n, , q]) => q && /\bled\b|monitor|\blcd\b/i.test(n),
-  );
-  const light = b.group === "Ryzen" || b.group === "Refurbished";
-  const trim = light ? "#c7d3d6" : "#35424b";
-  const front = light ? "#eef3f3" : "#202b35";
-  const glow = light ? "#147869" : "#5be2c2";
-  return (
-    <svg aria-hidden="true" className="tower" viewBox="0 0 44 46">
-      <g transform={monitor ? "translate(6 0)" : "translate(0 0)"}>
-        <path fill="#91a4a9" d="M6 8 19 3l19 4-13 5Z" />
-        <path fill={trim} d="M6 8l19 4v31L6 37Z" />
-        <path
-          fill={front}
-          stroke="#596b74"
-          strokeWidth=".65"
-          d="M25 12l13-5v31l-13 5Z"
-        />
-        <path fill={light ? "#a3b3bc" : "#14202b"} d="M8 11l15 3v25L8 35Z" />
-        <path
-          fill={light ? "#82969f" : "#384853"}
-          d="M10 13l11 2v11l-11-3Zm0 13 11 3v2l-11-3Zm0 4 11 3v2l-11-3Z"
-        />
-        <path stroke={glow} strokeWidth="1.3" d="M28 14l4-1.5" />
-        <circle cx="35" cy="11.5" r=".9" fill={glow} />
-        {gaming ? (
-          [20, 31].map((c) => (
-            <ellipse
-              key={c}
-              cx="31.6"
-              cy={c}
-              rx="4.3"
-              ry="5.1"
-              stroke={glow}
-              strokeWidth="1.4"
-              fill="#374953"
-            />
-          ))
-        ) : (
-          <>
-            <path d="m28 17 7-2.5m-7 5 7-2.5" stroke="#788990" />
-            <path d="M31 25v10" stroke={glow} strokeWidth="1.4" />
-          </>
-        )}
-      </g>
-      {monitor && (
-        <>
-          <path d="M11 36v5H5v2h16v-2h-6v-5z" fill="#52606c" />
-          <rect x="1" y="18" width="25" height="19" rx="1.6" fill="#1c2930" />
-          <path fill="#8dcfc6" d="M3 20h21v14H3z" />
-          <path fill="#258d84" d="M3 32l21-11v13H3z" />
-        </>
-      )}
-    </svg>
-  );
-}
 export function Library({
   desk,
   builds,
@@ -140,6 +81,9 @@ const Shelf = memo(function Shelf({
   presetId: string | null;
   number: number;
 }) {
+  const groups = Array.from(
+    new Set([...buildGroups(useShop()), ...builds.map((b) => b.group)]),
+  );
   const [search, setSearch] = useState("");
   const [group, setGroup] = useState("");
   const [stars, setStars] = useState(false);
@@ -343,7 +287,7 @@ const Shelf = memo(function Shelf({
                   }
                 }}
               >
-                {b ? <Tower build={b} /> : <FileText />}
+                {b ? <BuildMark build={b} /> : <FileText />}
                 <span>
                   <strong>
                     {b

@@ -1,53 +1,11 @@
+import { useShop } from "./Catalog";
+import { useMemo } from "react";
+import { Hardware } from "./Hardware";
+import { identify, partKey } from "../supabase/functions/_shared/shop";
 import { useState, useLayoutEffect, type KeyboardEvent } from "react";
-import {
-  Cpu,
-  MemoryStick,
-  HardDrive,
-  Microchip,
-  Monitor,
-  Keyboard,
-  Wifi,
-  PcCase,
-  CircuitBoard,
-  Fan,
-  PlugZap,
-  Package,
-  Printer,
-  Volume2,
-  ShieldCheck,
-  X,
-  Plus,
-  Search,
-  Undo2,
-  Redo2,
-  Layers,
-} from "lucide-react";
+import { X, Plus, Search, Undo2, Redo2, Layers } from "lucide-react";
 import { type Line, line, lineError, money, pasteRows, pretty } from "./model";
 
-const parts: [RegExp, string, typeof Cpu][] = [
-  [
-    /^(mb|m b|mother|mobo)|\b(h[1-7]\d\d|b[45678]\d\d|z[56789]\d\d)\b/i,
-    "Motherboard",
-    CircuitBoard,
-  ],
-  [
-    /^(procc?|cpu|intel|amd|core|i[3579]|ryzen)|\b(ryzen|i[3579]|pentium|celeron)\b/i,
-    "Processor",
-    Cpu,
-  ],
-  [/ssd|hdd|nvme|hard disk|sata/i, "Storage", HardDrive],
-  [/keyboard|key mouse|key board|\bmouse\b|kbm/i, "Keyboard & mouse", Keyboard],
-  [/graphic|geforce|rtx|gtx|radeon|gpu/i, "Graphics", Microchip],
-  [/ram|ddr|\b\d+\s?gb\s?d[345]/i, "Memory", MemoryStick],
-  [/cabinet|case|cabnit/i, "Cabinet", PcCase],
-  [/wifi|wi-fi|wi fi/i, "Wi-Fi", Wifi],
-  [/monitor|\bled\b|\blcd\b/i, "Monitor", Monitor],
-  [/cooler|fan|aio/i, "Cooling", Fan],
-  [/smps|power supply|ups|psu/i, "Power", PlugZap],
-  [/printer|laserjet/i, "Printer", Printer],
-  [/speaker/i, "Audio", Volume2],
-  [/antivirus|secure/i, "Security", ShieldCheck],
-];
 export function focusCell(row: number, col: number) {
   const el = document.getElementById(
     "cell-" + row + "-" + col,
@@ -70,6 +28,11 @@ export function Sheet({
   redo?: () => void;
   saveBuild: () => void;
 }) {
+  const shop = useShop();
+  const lookup = useMemo(
+    () => new Map(shop.inventory.map((p) => [partKey(p.name, p.rate), p])),
+    [shop],
+  );
   const [focus, setFocus] = useState("");
   useLayoutEffect(() => {
     if (focus)
@@ -146,16 +109,31 @@ export function Sheet({
           </thead>
           <tbody>
             {lines.map((l, i) => {
-              const [, kind, Icon] = parts.find(([re]) =>
-                re.test(l.name.trim()),
-              ) ?? [null, "Other", Package];
+              const part =
+                lookup.get(
+                  partKey(l.name, l.rate === "" ? null : Number(l.rate)),
+                ) ?? identify(l.name);
+              const category = shop.categories.find(
+                (c) => c.id === part.category,
+              );
+              const kind =
+                [
+                  "extra",
+                  "network",
+                  "cameras",
+                  "connectors",
+                  "recorders",
+                  "surveillance",
+                ].includes(part.category) && part.icon !== "Box"
+                  ? part.icon
+                  : (category?.name ?? part.icon);
               const err = lineError(l);
               return (
                 <tr key={l.id} className={l.qty === "0" ? "optional" : ""}>
                   <td>{i + 1}</td>
                   <td>
                     <div className="kind">
-                      <Icon />
+                      <Hardware icon={part.icon} />
                       {kind}
                     </div>
                   </td>

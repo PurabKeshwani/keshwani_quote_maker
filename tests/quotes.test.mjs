@@ -1,9 +1,9 @@
+import { presets, seed } from "../scripts/seed.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   calculate,
   fresh,
-  presets,
   buildTotal,
   withBuild,
   saveQuote,
@@ -14,7 +14,7 @@ import {
   quoteText,
 } from "../src/model.ts";
 test("presets reconcile with original totals except incomplete rows", () => {
-  const { draft } = fresh();
+  const { draft } = fresh(presets.find((b) => b.id === "F18"));
   assert.equal(presets.length, 78);
   assert.equal(calculate(draft).total, 3625000);
   for (const b of presets) {
@@ -31,7 +31,7 @@ test("presets reconcile with original totals except incomplete rows", () => {
   }
 });
 test("tax after discount, optional items and paise rounding", () => {
-  const { draft: d, settings } = fresh();
+  const { draft: d, settings } = fresh(presets.find((b) => b.id === "F18"));
   d.lines = [line("RAM", "10.15", 2), line("UPS", "", 0)];
   Object.assign(d.charges, {
     assembly: "5",
@@ -60,7 +60,7 @@ test("pasting the 3 editable columns from Sheets preserves remaining rows", () =
   assert.equal(rows[0].qty, "2");
 });
 test("save and revise only the requested number", () => {
-  const a = saveQuote(fresh());
+  const a = saveQuote(fresh(presets.find((b) => b.id === "F18")));
   const b = saveQuote({ ...a, draft: blank(a.seq, a.settings) });
   const c = saveQuote({ ...b, editQuote: a.history[0] });
   assert.equal(c.history.length, 2);

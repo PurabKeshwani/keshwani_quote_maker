@@ -1,12 +1,6 @@
-import data from "./data.json" with { type: "json" };
-export type Build = {
-  id: string;
-  name: string;
-  group: string;
-  alias?: string;
-  items: [string, number | null, number][];
-  checks: string[];
-};
+import type { Template, Shop } from "../supabase/functions/_shared/shop.ts";
+import { partKey, identify } from "../supabase/functions/_shared/shop.ts";
+export type Build = Template;
 export type Line = { id: string; name: string; rate: string; qty: string };
 export type Charges = {
   assembly: string;
@@ -47,27 +41,17 @@ export const preparers: Record<string, string> = {
   rishabh: "Rishabh Keshwani",
   amit: "Amit Keshwani",
 };
-const base = data.original.settings;
 export const defaults: Settings = {
-  shop: base.shop,
-  phone: base.phone,
-  address: base.addr,
-  terms: base.footer,
-  valid: base.valid,
-  assembly: String(base.assembly),
-  gstMode: base.gstMode,
-  gstRate: String(base.gstPct),
+  shop: "Keshwani Computers",
+  phone: "",
+  address: "",
+  terms:
+    "Prices are subject to change and stock availability. Warranty as per manufacturer terms.",
+  valid: 3,
+  assembly: "0",
+  gstMode: "none",
+  gstRate: "18",
 };
-export const groups = ["Intel", "Ryzen", "Refurbished", "Other"];
-export const presets = data.presets.map((p) => ({
-  ...p,
-  items: p.items.map(([name, rate, qty]): Build["items"][number] => [
-    String(name),
-    rate === null ? null : Number(rate),
-    Number(qty),
-  ]),
-  checks: p.checks.map((c) => c.join(" · ")),
-})) as Build[];
 export const featured = [
   "F18",
   "K19",
@@ -126,17 +110,16 @@ export function blank(number: number, s: Settings): Draft {
     checks: [],
   };
 }
-export function fresh(): Desk {
+export function fresh(starter?: Build): Desk {
   return {
     seq: 1,
     settings: defaults,
     builds: {},
     history: [],
     favorites: [],
-    draft: withBuild(
-      blank(1, defaults),
-      presets.find((x) => x.id === "F18")!,
-    ),
+    draft: starter
+      ? withBuild(blank(1, defaults), starter)
+      : blank(1, defaults),
   };
 }
 export const active = (s: Desk): Quote =>
@@ -231,28 +214,35 @@ export function matches(text: string, query: string) {
     .split(" ")
     .every((t) => s.includes(t));
 }
-export function catalogue(builds: Build[]) {
-  const result = new Map<
-    string,
-    { name: string; rate: number; search: string }
-  >();
-  function add(name: string, rate: number | null, group: string) {
-    if (rate == null || name === "Unnamed item") return;
-    const key = normalize(name) + "|" + rate;
-    const prev = result.get(key);
-    if (prev) prev.search += " " + group;
-    else result.set(key, { name, rate, search: name + " " + group });
-  }
+export function catalogue(builds: Build[], shop: Shop) {
+  const categories = new Map(shop.categories.map((c) => [c.id, c.name]));
+  const result = new Map(
+    shop.inventory.map((p) => [
+      partKey(p.name, p.rate),
+      {
+        name: p.name,
+        rate: p.rate,
+        icon: p.icon,
+        search: p.name + " " + (categories.get(p.category) ?? ""),
+      },
+    ]),
+  );
   for (const b of builds)
-    for (const [name, rate] of b.items) add(name, rate, b.name);
-  for (const [name, rate] of data.extras) add(String(name), Number(rate), "");
-  for (const i of data.original.items)
-    add(
-      i.name,
-      i.price,
-      data.original.cats.find((c) => c.id === i.cat)?.name ?? "",
-    );
-  return [...result.values()];
+    for (const [name, rate] of b.items) {
+      const k = partKey(name, rate);
+      const saved = result.get(k);
+      if (saved) saved.search += " " + b.name;
+      else if (name !== "Unnamed item" && !shop.builds.includes(b))
+        result.set(k, {
+          name,
+          rate,
+          icon: identify(name).icon,
+          search: name + " " + b.name,
+        });
+    }
+  return [...result.values()].sort(
+    (a, b) => Number(a.rate === null) - Number(b.rate === null),
+  );
 }
 export function pasteRows(
   lines: Line[],

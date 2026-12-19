@@ -1,3 +1,7 @@
+import { Catalog, useShop } from "./Catalog";
+import { lazy, Suspense } from "react";
+const Management = lazy(() => import("./Management"));
+const manager = location.pathname.replace(/\/+$/, "") === "/manage";
 import { createRoot } from "react-dom/client";
 import {
   useState,
@@ -53,7 +57,6 @@ import {
   blank,
   saveQuote,
   withBuild,
-  presets,
   featured,
   money,
   calculate,
@@ -102,12 +105,16 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
     last = useRef("");
   const versions = useRef(store.cache!.revision);
   const previous = useRef(d);
+  const { builds: presets } = useShop();
   const builds = useMemo(() => {
     const all = new Map(presets.map((b) => [b.id, b]));
     Object.values(desk.builds).forEach((b) => all.set(b.id, b));
-    const order = [...Object.keys(desk.builds).reverse(), ...featured];
+    const order = [
+      ...Object.keys(desk.builds).reverse(),
+      ...featured.filter((id) => all.has(id)),
+    ];
     return [...new Set([...order, ...all.keys()])].map((id) => all.get(id)!);
-  }, [desk.builds]);
+  }, [desk.builds, presets]);
   const current = builds.find((b) => b.id === d.presetId);
   const saved = useMemo(
     () => desk.history.find((x) => x.draft.number === d.number),
@@ -272,6 +279,10 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
       id,
       name,
       group,
+      art: current?.art,
+      icon: current?.icon,
+      badge: current?.badge,
+      tone: current?.tone,
       checks: [],
       items: d.lines.map((l) => [
         l.name.trim(),
@@ -286,7 +297,7 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
     close();
     flash("Build saved");
   }
-  function addPart(name: string, rate: number) {
+  function addPart(name: string, rate: number | null) {
     const lines = [...d.lines, line(name, rate)];
     edit({ lines });
     close();
@@ -382,6 +393,9 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
           </div>
           <i />
           <span className="appTitle">Quote Maker</span>
+          <a className="manage-link" href="/manage">
+            Manage
+          </a>
           <span className="spacer" />
           <button
             className={
@@ -699,10 +713,12 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
   );
 }
 function DeskView({ user }: { user: User | null }) {
+  const { builds } = useShop();
+  const starter = builds.find((b) => b.id === "F18") ?? builds[0];
   const [, refresh] = useReducer((n) => n + 1, 0);
   const [store] = useState(() => new Workspace(user?.id ?? "", refresh));
   useEffect(() => {
-    void store.open();
+    void store.open(starter);
     const sync = () => void store.flush();
     const hide = () => {
       if (document.hidden && store.cache?.dirty) sync();
@@ -723,7 +739,7 @@ function DeskView({ user }: { user: User | null }) {
         {store.failure || "Opening quotes…"}
         {store.failure && (
           <>
-            <button onClick={() => store.open()}>Retry</button>
+            <button onClick={() => store.open(starter)}>Retry</button>
             <button onClick={() => db.auth.signOut({ scope: "local" })}>
               Sign out
             </button>
@@ -759,8 +775,16 @@ function App() {
         <h1>Keshwani Computers</h1>Use Quote Maker on desktop only.
       </div>
     );
+  if (manager)
+    return (
+      <Suspense fallback={<div className="center">Opening manager…</div>}>
+        <Management key={user?.id ?? "guest"} owner={user?.id ?? ""} />
+      </Suspense>
+    );
   return user === undefined ? null : (
-    <DeskView key={user?.id ?? "guest"} user={user} />
+    <Catalog>
+      <DeskView key={user?.id ?? "guest"} user={user} />
+    </Catalog>
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);

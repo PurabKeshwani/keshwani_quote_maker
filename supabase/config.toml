@@ -1,0 +1,4 @@
+project_id = "keshwani"
+
+[functions.kc-manager]
+verify_jwt = false

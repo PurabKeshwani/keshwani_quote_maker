@@ -210,6 +210,23 @@ header {
   color: var(--muted);
   font-size: 16px;
 }
+.manage-link {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.manage-link:hover {
+  background: var(--mint);
+}
+.pick .build-art {
+  flex: none;
+  width: 39px;
+}
+.kind {
+  overflow-wrap: anywhere;
+}
 header i {
   margin-inline: 12px;
 }
@@ -362,10 +379,6 @@ aside {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.2;
-}
-.pick .tower {
-  width: 39px;
-  flex: none;
 }
 .choice.chosen,
 .choice.chosen .pick:hover {
@@ -960,7 +973,7 @@ form p {
   .pick strong {
     font-size: 15px;
   }
-  .pick .tower {
+  .pick .build-art {
     width: 32px;
   }
   .charges {

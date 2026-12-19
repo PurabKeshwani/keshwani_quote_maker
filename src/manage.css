@@ -1,0 +1,684 @@
+.manager-gate,
+.manager {
+  min-width: 980px;
+  min-height: 600px;
+  height: 100dvh;
+}
+.manage-head,
+.manage-head a,
+.manage-head nav,
+.rail-title,
+.bench-heading,
+.bench-actions,
+.item-actions,
+.design-tools,
+.pin-feedback,
+.chip,
+.chip div {
+  display: flex;
+  align-items: center;
+}
+.manage-head {
+  height: 68px;
+  padding: 0 24px;
+  gap: 18px;
+  position: relative;
+  z-index: 1;
+}
+.manage-head a,
+.manage-link {
+  gap: 7px;
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 500;
+}
+.manage-head a:hover,
+.manage-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.manager-gate {
+  display: grid;
+  grid-template-rows: 68px 1fr 68px;
+  position: relative;
+  overflow: hidden;
+  background: #f4f8f7;
+}
+.manager-gate .manage-head {
+  justify-content: space-between;
+}
+.circuit {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  inset: 0;
+  fill: none;
+  stroke: #d8e7e1;
+  stroke-width: 1.5;
+}
+.circuit circle {
+  fill: #f4f8f7;
+  stroke-width: 2;
+}
+.circuit .current {
+  stroke: #97c9b5;
+}
+.circuit .current circle {
+  fill: #13916b;
+  stroke: #c8ecdf;
+  stroke-width: 3;
+}
+.circuit .pulse {
+  stroke: #5cac92;
+  stroke-dasharray: 6 94;
+  stroke-width: 2;
+  stroke-linecap: round;
+  animation: signal 5s linear infinite;
+}
+.current .pulse {
+  stroke: #057555;
+  animation-duration: 1.35s;
+}
+.busy .pulse {
+  animation-duration: 0.65s;
+  stroke: #038864;
+}
+.success .circuit {
+  transform: scale(1.3);
+  opacity: 0;
+  transition:
+    transform 0.4s,
+    opacity 0.4s;
+}
+@keyframes signal {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 100;
+  }
+}
+.pin-form {
+  place-self: center;
+  justify-items: center;
+  gap: 10px;
+  position: relative;
+  text-align: center;
+  animation: rise 0.4s ease-out;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.chip {
+  width: 80px;
+  height: 80px;
+  justify-content: center;
+  border: 2px solid #aadbc9;
+  border-radius: 22px;
+  outline: 1px solid #d3e9df;
+  outline-offset: 7px;
+  margin-bottom: 22px;
+  background: #d8efe6;
+}
+.chip div {
+  background: var(--accent);
+  color: white;
+  border-radius: 15px;
+  height: 60px;
+  width: 60px;
+  justify-content: center;
+}
+.chip svg.lucide {
+  width: 28px;
+  height: 28px;
+}
+.busy .chip {
+  animation: spin 1.4s infinite;
+}
+.busy .chip div {
+  animation: spin 1.4s reverse infinite;
+}
+.pin-form h1 {
+  font-size: 32px;
+  letter-spacing: -1px;
+}
+.pin-form label {
+  font-size: 17px;
+  font-weight: 400;
+}
+.pin-box {
+  position: relative;
+  width: 448px;
+  height: 126px;
+  margin: 25px 0 16px;
+}
+.pin-box > div {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  inset: 0;
+}
+.pin-box span {
+  width: 100px;
+  border: 1.5px solid var(--edge);
+  border-radius: 16px;
+  background: white;
+  position: relative;
+  transition:
+    transform 0.18s,
+    background 0.18s;
+}
+.pin-box span:after {
+  content: "";
+  position: absolute;
+  bottom: 35px;
+  left: 34px;
+  right: 34px;
+  height: 4px;
+  background: #cddad4;
+  border-radius: 5px;
+}
+.pin-box:focus-within .next {
+  border: 2px solid var(--accent);
+  outline: 4px solid #dcefe8;
+  transform: translateY(-4px);
+}
+.pin-box:focus-within .next:after {
+  background: var(--accent);
+  animation: blink 0.9s alternate infinite;
+}
+.pin-box .filled {
+  background: #def3e9;
+  border-color: #8bcab0;
+  animation: press 0.24s;
+}
+.filled:after {
+  display: none;
+}
+.pin-box #pin {
+  font-size: 66px;
+  letter-spacing: 76.4px;
+  font-weight: 600;
+  padding: 0 0 0 30px;
+  position: absolute;
+  inset: 0;
+  width: 530px;
+  height: 126px;
+  background: none;
+  outline: none;
+  border: 0;
+  caret-color: transparent;
+  color: #094e3c;
+  font-variant-numeric: tabular-nums;
+}
+.pin-feedback {
+  height: 46px;
+  gap: 10px;
+  font-weight: 500;
+  color: var(--accent);
+}
+.pin-feedback button:disabled {
+  background: transparent;
+  color: var(--muted);
+  opacity: 1;
+}
+.pin-feedback svg {
+  animation: spin 1s linear infinite;
+}
+.pin-feedback button svg {
+  animation: none;
+}
+.error .pin-feedback,
+.issue,
+.importer [role="alert"],
+.build-edit [role="alert"] {
+  color: #9d3126;
+}
+.error .pin-box {
+  animation: shake 0.28s;
+}
+.error .pin-box .filled {
+  background: #fcece9;
+  border-color: #dd877d;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes blink {
+  to {
+    opacity: 0.15;
+  }
+}
+@keyframes press {
+  50% {
+    transform: scale(0.94);
+  }
+}
+@keyframes shake {
+  25%,
+  75% {
+    transform: translateX(7px);
+  }
+  50% {
+    transform: translateX(-7px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .manager-gate * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.manager {
+  display: grid;
+  grid-template-columns: clamp(305px, 25vw, 400px) minmax(0, 1fr);
+  grid-template-rows: 68px minmax(0, 1fr);
+  padding: 0 12px 12px 0;
+}
+.manager .manage-head {
+  grid-column: 1/-1;
+  gap: 14px;
+  padding-right: 10px;
+}
+.manage-head nav {
+  height: 100%;
+  gap: 12px;
+  margin-left: 36px;
+}
+.manage-head nav button {
+  height: 100%;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  font-size: 16px;
+  color: var(--muted);
+}
+.manage-head nav button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.manager-rail {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 14px 0 18px;
+  gap: 12px;
+  min-width: 0;
+}
+.rail-title {
+  justify-content: space-between;
+  margin: 8px 0 5px;
+}
+.rail-title h1 {
+  font-size: 23px;
+}
+.rail-title small {
+  color: var(--muted);
+  letter-spacing: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+.rail-title button {
+  height: 34px;
+  padding: 0 13px;
+}
+.manager-rail .lookup {
+  margin: 0;
+}
+.manager-rail select {
+  height: 36px;
+  flex: none;
+}
+.manage-list {
+  overflow: auto;
+  min-height: 0;
+  padding: 2px 6px 10px 2px;
+  margin: 0 -7px 0 -3px;
+  scroll-padding: 5px;
+}
+.manage-list button {
+  width: 100%;
+  height: auto;
+  min-height: 64px;
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+  text-align: left;
+  white-space: normal;
+  margin-bottom: 3px;
+}
+.manage-list button[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--accent);
+}
+.manage-list button > span {
+  flex: 1;
+  overflow-wrap: anywhere;
+  font-size: 15.5px;
+}
+.manage-list button > svg.lucide {
+  width: 23px;
+  height: 23px;
+  color: var(--accent);
+  margin-inline: 4px;
+}
+.manage-list button b {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.manage-list small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  margin-top: 3px;
+}
+.manager-rail:has(.lookup input:focus) .hot {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.build-art {
+  flex: none;
+}
+.workbench {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  --pad: clamp(18px, 2.1vw, 36px);
+}
+.bench-heading,
+.bench-actions {
+  gap: 10px;
+  padding: 22px var(--pad);
+}
+.bench-heading {
+  border-bottom: 1px solid var(--line);
+}
+.bench-heading h2 {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.bench-heading small,
+.private-tag,
+.manager details,
+.entry-form p {
+  color: var(--muted);
+}
+.private-tag,
+.manager details {
+  margin: 0 0 16px;
+}
+.manager summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.manager details p,
+.manager details pre {
+  margin-top: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bench-scroll {
+  flex: 1;
+  min-height: 0;
+  padding: 24px var(--pad);
+  overflow: auto;
+}
+.bench-actions {
+  border-top: 1px solid var(--line);
+}
+.manager .delete {
+  color: #a42c21;
+}
+.manager .delete:hover {
+  background: #fff2ee;
+}
+.manager .ai {
+  color: var(--accent);
+  background: var(--pale);
+  border-color: #b4d8ca;
+}
+.manager button:disabled {
+  opacity: 0.64;
+}
+.issue {
+  padding: 12px var(--pad);
+  background: #fff1ed;
+}
+.manage-total {
+  font-size: 17px;
+  margin-right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.manage-total b {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -0.6px;
+}
+.manager label {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--muted);
+  min-width: 0;
+}
+.manager label input,
+.manager label textarea,
+.manager label select {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text);
+}
+.entry-form {
+  display: grid;
+  gap: 22px;
+  max-width: 820px;
+}
+.entry-form .fields {
+  gap: 22px;
+}
+.manager .choose-icon {
+  justify-content: flex-start;
+  color: var(--text);
+  height: 40px;
+}
+.choose-icon svg:last-child {
+  margin-left: auto;
+}
+.build-edit {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+.build-meta {
+  display: grid;
+  grid-template-columns: auto minmax(160px, 1fr) minmax(125px, 0.48fr) auto auto;
+  align-items: end;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.build-meta .art-button {
+  height: 54px;
+  align-self: end;
+  padding: 0 3px;
+}
+.build-meta .art-button .build-art {
+  height: 51px;
+  width: 51px;
+}
+.build-meta button:not(.art-button) {
+  height: 40px;
+}
+.design-tools {
+  padding: 18px;
+  background: var(--pale);
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+}
+.design-tools .build-art {
+  width: clamp(125px, 12vw, 190px);
+  height: auto;
+}
+.art-sample {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+}
+.art-sample button {
+  font-size: 14px;
+  color: var(--accent);
+}
+.art-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 18px;
+  flex: 1;
+}
+.art-controls label:last-child {
+  grid-column: span 2;
+}
+.glyphs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  padding: 6px;
+  overflow: auto;
+  max-height: 59vh;
+}
+.glyphs button {
+  height: 78px;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 14px;
+}
+.glyphs button[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--accent);
+}
+.glyphs button svg {
+  width: 26px;
+  height: 26px;
+}
+.build-line {
+  display: grid;
+  grid-template-columns: 38px minmax(150px, 1fr) 8% 14% 15% 92px;
+  align-items: center;
+  min-height: 49px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+.build-line input {
+  border: none;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  height: 100%;
+  font-size: 16px;
+  text-align: right;
+  padding: 0 10px;
+  appearance: textfield;
+}
+.build-line input:focus {
+  outline-offset: -2px;
+}
+.build-line input::-webkit-inner-spin-button,
+.build-line input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+.build-line :nth-child(2) {
+  text-align: left;
+}
+.build-line > span {
+  padding: 0 10px;
+  font-weight: 500;
+}
+.build-line > div {
+  display: flex;
+  justify-content: flex-end;
+}
+.build-line > div button.icon {
+  width: 28px;
+}
+.build-line > div svg {
+  width: 16px;
+}
+.build-line:hover,
+.build-line:hover input {
+  background: var(--pale);
+}
+.column-names {
+  font-size: 14px;
+  min-height: 40px;
+  color: var(--muted);
+}
+.item-actions {
+  gap: 8px;
+  margin: 12px 0;
+}
+.item-actions button:first-child {
+  color: var(--accent);
+}
+.manager .include {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.manager .include input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+.importer textarea {
+  margin-bottom: 10px;
+  tab-size: 8;
+  min-height: 240px;
+}
+.importer small {
+  font-size: 14px;
+  color: var(--muted);
+}
+@media (max-width: 1150px) {
+  .manage-head nav {
+    margin-left: 0;
+    gap: 0;
+  }
+  .manage-head nav button {
+    padding: 0 8px;
+  }
+  .manager .manage-head {
+    gap: 10px;
+  }
+  .build-meta {
+    gap: 8px;
+  }
+  .build-meta button {
+    padding: 0 7px;
+  }
+  .build-line {
+    grid-template-columns: 32px minmax(148px, 1fr) 60px 88px 98px 84px;
+  }
+  .manage-list button {
+    gap: 7px;
+  }
+  .manage-list .build-art {
+    width: 35px;
+  }
+}

@@ -1,10 +1,11 @@
+import { buildGroups, useShop } from "./Catalog";
+import { Hardware } from "./Hardware";
 import { useState, useRef, useLayoutEffect, type ReactNode } from "react";
 import { X, Search, Cloud, Download, Upload } from "lucide-react";
 import {
   type Build,
   type Settings,
   type Desk,
-  groups,
   catalogue,
   money,
   validPrice,
@@ -56,9 +57,10 @@ export function Parts({
   add,
 }: {
   builds: Build[];
-  add: (name: string, rate: number) => void;
+  add: (name: string, rate: number | null) => void;
 }) {
-  const [parts] = useState(() => catalogue(builds));
+  const shop = useShop();
+  const [parts] = useState(() => catalogue(builds, shop));
   const [query, setQuery] = useState("");
   const [index, setIndex] = useState(0);
   const results = parts.filter((p) =>
@@ -112,7 +114,11 @@ export function Parts({
             aria-pressed={i === index}
             onClick={() => add(p.name, p.rate)}
           >
-            {p.name} <b>{money(Math.round(p.rate * 100))}</b>
+            <Hardware icon={p.icon} />
+            <span className="spacer">{p.name}</span>{" "}
+            <b>
+              {p.rate == null ? "Enter rate" : money(Math.round(p.rate * 100))}
+            </b>
           </button>
         ))}
       </div>
@@ -129,7 +135,11 @@ export function BuildForm({
   save: (name: string, group: string, replace: boolean) => void;
 }) {
   const [name, setName] = useState(title);
-  const [group, setGroup] = useState(initial?.group ?? "Other");
+  const groups = buildGroups(useShop());
+  if (initial && !groups.includes(initial.group)) groups.push(initial.group);
+  const [group, setGroup] = useState(
+    initial?.group ?? (groups.includes("Other") ? "Other" : groups[0]),
+  );
   return (
     <form
       onSubmit={(e) => {
@@ -138,7 +148,7 @@ export function BuildForm({
       }}
     >
       <label>
-        Build name
+        Personal build name
         <input
           data-first
           required
@@ -163,7 +173,7 @@ export function BuildForm({
             disabled={!name.trim()}
             onClick={() => save(name.trim(), group, true)}
           >
-            Update original
+            Update my copy
           </button>
         )}
         <button disabled={!name.trim()} className="primary">

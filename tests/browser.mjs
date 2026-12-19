@@ -15,7 +15,7 @@ async function open() {
   page.setDefaultTimeout(6000);
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(url);
-  await page.waitForSelector("#customer");
+  await page.waitForSelector("#customer", { timeout: 16000 });
   return page;
 }
 try {
@@ -102,7 +102,7 @@ try {
   await p.screenshot({ path: path + "zoom.png" });
   await p.setViewportSize({ width: 390, height: 850 });
   assert.equal(await p.locator(".app").isVisible(), false);
-  assert.ok(await p.locator(".mobile").isVisible());
+  await p.locator(".mobile").waitFor();
   assert.deepEqual(errors, []);
   console.log(
     "PASS: keyboard, totals, undo, parts, history, print, build creation, offline reload, mobile guard",

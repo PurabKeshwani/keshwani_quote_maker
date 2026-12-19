@@ -15,8 +15,18 @@ Open **Open Quote Maker.cmd** on Windows. Keep the server window running while u
 - **F3** selects customer name. **Alt R** goes to the first rate. Type to replace the selected value. Use **F2** to edit within it. Arrows, Tab and Enter move between cells. Paste spreadsheet columns in the order **Part description, Qty, Rate**. A quantity of 0 excludes the line from totals and printing.
 - **F4** finds a catalogue part. **Ctrl Enter** inserts a row. **Ctrl Delete** removes it. **Ctrl Z** and **Ctrl Y** undo and redo. **F1** lists shortcuts. If a browser reserves a key, use the labelled control or install the app.
 - **Ctrl S** saves to History. **Ctrl P** saves before opening Print, even if the print dialog is later cancelled. **Alt P** opens the A4 preview, Copy text and WhatsApp. Choose Save as PDF in the print dialog for a PDF. Turn off browser headers and footers.
-- **Ctrl Shift S** saves a reusable configuration. Choose **Update original** to change the selected template. Saving a customer quote leaves the template unchanged. **Alt N** creates a fresh quote. Use Duplicate on a saved quote for a new number.
+- **Ctrl Shift S** saves a personal configuration. Choose **Update my copy** to override a template in your workspace. Saving a customer quote leaves the template unchanged. **Alt N** creates a fresh quote. Use Duplicate on a saved quote for a new number.
 - Offline edits queue in IndexedDB. Use one active editor per account. If another device changed the same workspace, the cloud control lets you download your edits before loading the current version. For selective recovery, compare the backup before re-entering changes. Settings → Import merges builds and history by ID and number and replaces the draft, settings and favourites. JSON backups contain customer details, so store them privately.
+
+## Shop catalogue
+
+Open [Manage](http://127.0.0.1:4174/manage) and enter the visible four-digit PIN. The server checks it and opens a two-hour session. Save changes before locking. The manager requires a connection. Quote Maker caches the shared catalogue after the first online visit, then checks for updates when the window regains focus or reconnects.
+
+- **Builds** lets you edit, duplicate or remove shop builds. Choose **Copy to shop** on a personal build to share a separate copy. **Ctrl K** searches, **Alt N** creates an entry, **F4** finds a part, **Ctrl Enter** adds a row and **Ctrl S** saves.
+- **AI icon** uses the build name, category and active part descriptions. Groq chooses equipment, finish and accent. The browser draws the SVG from validated shapes. Open **Icon** to adjust the design or download it with **Save SVG**. Editing a name resets the illustration to a local preview. Run **AI icon** again for the new name. Saved designs load with the build without further AI calls.
+- **Paste Excel** accepts one build at a time up to 4,500 characters. Include a title and column headings where possible. Press **Ctrl Enter** to generate a draft and icon. Check descriptions, quantities, unit rates and the total against the pasted rows before saving. Only paste information you want sent to Groq. To skip AI, paste tab-separated description, quantity and rate cells directly into a description field.
+- **Inventory** includes a **Missing prices** filter. The initial catalogue has 78 builds, 759 inventory entries and 25 categories. The 36 unpriced entries include CCTV accessories. Set their rates before quoting. Matching description and price link a build row to inventory when saved. Changing the linked price updates shop builds. Existing customer quotes retain their rates. Stock is optional and changes manually.
+- **Categories** manages build and inventory groups. Move existing entries before deleting a category. The shared catalogue exposes names, prices, build contents, illustrations and categories to Quote Maker without sign-in. Stock and internal inventory notes require manager access. Personal work in guest mode stays on that device.
 
 ## Development
 
@@ -24,7 +34,13 @@ Use Node 24 and npm. Run `npm ci`, `npm run dev` for development, or `npm run bu
 
 The Supabase URL and publishable key default to the supplied project. For another project, copy .env.example to .env.local and apply the SQL in supabase/migrations. Enable email/password login. The browser uses the publishable key only. Owner-based row policies isolate history and editable workspace data. The kc_commit function writes the workspace and changed quotes in one transaction, conditional on the previous revision.
 
-Run `npm test` for calculation and history tests. For browser tests, install Chromium with `npx playwright install chromium`, start the production preview, then run `npm run test:browser`. CHROME_PATH can point to an existing executable. TEST_EMAIL and TEST_PASSWORD enable a live restore check. Only use a disposable new account because the test writes fixture data. tests/rls.sql exercises authorization in a rolled-back transaction with an administrator connection.
+For a new Supabase project, link the CLI and run `npx supabase db push`. The migrations include the initial catalogue and reviewed icon designs. The app reads the live database and its local cache. The original `src/data.json` is only seed and test input. Set `KC_MANAGER_PIN` and `KC_GROQ_KEY` in Supabase Edge Function secrets. Never put those secrets in browser environment variables. Run `npx supabase functions deploy kc-manager`. The function checks its own PIN and expiring session tokens with gateway JWT verification disabled in `supabase/config.toml`. A short shared PIN offers limited protection. Use account-based manager authorization before opening access to a wider audience.
+
+The function uses Groq `openai/gpt-oss-20b` with JSON output. All manager AI actions share an application limit of two requests per minute and 35 per day. Provider limits also apply. Manual editing remains available.
+
+Run `npm test` for catalogue and quotation tests. For browser tests, install Chromium with `npx playwright install chromium`, start the production preview, then run `npm run test:browser`. CHROME_PATH can point to an existing executable. TEST_EMAIL and TEST_PASSWORD enable a live restore check. Only use a disposable new account because the test writes fixture data. tests/rls.sql exercises authorization in a rolled-back transaction with an administrator connection.
+
+For manager checks, supply `MANAGER_PIN` in the test environment and run `node tests/manage.mjs`. Opt in to two live Groq calls with `TEST_AI=1`. The separate `node --env-file=.env tests/live-manager.mjs` check creates temporary records in the configured project, checks visibility and linked prices, then removes the records.
 
 ## Design notes
 
