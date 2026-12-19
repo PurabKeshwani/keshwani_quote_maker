@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
-  Boxes,
   Copy,
   FolderTree,
   Layers,
@@ -18,28 +17,26 @@ import type {
   Category,
   Kind,
   Template,
-  Part,
   Shop,
 } from "../supabase/functions/_shared/shop";
-import { BuildEditor, ChooseIcon, ImportBuild } from "./BuildEditor";
-import { Hardware } from "./Hardware";
+import { BuildEditor, ImportBuild } from "./BuildEditor";
 import { Modal } from "./Dialogs";
 import { buildTotal, matches, money, featured } from "./model";
 import { remember } from "./Catalog";
+import { buildLibrary } from "../supabase/functions/_shared/shop";
 import { request, type Access } from "./managerApi";
 import Pin from "./Pin";
 import { Workspace } from "./store";
 import { BuildMark } from "./BuildMark";
 import "./manage.css";
 
-type Item = Category | Part | Template;
+type Item = Category | Template;
 const labels = {
   builds: "Builds",
-  inventory: "Inventory",
   categories: "Categories",
 };
-const singular = { builds: "build", inventory: "part", categories: "category" };
-const types = { builds: Layers, inventory: Boxes, categories: FolderTree };
+const singular = { builds: "build", categories: "category" };
+const types = { builds: Layers, categories: FolderTree };
 function ordered(shop: Shop) {
   const preferred = featured
     .map((id) => shop.builds.find((x) => x.id === id))
@@ -48,133 +45,15 @@ function ordered(shop: Shop) {
 }
 function newEntry(kind: Kind, shop: Shop): Item {
   const id = crypto.randomUUID();
-  const category = (scope: string) =>
-    shop.categories.find((c) => c.scope === scope)!;
   if (kind === "builds")
     return {
       id,
       name: "",
-      group: category("build").name,
-      icon: category("build").icon,
+      group: shop.categories[0].name,
       items: [],
       checks: [],
     };
-  if (kind === "inventory")
-    return {
-      id,
-      name: "",
-      icon: category("part").icon,
-      category: category("part").id,
-      stock: null,
-      rate: null,
-    };
-  return { id, name: "", scope: "part", icon: "Box" };
-}
-function PartForm({
-  p,
-  shop,
-  update,
-}: {
-  p: Part;
-  shop: Shop;
-  update: (v: Part) => void;
-}) {
-  const linked = shop.builds.filter((b) => b.partIds?.includes(p.id));
-  return (
-    <div className="entry-form">
-      <label>
-        Part name
-        <input
-          id="manage-name"
-          value={p.name}
-          maxLength={200}
-          onChange={(e) => update({ ...p, name: e.target.value })}
-        />
-      </label>
-      <div className="fields">
-        <label>
-          Category
-          <select
-            value={p.category}
-            onChange={(e) =>
-              update({
-                ...p,
-                category: e.target.value,
-                icon: shop.categories.find((c) => c.id === e.target.value)!
-                  .icon,
-              })
-            }
-          >
-            {shop.categories
-              .filter((c) => c.scope === "part")
-              .map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.name}
-                </option>
-              ))}
-          </select>
-        </label>
-        <label>
-          Part icon
-          <ChooseIcon
-            value={p.icon}
-            update={(icon) => update({ ...p, icon })}
-          />
-        </label>
-        <label>
-          Unit rate (₹)
-          <input
-            type="number"
-            placeholder="Unpriced"
-            min={0}
-            max={9999999}
-            step=".01"
-            value={p.rate ?? ""}
-            onFocus={(e) => e.target.select()}
-            onChange={(e) =>
-              update({
-                ...p,
-                rate: e.target.value === "" ? null : e.target.valueAsNumber,
-              })
-            }
-          />
-        </label>
-        <label>
-          Stock on hand
-          <input
-            type="number"
-            placeholder="Not tracked"
-            min={0}
-            value={p.stock ?? ""}
-            onChange={(e) =>
-              update({
-                ...p,
-                stock: e.target.value === "" ? null : e.target.valueAsNumber,
-              })
-            }
-          />
-        </label>
-      </div>
-      <label>
-        Internal notes
-        <textarea
-          maxLength={500}
-          value={p.details ?? ""}
-          rows={3}
-          onChange={(e) => update({ ...p, details: e.target.value })}
-        />
-      </label>
-      {!!linked.length && (
-        <details open>
-          <summary>
-            Updates {linked.length} linked{" "}
-            {linked.length === 1 ? "build" : "builds"}
-          </summary>
-          <p>{linked.map((b) => b.name).join(", ")}</p>
-        </details>
-      )}
-    </div>
-  );
+  return { id, name: "", scope: "build" };
 }
 function CategoryForm({
   c,
@@ -187,12 +66,8 @@ function CategoryForm({
   exists: boolean;
   shop: Shop;
 }) {
-  const count =
-    c.scope === "part"
-      ? shop.inventory.filter((p) => p.category === c.id).length
-      : shop.builds.filter(
-          (b) => b.group === shop.categories.find((x) => x.id === c.id)?.name,
-        ).length;
+  const name = shop.categories.find((x) => x.id === c.id)?.name;
+  const count = shop.builds.filter((b) => b.group === name).length;
   return (
     <div className="entry-form">
       <label>
@@ -203,31 +78,9 @@ function CategoryForm({
           onChange={(e) => update({ ...c, name: e.target.value })}
         />
       </label>
-      <div className="fields">
-        <label>
-          Used for
-          <select
-            disabled={exists}
-            value={c.scope}
-            onChange={(e) =>
-              update({ ...c, scope: e.target.value as Category["scope"] })
-            }
-          >
-            <option value="build">Builds</option>
-            <option value="part">Inventory</option>
-          </select>
-        </label>
-        <label>
-          Default icon
-          <ChooseIcon
-            value={c.icon}
-            update={(icon) => update({ ...c, icon })}
-          />
-        </label>
-      </div>
       {exists && (
         <p>
-          {count} {c.scope === "part" ? "parts" : "builds"} in this category
+          {count} {count === 1 ? "build" : "builds"} in this category
         </p>
       )}
     </div>
@@ -243,16 +96,13 @@ function Manager({
   access: Access;
   lock: () => void;
 }) {
-  const [shop, setShop] = useState(access.shop);
+  const [shop, setShop] = useState(() => buildLibrary(access.shop));
   const [kind, setKind] = useState<Kind>("builds");
   const [query, search] = useState("");
   const [filter, selectFilter] = useState("");
-  const [draft, edit] = useState<Item | undefined>(
-    () => ordered(access.shop)[0],
-  );
+  const [draft, edit] = useState<Item | undefined>(() => ordered(shop)[0]);
   const [personal, setPersonal] = useState(false);
   const [changed, dirty] = useState(false);
-  const [include, addParts] = useState(true);
   const [paste, openPaste] = useState(false);
   const [source, review] = useState("");
   const [saving, saveState] = useState(false);
@@ -277,37 +127,18 @@ function Manager({
     () =>
       rows.filter(({ v, mine }) => {
         if (filter === "mine" && !mine) return false;
-        if (filter === "missing" && (!("rate" in v) || v.rate !== null))
-          return false;
         if (
           filter &&
-          !["mine", "missing"].includes(filter) &&
-          filter !==
-            ("scope" in v ? v.scope : "items" in v ? v.group : v.category)
+          filter !== "mine" &&
+          (!("items" in v) || filter !== v.group)
         )
           return false;
-        return (
-          !query ||
-          matches(
-            v.name +
-              " " +
-              (v.icon ?? "") +
-              " " +
-              ("items" in v
-                ? v.group +
-                  " " +
-                  (v.alias ?? "") +
-                  " " +
-                  v.items.map((i) => i[0]).join(" ")
-                : "rate" in v
-                  ? (shop.categories.find((c) => c.id === v.category)?.name ??
-                    "")
-                  : v.scope),
-            query,
-          )
+        return matches(
+          "items" in v ? [v.name, v.group, v.alias].join(" ") : v.name,
+          query,
         );
       }),
-    [rows, filter, query, shop],
+    [rows, filter, query],
   );
   const exists =
     !!draft &&
@@ -326,7 +157,6 @@ function Manager({
     dirty(modified);
     report("");
     review("");
-    addParts(true);
     if (modified)
       requestAnimationFrame(() =>
         document.getElementById("manage-name")?.focus(),
@@ -359,7 +189,7 @@ function Manager({
     load(visible[i].v, visible[i].mine);
   }
   function after(next: Shop) {
-    setShop(next);
+    setShop(buildLibrary(next));
     void remember(next);
   }
   async function reload() {
@@ -370,7 +200,7 @@ function Manager({
       after(next);
       reset();
       load(next[kind].find((v) => v.id === draft?.id) ?? next[kind][0]);
-      flash("Catalogue refreshed");
+      flash("Builds refreshed");
     } catch (e) {
       report((e as Error).message);
     } finally {
@@ -379,21 +209,7 @@ function Manager({
   }
   async function save(remove = false) {
     if (!draft || saving || designing || paste || (!remove && !changed)) return;
-    const linked =
-      kind === "inventory" &&
-      shop.builds.some((b) => b.partIds?.includes(draft.id));
-    if (
-      remove &&
-      !confirm(
-        "Delete “" +
-          draft.name +
-          "”?" +
-          (linked
-            ? " Linked builds will keep their current part and rate."
-            : ""),
-      )
-    )
-      return;
+    if (remove && !confirm("Delete “" + draft.name + "”?")) return;
     if (!remove && !draft.name.trim()) return report("Enter a name.");
     if (
       !remove &&
@@ -431,7 +247,7 @@ function Manager({
       } else {
         const next = await request<Shop>("edit", access.session, {
           revision: shop.revision,
-          change: { kind, value: draft, remove, addParts: include },
+          change: { kind, value: draft, remove },
         });
         after(next);
         load(next[kind].find((v) => v.id === draft.id) ?? next[kind][0]);
@@ -507,7 +323,7 @@ function Manager({
         <a href="/">
           <ArrowLeft /> Quote Maker
         </a>
-        <button className="icon" title="Reload catalogue" onClick={reload}>
+        <button className="icon" title="Reload builds" onClick={reload}>
           <RefreshCw />
         </button>
         <button
@@ -539,7 +355,7 @@ function Manager({
           <input
             id="manage-search"
             placeholder={"Search " + labels[kind].toLowerCase()}
-            aria-label="Search catalogue"
+            aria-label={"Search " + labels[kind].toLowerCase()}
             value={query}
             onChange={(e) => {
               search(e.target.value);
@@ -582,38 +398,24 @@ function Manager({
             <kbd>Ctrl K</kbd>
           )}
         </div>
-        <select
-          aria-label="Filter catalogue"
-          value={filter}
-          onChange={(e) => {
-            selectFilter(e.target.value);
-            highlight(0);
-          }}
-        >
-          <option value="">
-            {kind === "categories" ? "All types" : "All categories"}
-          </option>
-          {kind === "builds" && Object.keys(custom).length > 0 && (
-            <option value="mine">Personal builds</option>
-          )}
-          {kind === "inventory" && (
-            <option value="missing">Missing prices</option>
-          )}
-          {kind === "categories" ? (
-            <>
-              <option value="build">Builds</option>
-              <option value="part">Inventory</option>
-            </>
-          ) : (
-            shop.categories
-              .filter((c) => c.scope === (kind === "builds" ? "build" : "part"))
-              .map((c) => (
-                <option key={c.id} value={kind === "builds" ? c.name : c.id}>
-                  {c.name}
-                </option>
-              ))
-          )}
-        </select>
+        {kind === "builds" && (
+          <select
+            aria-label="Filter builds"
+            value={filter}
+            onChange={(e) => {
+              selectFilter(e.target.value);
+              highlight(0);
+            }}
+          >
+            <option value="">All categories</option>
+            {Object.keys(custom).length > 0 && (
+              <option value="mine">Personal builds</option>
+            )}
+            {shop.categories.map((c) => (
+              <option key={c.id}>{c.name}</option>
+            ))}
+          </select>
+        )}
         <div className="manage-list">
           {!visible.length && <p>No matching entries.</p>}
           {visible.map(({ v, mine }, i) => (
@@ -635,36 +437,17 @@ function Manager({
                 }
               }}
             >
-              {"items" in v ? (
-                <BuildMark build={v} />
-              ) : (
-                <Hardware icon={v.icon} />
-              )}
+              {"items" in v && <BuildMark build={v} />}
               <span>
                 {v.name}
-                <small>
-                  {"items" in v
-                    ? (mine ? "Personal · " : "") +
-                      v.group +
-                      " · " +
-                      v.items.length +
-                      " parts"
-                    : "scope" in v
-                      ? v.scope === "part"
-                        ? "Inventory"
-                        : "Builds"
-                      : shop.categories.find((c) => c.id === v.category)?.name}
-                </small>
+                {"items" in v && (
+                  <small>
+                    {mine ? "Personal · " : ""}
+                    {v.group} · {v.items.length} rows
+                  </small>
+                )}
               </span>
-              {!("scope" in v) && (
-                <b>
-                  {"items" in v
-                    ? money(buildTotal(v))
-                    : v.rate == null
-                      ? "Set rate"
-                      : money(Math.round(v.rate * 100))}
-                </b>
-              )}
+              {"items" in v && <b>{money(buildTotal(v))}</b>}
             </button>
           ))}
         </div>
@@ -735,20 +518,15 @@ function Manager({
                 build={draft}
                 shop={shop}
                 update={update}
-                privateBuild={personal}
                 session={access.session}
-                addParts={include}
-                include={addParts}
               />
-            ) : "scope" in draft ? (
+            ) : (
               <CategoryForm
                 c={draft}
                 update={update}
                 exists={exists}
                 shop={shop}
               />
-            ) : (
-              <PartForm p={draft} shop={shop} update={update} />
             )
           ) : (
             <button onClick={add}>
@@ -818,7 +596,7 @@ function Manager({
           <ImportBuild
             session={access.session}
             done={(b, raw) => {
-              const groups = shop.categories.filter((c) => c.scope === "build");
+              const groups = shop.categories;
               const group =
                 groups.find(
                   (c) => c.name.toLowerCase() === b.group.toLowerCase(),
@@ -878,7 +656,7 @@ export default function Management({ owner }: { owner: string }) {
             <button onClick={() => unlock(access)}>Retry</button>
           </>
         ) : (
-          "Opening catalogue…"
+          "Opening builds…"
         )}
       </div>
     );

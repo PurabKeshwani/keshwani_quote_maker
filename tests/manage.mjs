@@ -37,21 +37,20 @@ try {
   ]);
   await download.saveAs(".test-results/example.svg");
   await button("Icon").click();
-  await button("Inventory").click();
-  await p.fill("#manage-search", "dome");
-  await p.keyboard.press("Enter");
-  await snap("inventory");
+  assert.equal(await button("Inventory").count(), 0);
+  assert.equal(await p.getByText("From inventory").count(), 0);
   await button("Categories").click();
-  await p.locator(".entry-form .choose-icon").click();
-  await snap("icons");
-  await p.keyboard.press("Escape");
+  assert.equal(
+    await p.locator(".entry-form select,.entry-form button").count(),
+    0,
+  );
+  await snap("categories");
   await button("Builds").click();
   await button("New").click();
   await p.fill("#manage-name", "Keyboard draft");
-  await p.keyboard.press("F4");
-  await p.waitForSelector("dialog input:focus");
+  await p.keyboard.press("Control+Enter");
+  await p.waitForSelector("#desc-0:focus");
   await p.keyboard.type("BNC connector");
-  await p.keyboard.press("Enter");
   await p.getByLabel("Rate 1", { exact: true }).fill("25");
   await p.getByLabel("Qty 1", { exact: true }).fill("8");
   assert.equal(await p.locator(".manage-total b").innerText(), "₹200");
@@ -64,7 +63,10 @@ try {
     );
   if (process.env.TEST_AI) {
     await button("Create draft").click();
-    await p.waitForSelector(".include", { timeout: 35000 });
+    await p.waitForSelector(".bench-scroll details pre", {
+      state: "attached",
+      timeout: 35000,
+    });
     assert.equal(await p.locator(".manage-total b").innerText(), "₹10,260");
     await snap("ai-draft");
     await p.fill("#manage-name", "4 Dome Cameras with DVR");
@@ -107,7 +109,7 @@ try {
   await p.waitForSelector("#pin");
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: PIN, library, inventory search, categories, icon picker, import dialog, lock",
+    "PASS: PIN, library, manual rows, build categories, SVG, import dialog, lock",
     process.env.TEST_AI ? "and live Groq draft/icon" : "",
   );
 } catch (e) {

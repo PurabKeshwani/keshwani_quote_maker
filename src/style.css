@@ -178,7 +178,6 @@ header,
 .lookup,
 .contacts label,
 .row-tools,
-.kind,
 .bottom,
 .notes,
 .dialog-title,
@@ -223,9 +222,6 @@ header {
 .pick .build-art {
   flex: none;
   width: 39px;
-}
-.kind {
-  overflow-wrap: anywhere;
 }
 header i {
   margin-inline: 12px;
@@ -515,19 +511,16 @@ h1 {
 .sheet col:nth-child(1) {
   width: 4%;
 }
-.sheet col:nth-child(2) {
-  width: 20%;
-}
-.sheet col:nth-child(4) {
+.sheet col:nth-child(3) {
   width: 8%;
 }
-.sheet col:nth-child(5) {
+.sheet col:nth-child(4) {
   width: 14%;
 }
-.sheet col:nth-child(6) {
+.sheet col:nth-child(5) {
   width: 16%;
 }
-.sheet col:nth-child(7) {
+.sheet col:nth-child(6) {
   width: 4%;
 }
 th {
@@ -549,8 +542,7 @@ th {
   border-bottom: 1px solid var(--edge);
   font-size: 14px;
 }
-.sheet :is(td, th):nth-child(2),
-.sheet :is(td, th):nth-child(3) {
+.sheet :is(td, th):nth-child(2) {
   text-align: left;
 }
 .sheet :is(td, th):first-child {
@@ -559,13 +551,13 @@ th {
   padding: 0;
   text-align: center;
 }
-.sheet :is(td, th):is(:nth-child(3), :nth-child(4), :nth-child(5)) {
+.sheet :is(td, th):is(:nth-child(2), :nth-child(3), :nth-child(4)) {
   border-inline-start: 1px solid var(--line);
 }
-.sheet :is(td, th):nth-child(5) {
+.sheet :is(td, th):nth-child(4) {
   border-inline-end: 1px solid var(--line);
 }
-.sheet td:is(:nth-child(3), :nth-child(4), :nth-child(5), :last-child) {
+.sheet td:is(:nth-child(2), :nth-child(3), :nth-child(4), :last-child) {
   padding: 0;
 }
 .sheet td:last-child {
@@ -595,21 +587,10 @@ th {
   background: #fff0e8;
   color: #952b08;
 }
-.kind {
-  gap: 10px;
-  color: #445754;
-  font-size: 15px;
-}
-.kind svg {
-  color: #396c60;
-  width: 19px;
-  height: 19px;
-}
 .sheet td:nth-last-child(2) {
   font-weight: 600;
 }
-.sheet .optional,
-.sheet .optional .kind {
+.sheet .optional {
   color: var(--sub);
   font-weight: 400;
 }
@@ -777,25 +758,6 @@ form p {
   justify-content: flex-end;
   margin-top: 12px;
 }
-.panel .lookup {
-  margin: 0 0 10px;
-}
-.parts {
-  height: min(55vh, 540px);
-  overflow: auto;
-  padding: 4px;
-}
-.parts button {
-  width: 100%;
-  justify-content: space-between;
-  text-align: left;
-  height: auto;
-  padding: 11px 12px;
-  white-space: normal;
-}
-.parts button[aria-pressed="true"] {
-  background: var(--mint);
-}
 .shortcuts > div {
   justify-content: space-between;
   padding: 6px 0;
@@ -917,10 +879,6 @@ form p {
   .sheet td {
     padding-inline: 9px;
   }
-  .kind {
-    font-size: 14px;
-    gap: 6px;
-  }
   .sheet {
     font-size: 15px;
   }
@@ -955,13 +913,7 @@ form p {
   .head {
     flex-wrap: wrap;
   }
-  .kind {
-    font-size: 13px;
-  }
-  .sheet col:nth-child(2) {
-    width: 21%;
-  }
-  .sheet col:nth-child(7) {
+  .sheet col:nth-child(6) {
     width: 5%;
   }
   h1 {

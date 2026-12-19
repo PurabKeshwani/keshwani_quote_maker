@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { standalone } from "../supabase/functions/_shared/shop";
 import { get, set, del } from "idb-keyval";
 import { fresh, defaults, type Desk, type Quote, type Build } from "./model";
 
@@ -56,7 +57,12 @@ export function readDesk(raw: unknown): Desk {
     ...d,
     settings: { ...defaults, ...d.settings },
     favorites: d.favorites ?? [],
-    builds: d.builds ?? {},
+    builds: Object.fromEntries(
+      Object.entries(d.builds ?? {}).map(([id, build]) => [
+        id,
+        standalone(build),
+      ]),
+    ),
     seq: Math.max(d.seq, ...d.history.map((q) => q.draft.number + 1)),
   };
 }
@@ -146,6 +152,7 @@ export class Workspace {
     try {
       const local = await get<Cache>(this.key);
       if (this.disposed) return;
+      if (local) local.desk = readDesk(local.desk);
       if (!this.owner) {
         const old = local ? undefined : legacy();
         this.cache = local ?? {
@@ -176,7 +183,7 @@ export class Workspace {
       } else {
         const offline = await get<Cache>(guest);
         if (this.disposed) return;
-        const desk = offline?.dirty ? offline.desk : fresh(starter);
+        const desk = offline?.dirty ? readDesk(offline.desk) : fresh(starter);
         this.cache = {
           desk,
           revision: 0,

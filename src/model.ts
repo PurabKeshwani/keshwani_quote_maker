@@ -1,5 +1,4 @@
-import type { Template, Shop } from "../supabase/functions/_shared/shop.ts";
-import { partKey, identify } from "../supabase/functions/_shared/shop.ts";
+import type { Template } from "../supabase/functions/_shared/shop.ts";
 export type Build = Template;
 export type Line = { id: string; name: string; rate: string; qty: string };
 export type Charges = {
@@ -213,36 +212,6 @@ export function matches(text: string, query: string) {
   return normalize(query)
     .split(" ")
     .every((t) => s.includes(t));
-}
-export function catalogue(builds: Build[], shop: Shop) {
-  const categories = new Map(shop.categories.map((c) => [c.id, c.name]));
-  const result = new Map(
-    shop.inventory.map((p) => [
-      partKey(p.name, p.rate),
-      {
-        name: p.name,
-        rate: p.rate,
-        icon: p.icon,
-        search: p.name + " " + (categories.get(p.category) ?? ""),
-      },
-    ]),
-  );
-  for (const b of builds)
-    for (const [name, rate] of b.items) {
-      const k = partKey(name, rate);
-      const saved = result.get(k);
-      if (saved) saved.search += " " + b.name;
-      else if (name !== "Unnamed item" && !shop.builds.includes(b))
-        result.set(k, {
-          name,
-          rate,
-          icon: identify(name).icon,
-          search: name + " " + b.name,
-        });
-    }
-  return [...result.values()].sort(
-    (a, b) => Number(a.rate === null) - Number(b.rate === null),
-  );
 }
 export function pasteRows(
   lines: Line[],

@@ -1,6 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { plan } from "../_shared/edit.ts";
-import { type Shop } from "../_shared/shop.ts";
+import { buildLibrary, type Shop } from "../_shared/shop.ts";
 import { artPrompt, cleanArt, validArt } from "../_shared/art.ts";
 const headers = {
   "Access-Control-Allow-Origin": "*",
@@ -23,9 +23,9 @@ async function take(scope: string, capacity: number, seconds: number) {
   return data === true;
 }
 async function catalog(): Promise<Shop> {
-  const { data, error } = await db.rpc("kc_full_catalog");
+  const { data, error } = await db.rpc("kc_shop", { known: 0 });
   if (error) throw error;
-  return data;
+  return buildLibrary(data);
 }
 async function suggest(action: string, raw: string) {
   const key = Deno.env.get("KC_GROQ_KEY");
@@ -180,7 +180,7 @@ Deno.serve(async (req) => {
     if (action === "read") return reply(shop);
     if (action !== "edit" || !change) return fail("Unknown request.");
     if (revision !== shop.revision)
-      return fail("Catalogue changed. Reload before editing.", 409);
+      return fail("Builds changed. Reload before editing.", 409);
     let updates;
     try {
       updates = plan(shop, change);
@@ -192,7 +192,7 @@ Deno.serve(async (req) => {
       ...updates,
     });
     if (result.error?.message.includes("CATALOG_CONFLICT"))
-      return fail("Catalogue changed. Reload before editing.", 409);
+      return fail("Builds changed. Reload before editing.", 409);
     if (result.error) throw result.error;
     return reply(await catalog());
   } catch {

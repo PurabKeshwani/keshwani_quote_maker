@@ -7,7 +7,6 @@ import {
   finishes,
 } from "../supabase/functions/_shared/art";
 import {
-  Boxes,
   ChevronDown,
   Download,
   Plus,
@@ -15,149 +14,10 @@ import {
   X,
   ArrowUp,
   ArrowDown,
-  Search,
 } from "lucide-react";
-import {
-  icons,
-  identify,
-  partKey,
-  type Template,
-  type Part,
-  type Shop,
-} from "../supabase/functions/_shared/shop";
-import { matches, money } from "./model";
-import { Hardware } from "./Hardware";
-import { Modal } from "./Dialogs";
+import { type Template, type Shop } from "../supabase/functions/_shared/shop";
+import { money } from "./model";
 import { request } from "./managerApi";
-
-export function ChooseIcon({
-  value,
-  update,
-  optional = false,
-}: {
-  value: string;
-  update: (s: string) => void;
-  optional?: boolean;
-}) {
-  const [open, toggle] = useState(false);
-  const [query, filter] = useState("");
-  const options = icons.filter((i) => matches(i, query));
-  function select(s: string) {
-    update(s);
-    toggle(false);
-    filter("");
-  }
-  return (
-    <>
-      <button
-        type="button"
-        className="outline choose-icon"
-        onClick={() => toggle(true)}
-      >
-        {value && <Hardware icon={value} />}
-        {value || "None"}
-        <ChevronDown />
-      </button>
-      {open && (
-        <Modal title="Choose icon" close={() => toggle(false)} wide>
-          <div className="lookup">
-            <Search />
-            <input
-              data-first
-              placeholder="Find an icon"
-              aria-label="Find icon"
-              value={query}
-              onChange={(e) => filter(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && options[0]) {
-                  e.preventDefault();
-                  select(options[0]);
-                }
-              }}
-            />
-          </div>
-          <div className="glyphs">
-            {optional && <button onClick={() => select("")}>None</button>}
-            {options.map((i) => (
-              <button
-                key={i}
-                aria-pressed={i === value}
-                onClick={() => select(i)}
-              >
-                <Hardware icon={i} />
-                {i}
-              </button>
-            ))}
-            {!options.length && <p>No icons found.</p>}
-          </div>
-        </Modal>
-      )}
-    </>
-  );
-}
-function PartList({
-  inventory,
-  add,
-}: {
-  inventory: Part[];
-  add: (p: Part) => void;
-}) {
-  const [search, setSearch] = useState("");
-  const [pos, move] = useState(0);
-  const results = inventory.filter((p) =>
-    matches(p.name + " " + p.icon, search),
-  );
-  return (
-    <>
-      <div className="lookup">
-        <Search />
-        <input
-          data-first
-          aria-label="Find inventory part"
-          placeholder="Find a part"
-          value={search}
-          onChange={(e) => {
-            setSearch(e.target.value);
-            move(0);
-            document.querySelector(".parts")?.scrollTo(0, 0);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && results[pos]) add(results[pos]);
-            if (["ArrowDown", "ArrowUp"].includes(e.key)) {
-              e.preventDefault();
-              const n = Math.max(
-                0,
-                Math.min(
-                  pos + (e.key === "ArrowDown" ? 1 : -1),
-                  results.length - 1,
-                ),
-              );
-              move(n);
-              document
-                .getElementById("inv-" + n)
-                ?.scrollIntoView({ block: "nearest" });
-            }
-          }}
-        />
-      </div>
-      <div className="parts">
-        {!results.length && <p>No matching part.</p>}
-        {results.map((p, i) => (
-          <button
-            id={"inv-" + i}
-            key={p.id}
-            aria-pressed={i === pos}
-            onClick={() => add(p)}
-          >
-            <Hardware icon={p.icon} />
-            <span className="spacer">{p.name}</span>
-            {p.rate === null ? "Set rate" : money(Math.round(p.rate * 100))}
-          </button>
-        ))}
-      </div>
-    </>
-  );
-}
 
 export function ImportBuild({
   session,
@@ -225,9 +85,6 @@ type Props = {
   shop: Shop;
   update: (v: Template) => void;
   session: string;
-  privateBuild: boolean;
-  addParts: boolean;
-  include: (v: boolean) => void;
   designing: (v: boolean) => void;
 };
 export function BuildEditor({
@@ -235,9 +92,6 @@ export function BuildEditor({
   shop,
   update,
   session,
-  privateBuild,
-  addParts,
-  include,
   designing,
 }: Props) {
   const scene = inferred(b);
@@ -269,16 +123,7 @@ export function BuildEditor({
   }, [designing]);
   const [busy, set] = useState(false);
   const [error, report] = useState("");
-  const [picker, pick] = useState<number>();
-  const groups = shop.categories
-    .filter((x) => x.scope === "build")
-    .map((x) => x.name);
-  const parts = new Map(
-    shop.inventory.map((p) => [partKey(p.name, p.rate), p]),
-  );
-  const missing = b.items.filter(
-    ([n, r]) => n.trim() && !parts.has(partKey(n, r)),
-  ).length;
+  const groups = shop.categories.map((c) => c.name);
   async function generate() {
     set(true);
     designing(true);
@@ -325,10 +170,7 @@ export function BuildEditor({
       className="build-edit"
       disabled={busy}
       onKeyDown={(e) => {
-        if (e.key === "F4") {
-          e.preventDefault();
-          pick(-1);
-        } else if (e.ctrlKey && e.key === "Enter" && picker === undefined) {
+        if (e.ctrlKey && e.key === "Enter") {
           e.preventDefault();
           insert();
         }
@@ -364,10 +206,6 @@ export function BuildEditor({
               update({
                 ...b,
                 group: e.target.value,
-                icon:
-                  shop.categories.find(
-                    (c) => c.scope === "build" && c.name === e.target.value,
-                  )?.icon ?? b.icon,
               })
             }
           >
@@ -442,7 +280,7 @@ export function BuildEditor({
       )}
       <div className="build-lines">
         <div className="build-line column-names">
-          <span />
+          <span>#</span>
           <span>Part description</span>
           <span>Qty</span>
           <span>Rate (₹)</span>
@@ -450,16 +288,9 @@ export function BuildEditor({
           <span />
         </div>
         {b.items.map(([n, r, q], i) => {
-          const part = parts.get(partKey(n, r));
           return (
             <div key={i} className="build-line">
-              <button
-                className="icon"
-                title={"Replace part " + (i + 1)}
-                onClick={() => pick(i)}
-              >
-                <Hardware icon={part?.icon ?? identify(n).icon} />
-              </button>
+              <span className="line-number">{i + 1}</span>
               <input
                 aria-label={"Description " + (i + 1)}
                 id={"desc-" + i}
@@ -553,38 +384,8 @@ export function BuildEditor({
             <Plus />
             Add row
           </button>
-          <button onClick={() => pick(-1)}>
-            <Boxes />
-            From inventory <kbd>F4</kbd>
-          </button>
         </div>
       </div>
-      {missing > 0 && !privateBuild && (
-        <label className="include">
-          <input
-            type="checkbox"
-            checked={addParts}
-            onChange={(e) => include(e.target.checked)}
-          />
-          Add {missing} new part {missing === 1 ? "entry" : "entries"} to
-          inventory
-        </label>
-      )}
-      {picker !== undefined && (
-        <Modal title="Inventory" close={() => pick(undefined)}>
-          <PartList
-            inventory={shop.inventory}
-            add={(p) => {
-              row(picker < 0 ? b.items.length : picker, [
-                p.name,
-                p.rate,
-                b.items[picker]?.[2] ?? 1,
-              ]);
-              pick(undefined);
-            }}
-          />
-        </Modal>
-      )}
     </fieldset>
   );
 }

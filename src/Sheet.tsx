@@ -1,9 +1,5 @@
-import { useShop } from "./Catalog";
-import { useMemo } from "react";
-import { Hardware } from "./Hardware";
-import { identify, partKey } from "../supabase/functions/_shared/shop";
 import { useState, useLayoutEffect, type KeyboardEvent } from "react";
-import { X, Plus, Search, Undo2, Redo2, Layers } from "lucide-react";
+import { X, Plus, Undo2, Redo2, Layers } from "lucide-react";
 import { type Line, line, lineError, money, pasteRows, pretty } from "./model";
 
 export function focusCell(row: number, col: number) {
@@ -16,23 +12,16 @@ export function focusCell(row: number, col: number) {
 export function Sheet({
   lines,
   update,
-  addPart,
   undo,
   redo,
   saveBuild,
 }: {
   lines: Line[];
   update: (v: Line[], key?: string) => void;
-  addPart: () => void;
   undo?: () => void;
   redo?: () => void;
   saveBuild: () => void;
 }) {
-  const shop = useShop();
-  const lookup = useMemo(
-    () => new Map(shop.inventory.map((p) => [partKey(p.name, p.rate), p])),
-    [shop],
-  );
   const [focus, setFocus] = useState("");
   useLayoutEffect(() => {
     if (focus)
@@ -94,12 +83,10 @@ export function Sheet({
             <col />
             <col />
             <col />
-            <col />
           </colgroup>
           <thead>
             <tr>
               <th>#</th>
-              <th>Component</th>
               <th>Part description</th>
               <th>Qty</th>
               <th>Rate (₹)</th>
@@ -109,34 +96,10 @@ export function Sheet({
           </thead>
           <tbody>
             {lines.map((l, i) => {
-              const part =
-                lookup.get(
-                  partKey(l.name, l.rate === "" ? null : Number(l.rate)),
-                ) ?? identify(l.name);
-              const category = shop.categories.find(
-                (c) => c.id === part.category,
-              );
-              const kind =
-                [
-                  "extra",
-                  "network",
-                  "cameras",
-                  "connectors",
-                  "recorders",
-                  "surveillance",
-                ].includes(part.category) && part.icon !== "Box"
-                  ? part.icon
-                  : (category?.name ?? part.icon);
               const err = lineError(l);
               return (
                 <tr key={l.id} className={l.qty === "0" ? "optional" : ""}>
                   <td>{i + 1}</td>
-                  <td>
-                    <div className="kind">
-                      <Hardware icon={part.icon} />
-                      {kind}
-                    </div>
-                  </td>
                   {(["name", "qty", "rate"] as const).map((k, j) => {
                     const id = "cell-" + i + "-" + j;
                     return (
@@ -212,10 +175,6 @@ export function Sheet({
           <button id="add-row" onClick={() => insert(lines.length)}>
             <Plus />
             Add row
-          </button>
-          <button onClick={addPart}>
-            <Search />
-            Find part <kbd>F4</kbd>
           </button>
           <span className="spacer" />
           <button

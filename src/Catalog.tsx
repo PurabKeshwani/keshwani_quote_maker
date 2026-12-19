@@ -7,26 +7,17 @@ import {
 } from "react";
 import { get, set } from "idb-keyval";
 import { db } from "./store";
-import type { Shop } from "../supabase/functions/_shared/shop";
+import { buildLibrary, type Shop } from "../supabase/functions/_shared/shop";
 const context = createContext<Shop | null>(null);
 export function useShop() {
   return useContext(context)!;
 }
 export function buildGroups(shop: Shop) {
-  return shop.categories.filter((c) => c.scope === "build").map((c) => c.name);
+  return shop.categories.map((c) => c.name);
 }
 const cacheKey = "kc:public-shop-v1";
 export function remember(shop: Shop) {
-  const inventory = shop.inventory.map(
-    ({ id, category, name, icon, rate }) => ({
-      id,
-      category,
-      name,
-      icon,
-      rate,
-    }),
-  );
-  return set(cacheKey, { ...shop, inventory }).catch(() => {});
+  return set(cacheKey, buildLibrary(shop)).catch(() => {});
 }
 export function Catalog({ children }: { children: ReactNode }) {
   const [shop, show] = useState<Shop>();
@@ -37,7 +28,9 @@ export function Catalog({ children }: { children: ReactNode }) {
     async function refresh() {
       if (loading) return;
       loading = true;
-      const local = await get<Shop>(cacheKey).catch(() => undefined);
+      const cached = await get<Shop>(cacheKey).catch(() => undefined);
+      const local = cached && buildLibrary(cached);
+      if (cached && Object.keys(cached).length > 3) void remember(cached);
       if (stopped) return;
       if (local)
         show((old) => (old && old.revision >= local.revision ? old : local));
@@ -47,7 +40,7 @@ export function Catalog({ children }: { children: ReactNode }) {
           .abortSignal(AbortSignal.timeout(12000));
         if (error) throw error;
         if (!stopped && data) {
-          show(data);
+          show(buildLibrary(data));
           await remember(data);
         }
         if (!stopped) setFailure(false);
@@ -71,13 +64,13 @@ export function Catalog({ children }: { children: ReactNode }) {
       <div className="center">
         {failure ? (
           <>
-            Catalogue unavailable.{" "}
+            Builds unavailable.{" "}
             <button className="outline" onClick={() => location.reload()}>
               Retry
             </button>
           </>
         ) : (
-          "Opening catalogue…"
+          "Opening builds…"
         )}
       </div>
     );

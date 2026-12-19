@@ -96,16 +96,7 @@ const Shelf = memo(function Shelf({
             (!stars || favorites.includes(b.id)) &&
             (!group || b.group === group) &&
             (!search ||
-              matches(
-                [
-                  b.name,
-                  b.group,
-                  b.alias,
-                  b.id,
-                  ...b.items.map((i) => i[0]),
-                ].join(" "),
-                search,
-              )),
+              matches([b.name, b.group, b.alias, b.id].join(" "), search)),
         )
         .sort(
           (a, b) =>

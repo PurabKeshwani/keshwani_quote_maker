@@ -37,14 +37,7 @@ import {
 import { Sheet, focusCell } from "./Sheet";
 import { Library } from "./Library";
 import { Paper } from "./Paper";
-import {
-  Modal,
-  Parts,
-  Account,
-  BuildForm,
-  SettingsForm,
-  Shortcuts,
-} from "./Dialogs";
+import { Modal, Account, BuildForm, SettingsForm, Shortcuts } from "./Dialogs";
 import { Workspace, db } from "./store";
 import {
   type Build,
@@ -63,7 +56,6 @@ import {
   code,
   dateLabel,
   preparers,
-  line,
   validPrice,
   quoteText,
   today,
@@ -73,15 +65,13 @@ import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
 import "./style.css";
 
-type View =
-  "account" | "settings" | "keys" | "preview" | "build" | "parts" | "checks";
+type View = "account" | "settings" | "keys" | "preview" | "build" | "checks";
 const titles = {
   account: "Cloud sync",
   settings: "Shop settings",
   keys: "Keyboard shortcuts",
   preview: "Print preview",
   build: "Save build",
-  parts: "Find part",
   checks: "Original sheet notes",
 };
 const selectInput = (id: string) =>
@@ -280,9 +270,6 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
       name,
       group,
       art: current?.art,
-      icon: current?.icon,
-      badge: current?.badge,
-      tone: current?.tone,
       checks: [],
       items: d.lines.map((l) => [
         l.name.trim(),
@@ -296,12 +283,6 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
     });
     close();
     flash("Build saved");
-  }
-  function addPart(name: string, rate: number | null) {
-    const lines = [...d.lines, line(name, rate)];
-    edit({ lines });
-    close();
-    requestAnimationFrame(() => focusCell(lines.length - 1, 1));
   }
   async function share(whatsapp = false) {
     if (!check()) return;
@@ -354,7 +335,6 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
         if (check()) setModal("preview");
       } else if (k === "f1") setModal("keys");
       else if (k === "f3") selectInput("customer");
-      else if (k === "f4" && !e.altKey) setModal("parts");
       else if (k === "f6" || (e.altKey && k === "r")) focusCell(0, 2);
       else return;
       e.preventDefault();
@@ -555,7 +535,6 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
             update={(lines: Line[], key) => edit({ lines }, key)}
             undo={undo.current.length ? () => step(true) : undefined}
             redo={redo.current.length ? () => step(false) : undefined}
-            addPart={() => setModal("parts")}
             saveBuild={() => check(true) && setModal("build")}
           />
           <div className="bottom">
@@ -659,7 +638,6 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
                 <div className="actions">{previewActions}</div>
               </>
             )}
-            {modal === "parts" && <Parts builds={builds} add={addPart} />}
             {modal === "build" && (
               <BuildForm
                 initial={current}

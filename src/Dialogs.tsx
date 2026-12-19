@@ -1,15 +1,7 @@
 import { buildGroups, useShop } from "./Catalog";
-import { Hardware } from "./Hardware";
 import { useState, useRef, useLayoutEffect, type ReactNode } from "react";
-import { X, Search, Cloud, Download, Upload } from "lucide-react";
-import {
-  type Build,
-  type Settings,
-  type Desk,
-  catalogue,
-  money,
-  validPrice,
-} from "./model";
+import { X, Cloud, Download, Upload } from "lucide-react";
+import { type Build, type Settings, type Desk, validPrice } from "./model";
 import { type Workspace, backup, db, readDesk } from "./store";
 
 export function Modal({
@@ -50,79 +42,6 @@ export function Modal({
         {children}
       </div>
     </dialog>
-  );
-}
-export function Parts({
-  builds,
-  add,
-}: {
-  builds: Build[];
-  add: (name: string, rate: number | null) => void;
-}) {
-  const shop = useShop();
-  const [parts] = useState(() => catalogue(builds, shop));
-  const [query, setQuery] = useState("");
-  const [index, setIndex] = useState(0);
-  const results = parts.filter((p) =>
-    query
-      .toLowerCase()
-      .split(/\s+/)
-      .every((t) => p.search.toLowerCase().includes(t)),
-  );
-  return (
-    <>
-      <div className="lookup">
-        <Search />
-        <input
-          data-first
-          placeholder="Part, brand or build"
-          aria-label="Find part"
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setIndex(0);
-            document.querySelector(".parts")?.scrollTo(0, 0);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && results[index])
-              add(results[index].name, results[index].rate);
-            if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-              e.preventDefault();
-              const next = Math.max(
-                0,
-                Math.min(
-                  results.length - 1,
-                  index + (e.key === "ArrowDown" ? 1 : -1),
-                ),
-              );
-              setIndex(next);
-              document
-                .getElementById("result-" + next)
-                ?.scrollIntoView({ block: "nearest" });
-            }
-          }}
-        />
-      </div>
-      <div className="parts">
-        {!results.length && (
-          <p>No matching parts. Use Add row for a custom part.</p>
-        )}
-        {results.map((p, i) => (
-          <button
-            key={i}
-            id={"result-" + i}
-            aria-pressed={i === index}
-            onClick={() => add(p.name, p.rate)}
-          >
-            <Hardware icon={p.icon} />
-            <span className="spacer">{p.name}</span>{" "}
-            <b>
-              {p.rate == null ? "Enter rate" : money(Math.round(p.rate * 100))}
-            </b>
-          </button>
-        ))}
-      </div>
-    </>
   );
 }
 export function BuildForm({
@@ -473,7 +392,6 @@ export function Shortcuts() {
         ["Search history", "Ctrl H"],
         ["Customer name", "F3"],
         ["First rate", "Alt R / F6"],
-        ["Find part", "F4"],
         ["Navigate cells", "Arrows / Tab"],
         ["Edit within cell", "F2"],
         ["Next / previous row", "Enter / Shift Enter"],

@@ -24,7 +24,10 @@ try {
   const active = () => p.evaluate(() => document.activeElement.id);
   const total = () => p.locator(".total strong").textContent();
   await p.screenshot({ path: path + "desktop.png" });
-  assert.equal(await total(), "₹36,250");
+  assert.equal(
+    await total(),
+    await p.locator(".pick[aria-pressed=true] small").innerText(),
+  );
   await key("Control+k");
   await p.waitForSelector("#library-search:focus");
   await p.keyboard.type("5700g");
@@ -50,11 +53,18 @@ try {
   await key("Control+Delete");
   await p.waitForTimeout(60);
   assert.equal(await total(), "₹64,300");
+  assert.equal(await p.getByText("Find part").count(), 0);
+  assert.equal(await p.locator(".sheet th").count(), 6);
   await key("F4");
-  await p.getByRole("dialog").waitFor();
-  await p.keyboard.type("SSD");
-  await key("Enter");
-  await p.waitForSelector("#cell-9-1:focus");
+  assert.equal(await p.locator("dialog[open]").count(), 0);
+  await p.locator("#add-row").click();
+  await p.waitForSelector("#cell-9-0:focus");
+  await p.keyboard.type("Custom cable");
+  await key("Tab");
+  await p.keyboard.type("2");
+  await key("Tab");
+  await p.keyboard.type("150");
+  assert.equal(await total(), "₹64,600");
   await key("Control+Delete");
   await p.waitForTimeout(40);
   await key("Control+s");
@@ -105,7 +115,7 @@ try {
   await p.locator(".mobile").waitFor();
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: keyboard, totals, undo, parts, history, print, build creation, offline reload, mobile guard",
+    "PASS: keyboard, totals, undo, manual rows, history, print, build creation, offline reload, mobile guard",
   );
   if (process.env.TEST_EMAIL) {
     const login = async (page) => {

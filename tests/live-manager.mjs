@@ -24,42 +24,26 @@ await call("read", {}, 401);
 const login = await call("unlock", { pin: MANAGER_PIN });
 session = login.session;
 let shop = login.shop;
-const counts = (s) => [
-  s.builds.length,
-  s.inventory.length,
-  s.categories.length,
-];
+const counts = (s) => [s.builds.length, s.categories.length];
+assert.ok(!("inventory" in shop));
 const before = counts(shop);
 const id = crypto.randomUUID();
 const category = {
   id: "test-c-" + id,
   name: "Test " + id,
-  scope: "part",
-  icon: "Dome camera",
-};
-const part = {
-  id: "test-p-" + id,
-  name: "Camera " + id,
-  category: category.id,
-  icon: "IP camera",
-  rate: 123.45,
-  stock: 9,
-  details: "private",
+  scope: "build",
 };
 const build = {
   id: "test-b-" + id,
   name: "Test " + id,
-  group: "CCTV",
-  icon: "CCTV",
-  badge: "Rack",
-  tone: "Blue",
+  group: category.name,
   art: {
     device: "DVR",
     front: "Dome camera",
     finish: "Graphite",
     accent: "Teal",
   },
-  items: [[part.name, part.rate, 2]],
+  items: [["Manual row", 123.45, 2]],
 };
 async function edit(kind, value, remove = false) {
   shop = await call("edit", {
@@ -69,7 +53,11 @@ async function edit(kind, value, remove = false) {
 }
 try {
   await edit("categories", category);
-  await edit("inventory", part);
+  await call(
+    "edit",
+    { revision: shop.revision, change: { kind: "inventory", value: category } },
+    400,
+  );
   await edit("builds", build);
   await call(
     "edit",
@@ -79,25 +67,23 @@ try {
     },
     409,
   );
-  await edit("inventory", { ...part, rate: 543.21 });
+  build.items[0][1] = 543.21;
+  await edit("builds", build);
   const { data: pub, error } = await db.rpc("kc_shop", { known: 0 });
   assert.equal(error, null);
   assert.equal(pub.builds.find((b) => b.id === build.id).items[0][1], 543.21);
   assert.deepEqual(pub.builds.find((b) => b.id === build.id).art, build.art);
-  const publicPart = pub.inventory.find((p) => p.id === part.id);
-  assert.ok(
-    publicPart && !("stock" in publicPart) && !("details" in publicPart),
-  );
-  assert.ok((await db.rpc("kc_full_catalog")).error);
+  assert.ok(!("inventory" in pub));
+  assert.ok(!("partIds" in pub.builds.find((b) => b.id === build.id)));
+  assert.ok(pub.categories.every((c) => c.scope === "build" && !("icon" in c)));
   console.log(
-    "PASS: auth gate, create, stale save, linked price update, saved icon, private fields",
+    "PASS: manager access, standalone rows, stale save, saved illustration, build-only API",
   );
 } finally {
   try {
     shop = await call("read");
     for (const [kind, item] of [
       ["builds", build],
-      ["inventory", part],
       ["categories", category],
     ]) {
       if (shop[kind].some((x) => x.id === item.id))
