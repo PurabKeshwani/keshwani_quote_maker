@@ -1,6 +1,7 @@
 -- Standalone quotation rows already contain description, rate and quantity.
 -- Serialize with manager saves. Abort before dropping anything if a build
 -- relies on an unresolved row, or its build category would disappear.
+begin;
 lock table public.kc_catalog_version, public.kc_builds, public.kc_categories in share row exclusive mode;
 do $$
 begin
@@ -66,3 +67,4 @@ end $$;
 drop function public.kc_full_catalog();
 drop table public.kc_inventory;
 update public.kc_catalog_version set revision = revision + 1;
+commit;
