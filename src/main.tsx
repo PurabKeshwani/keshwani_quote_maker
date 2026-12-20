@@ -64,6 +64,9 @@ import "@fontsource/ibm-plex-sans/latin-400.css";
 import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
 import "./style.css";
+import "./phone.css";
+import { Pocket, SharePDF, type Tab } from "./Pocket";
+import { usePhone } from "./usePhone";
 
 type View = "account" | "settings" | "keys" | "preview" | "build" | "checks";
 const titles = {
@@ -86,7 +89,23 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
     d = q.draft,
     c = d.charges;
   const a = calculate(d);
-  const [modal, setModal] = useState<View>();
+  const [modal, showModal] = useState<View>();
+  function setModal(view?: View) {
+    setToast("");
+    showModal(view);
+  }
+  const phone = usePhone();
+  const [tab, setTab] = useState<Tab>("quote");
+  const [reset, bump] = useReducer((n: number) => n + 1, 0);
+  function navigate(next: Tab) {
+    setToast("");
+    setTab(next);
+    if (next === "builds" || next === "history") setHistory(next === "history");
+  }
+  function reveal() {
+    navigate("quote");
+    bump();
+  }
   const [history, setHistory] = useState(false);
   const [toast, setToast] = useState("");
   const timer = useRef<number>(0);
@@ -209,6 +228,11 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
       draft: copy ? { ...d, number: desk.seq, date: today() } : draft,
     });
     setHistory(false);
+    if (phone) {
+      if (copy) reveal();
+      else navigate("builds");
+      return;
+    }
     selectInput(copy ? "customer" : "library-search");
   }
   function choose(build: Build) {
@@ -218,11 +242,13 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
     if (saved) switchDesk({ ...desk, editQuote: null, draft: updated });
     else edit(updated);
     document.querySelector(".grid-scroll")?.scrollTo(0, 0);
-    selectInput("customer");
+    if (phone) reveal();
+    else selectInput("customer");
   }
   function openQuote(quote: Quote) {
     if ((desk.editQuote || dirty) && !canLeave()) return;
     switchDesk({ ...desk, editQuote: quote });
+    reveal();
   }
   function check(build = false) {
     const bad = build
@@ -311,6 +337,7 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
       if (e.isComposing) return;
       const k = e.key.toLowerCase(),
         ctrl = e.ctrlKey || e.metaKey;
+      if (!modal && document.querySelector("dialog[open]")) return;
       if (ctrl && k === "p") {
         e.preventDefault();
         if (!modal || modal === "preview") save(true);
@@ -318,7 +345,7 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
       }
       if (modal) return;
       if (ctrl && (k === "k" || k === "h")) {
-        setHistory(k === "h");
+        navigate(k === "h" ? "history" : "builds");
         selectInput("library-search");
       } else if (ctrl && k === "s") {
         if (e.shiftKey) {
@@ -342,6 +369,144 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   });
+
+  const toggle = (id: string) =>
+    store.change({
+      ...desk,
+      favorites: desk.favorites.includes(id)
+        ? desk.favorites.filter((v) => v !== id)
+        : [id, ...desk.favorites],
+    });
+  const library = (
+    <Library
+      {...{ desk, builds, choose, history, setHistory }}
+      open={openQuote}
+      toggle={toggle}
+    />
+  );
+  const contacts = (
+    <div className="contacts">
+      <label>
+        <UserRound />
+        <input
+          data-first={phone || undefined}
+          id="customer"
+          aria-label="Customer name"
+          placeholder="Customer name"
+          value={d.customer.name}
+          onChange={(e) => setCustomer("name", e.target.value)}
+        />
+      </label>
+      <label>
+        <Phone />
+        <input
+          type="tel"
+          aria-label="Phone number"
+          placeholder="Phone number"
+          value={d.customer.phone}
+          onChange={(e) => setCustomer("phone", e.target.value)}
+        />
+      </label>
+      <label>
+        <UserRoundCheck />
+        <select
+          aria-label="Prepared by"
+          value={d.preparer ?? ""}
+          onChange={(e) => edit({ preparer: e.target.value })}
+        >
+          <option value="">Prepared by</option>
+          {Object.entries(preparers).map(([k, v]) => (
+            <option key={k} value={k}>
+              {v}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
+  );
+  const note = (
+    <label className="notes">
+      <StickyNote />
+      <input
+        value={d.customer.note}
+        placeholder="Add a note to the quotation"
+        aria-label="Quote note"
+        onChange={(e) => setCustomer("note", e.target.value)}
+      />
+    </label>
+  );
+  const bottom = (
+    <div className="bottom">
+      <div className="extras">
+        <div className="charges">
+          <label>
+            Assembly (₹)
+            <input
+              inputMode="decimal"
+              placeholder="0"
+              value={c.assembly}
+              onFocus={(e) => e.target.select()}
+              onChange={(e) => charge("assembly", e.target.value)}
+            />
+          </label>
+          <label>
+            Discount (₹)
+            <input
+              inputMode="decimal"
+              placeholder="0"
+              value={c.discount}
+              onChange={(e) => charge("discount", e.target.value)}
+            />
+          </label>
+          <label>
+            GST
+            <select
+              value={c.gstMode}
+              onChange={(e) => charge("gstMode", e.target.value)}
+            >
+              <option value="none">No GST</option>
+              <option value="extra">Add GST</option>
+            </select>
+          </label>
+          {c.gstMode === "extra" && (
+            <label>
+              Rate (%)
+              <input
+                inputMode="decimal"
+                value={c.gstRate}
+                onChange={(e) => charge("gstRate", e.target.value)}
+              />
+            </label>
+          )}
+        </div>
+        {!phone && note}
+      </div>
+      <div className="summary">
+        <div>
+          Subtotal <b>{money(a.subtotal)}</b>
+        </div>
+        {!!a.assembly && (
+          <div>
+            Assembly<b>+{money(a.assembly)}</b>
+          </div>
+        )}
+        {!!a.discount && (
+          <div>
+            Discount<b>−{money(a.discount)}</b>
+          </div>
+        )}
+        {c.gstMode === "extra" && (
+          <div>
+            GST ({c.gstRate}%)<b>+{money(a.gst)}</b>
+          </div>
+        )}
+        <div className="total">
+          Total{" "}
+          <strong>{a.error && d.lines.length ? "—" : money(a.total)}</strong>
+        </div>
+      </div>
+    </div>
+  );
   const previewActions = (
     <>
       <button className="outline" onClick={() => share()}>
@@ -352,273 +517,199 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
         <MessageCircle />
         WhatsApp
       </button>
-      <button className="primary" onClick={() => save(true)}>
+      <button
+        className={phone ? "outline" : "primary"}
+        onClick={() => save(true)}
+      >
         <Printer />
-        Print / PDF
+        {phone ? "Print" : "Print / PDF"}
       </button>
+      {phone && <SharePDF q={q} flash={flash} />}
     </>
   );
   return (
     <>
       <div
-        className="app"
+        className={phone ? "app pocket" : "app"}
         onBlur={() => {
           last.current = "";
         }}
       >
-        <header>
-          <div className="brand">
-            <img src={desk.settings.logo || "/mark.svg"} alt="" />
-            {desk.settings.shop}
-          </div>
-          <i />
-          <span className="appTitle">Quote Maker</span>
-          <a className="manage-link" href="/manage">
-            Manage
-          </a>
-          <span className="spacer" />
-          <button
-            className={
-              "cloud " +
-              (store.status === "Synced"
-                ? "good"
-                : store.status === "Local only"
-                  ? ""
-                  : "warn")
-            }
-            onClick={() => setModal("account")}
-          >
-            {store.status === "Synced" ? <CloudCheck /> : <Cloud />}
-            {user || store.status === "Storage full"
-              ? store.status
-              : "Sign in to sync"}
-          </button>
-          <i />
-          <button
-            className="icon"
-            title="Keyboard shortcuts (F1)"
-            onClick={() => setModal("keys")}
-          >
-            <Keyboard />
-          </button>
-          <button
-            className="icon"
-            title="Shop settings"
-            onClick={() => setModal("settings")}
-          >
-            <Settings />
-          </button>
-          <button className="new outline" onClick={() => fresh()}>
-            <Plus />
-            New quote
-          </button>
-        </header>
-        <Library
-          {...{ desk, builds, choose, history, setHistory }}
-          open={openQuote}
-          toggle={(id) =>
-            store.change({
-              ...desk,
-              favorites: desk.favorites.includes(id)
-                ? desk.favorites.filter((v) => v !== id)
-                : [id, ...desk.favorites],
-            })
-          }
-        />
-        <main>
-          <div className="head">
-            <div className="title">
-              <h1 title={d.presetName}>{d.presetName || "New quotation"}</h1>
-              <div className="meta">
-                {code(d.number)}
-                <span>·</span>
-                <label className="date">
-                  <CalendarDays />
-                  {d.date ? dateLabel(d.date) : "Select date"}
-                  <ChevronDown />
+        {phone ? (
+          <Pocket
+            {...{ q, current, tab, navigate, library, contacts, dirty, reset }}
+            sync={store.status}
+            editor={!!desk.editQuote}
+            saved={!!saved}
+            extras={bottom}
+            meta={
+              <>
+                <label>
+                  Quote date
                   <input
-                    aria-label="Quote date"
                     type="date"
-                    value={d.date.slice(0, 10)}
+                    value={d.date}
                     onChange={(e) => edit({ date: e.target.value }, "date")}
                   />
                 </label>
-                {saved && (
-                  <span className="saved">{dirty ? "Edited" : "Saved"}</span>
-                )}
-                {!!d.checks?.length && (
-                  <button className="warn" onClick={() => setModal("checks")}>
-                    <TriangleAlert />
-                    Sheet notes
-                  </button>
-                )}
-              </div>
-            </div>
-            <div className="head-actions">
-              {desk.editQuote && (
-                <button
-                  title="Back to draft"
-                  onClick={() => {
-                    if (canLeave()) switchDesk({ ...desk, editQuote: null });
-                  }}
-                >
-                  <ArrowLeft />
-                  Draft
-                </button>
-              )}
-              {saved && (
-                <button
-                  className="icon"
-                  title="Duplicate as new quote"
-                  onClick={() => fresh(true)}
-                >
-                  <Files />
-                </button>
-              )}
-              <button className="outline" onClick={() => save()}>
-                <Save />
-                {saved ? "Update" : "Save"}
-                <kbd>Ctrl S</kbd>
-              </button>
-              <button
-                className="outline"
-                onClick={() => check() && setModal("preview")}
-              >
-                <Eye />
-                Preview
-              </button>
-              <button className="primary" onClick={() => save(true)}>
-                <Printer />
-                Print <kbd>Ctrl P</kbd>
-              </button>
-            </div>
-          </div>
-          <div className="contacts">
-            <label>
-              <UserRound />
-              <input
-                id="customer"
-                aria-label="Customer name"
-                placeholder="Customer name"
-                value={d.customer.name}
-                onChange={(e) => setCustomer("name", e.target.value)}
-              />
-            </label>
-            <label>
-              <Phone />
-              <input
-                type="tel"
-                aria-label="Phone number"
-                placeholder="Phone number"
-                value={d.customer.phone}
-                onChange={(e) => setCustomer("phone", e.target.value)}
-              />
-            </label>
-            <label>
-              <UserRoundCheck />
-              <select
-                aria-label="Prepared by"
-                value={d.preparer ?? ""}
-                onChange={(e) => edit({ preparer: e.target.value })}
-              >
-                <option value="">Prepared by</option>
-                {Object.entries(preparers).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {v}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          <Sheet
-            lines={d.lines}
-            update={(lines: Line[], key) => edit({ lines }, key)}
+                {note}
+              </>
+            }
+            newQuote={fresh}
+            goBack={() => {
+              if (canLeave()) switchDesk({ ...desk, editQuote: null });
+            }}
+            account={() => setModal("account")}
+            settings={() => setModal("settings")}
+            notes={() => setModal("checks")}
+            preview={() => check() && setModal("preview")}
+            save={() => save()}
+            saveBuild={() => check(true) && setModal("build")}
             undo={undo.current.length ? () => step(true) : undefined}
             redo={redo.current.length ? () => step(false) : undefined}
-            saveBuild={() => check(true) && setModal("build")}
+            favorite={!!current && desk.favorites.includes(current.id)}
+            star={() => current && toggle(current.id)}
+            change={(lines) => edit({ lines })}
           />
-          <div className="bottom">
-            <div className="extras">
-              <div className="charges">
-                <label>
-                  Assembly (₹)
-                  <input
-                    inputMode="decimal"
-                    placeholder="0"
-                    value={c.assembly}
-                    onFocus={(e) => e.target.select()}
-                    onChange={(e) => charge("assembly", e.target.value)}
-                  />
-                </label>
-                <label>
-                  Discount (₹)
-                  <input
-                    inputMode="decimal"
-                    placeholder="0"
-                    value={c.discount}
-                    onChange={(e) => charge("discount", e.target.value)}
-                  />
-                </label>
-                <label>
-                  GST
-                  <select
-                    value={c.gstMode}
-                    onChange={(e) => charge("gstMode", e.target.value)}
+        ) : (
+          <>
+            <header>
+              <div className="brand">
+                <img src={desk.settings.logo || "/mark.svg"} alt="" />
+                {desk.settings.shop}
+              </div>
+              <i />
+              <span className="appTitle">Quote Maker</span>
+              <a className="manage-link" href="/manage">
+                Manage
+              </a>
+              <span className="spacer" />
+              <button
+                className={
+                  "cloud " +
+                  (store.status === "Synced"
+                    ? "good"
+                    : store.status === "Local only"
+                      ? ""
+                      : "warn")
+                }
+                onClick={() => setModal("account")}
+              >
+                {store.status === "Synced" ? <CloudCheck /> : <Cloud />}
+                {user || store.status === "Storage full"
+                  ? store.status
+                  : "Sign in to sync"}
+              </button>
+              <i />
+              <button
+                className="icon"
+                title="Keyboard shortcuts (F1)"
+                onClick={() => setModal("keys")}
+              >
+                <Keyboard />
+              </button>
+              <button
+                className="icon"
+                title="Shop settings"
+                onClick={() => setModal("settings")}
+              >
+                <Settings />
+              </button>
+              <button className="new outline" onClick={() => fresh()}>
+                <Plus />
+                New quote
+              </button>
+            </header>
+            {library}
+            <main>
+              <div className="head">
+                <div className="title">
+                  <h1 title={d.presetName}>
+                    {d.presetName || "New quotation"}
+                  </h1>
+                  <div className="meta">
+                    {code(d.number)}
+                    <span>·</span>
+                    <label className="date">
+                      <CalendarDays />
+                      {d.date ? dateLabel(d.date) : "Select date"}
+                      <ChevronDown />
+                      <input
+                        aria-label="Quote date"
+                        type="date"
+                        value={d.date.slice(0, 10)}
+                        onChange={(e) => edit({ date: e.target.value }, "date")}
+                      />
+                    </label>
+                    {saved && (
+                      <span className="saved">
+                        {dirty ? "Edited" : "Saved"}
+                      </span>
+                    )}
+                    {!!d.checks?.length && (
+                      <button
+                        className="warn"
+                        onClick={() => setModal("checks")}
+                      >
+                        <TriangleAlert />
+                        Sheet notes
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <div className="head-actions">
+                  {desk.editQuote && (
+                    <button
+                      title="Back to draft"
+                      onClick={() => {
+                        if (canLeave())
+                          switchDesk({ ...desk, editQuote: null });
+                      }}
+                    >
+                      <ArrowLeft />
+                      Draft
+                    </button>
+                  )}
+                  {saved && (
+                    <button
+                      className="icon"
+                      title="Duplicate as new quote"
+                      onClick={() => fresh(true)}
+                    >
+                      <Files />
+                    </button>
+                  )}
+                  <button className="outline" onClick={() => save()}>
+                    <Save />
+                    {saved ? "Update" : "Save"}
+                    <kbd>Ctrl S</kbd>
+                  </button>
+                  <button
+                    className="outline"
+                    onClick={() => check() && setModal("preview")}
                   >
-                    <option value="none">No GST</option>
-                    <option value="extra">Add GST</option>
-                  </select>
-                </label>
-                {c.gstMode === "extra" && (
-                  <label>
-                    Rate (%)
-                    <input
-                      inputMode="decimal"
-                      value={c.gstRate}
-                      onChange={(e) => charge("gstRate", e.target.value)}
-                    />
-                  </label>
-                )}
-              </div>
-              <label className="notes">
-                <StickyNote />
-                <input
-                  value={d.customer.note}
-                  placeholder="Add a note to the quotation"
-                  aria-label="Quote note"
-                  onChange={(e) => setCustomer("note", e.target.value)}
-                />
-              </label>
-            </div>
-            <div className="summary">
-              <div>
-                Subtotal <b>{money(a.subtotal)}</b>
-              </div>
-              {!!a.assembly && (
-                <div>
-                  Assembly<b>+{money(a.assembly)}</b>
+                    <Eye />
+                    Preview
+                  </button>
+                  <button className="primary" onClick={() => save(true)}>
+                    <Printer />
+                    Print <kbd>Ctrl P</kbd>
+                  </button>
                 </div>
-              )}
-              {!!a.discount && (
-                <div>
-                  Discount<b>−{money(a.discount)}</b>
-                </div>
-              )}
-              {c.gstMode === "extra" && (
-                <div>
-                  GST ({c.gstRate}%)<b>+{money(a.gst)}</b>
-                </div>
-              )}
-              <div className="total">
-                Total{" "}
-                <strong>
-                  {a.error && d.lines.length ? "—" : money(a.total)}
-                </strong>
               </div>
-            </div>
-          </div>
-        </main>
-        {toast && (
+              {contacts}
+              <Sheet
+                lines={d.lines}
+                update={(lines: Line[], key) => edit({ lines }, key)}
+                undo={undo.current.length ? () => step(true) : undefined}
+                redo={redo.current.length ? () => step(false) : undefined}
+                saveBuild={() => check(true) && setModal("build")}
+              />
+              {bottom}
+            </main>
+          </>
+        )}
+        {toast && !modal && (
           <div role="status" className="toast">
             {toast}
           </div>
@@ -626,10 +717,17 @@ function Editor({ store, user }: { store: Workspace; user: User | null }) {
         {modal && (
           <Modal
             key={modal}
-            title={titles[modal]}
+            title={
+              phone && modal === "preview" ? "Quote preview" : titles[modal]
+            }
             close={close}
             wide={modal === "preview"}
           >
+            {toast && (
+              <div role="status" className="toast">
+                {toast}
+              </div>
+            )}
             {modal === "preview" && (
               <>
                 <div className="preview">
@@ -728,29 +826,20 @@ function DeskView({ user }: { user: User | null }) {
   return <Editor store={store} user={user} />;
 }
 function App() {
+  const phone = usePhone();
   const [user, setUser] = useState<User | null>();
-  const [device] = useState(() =>
-    window.matchMedia(
-      "screen and (max-width: 800px), screen and (pointer: coarse) and (max-width: 1024px)",
-    ),
-  );
-  const [mobile, setMobile] = useState(device.matches);
-  useEffect(() => {
-    const update = () => setMobile(device.matches);
-    device.addEventListener("change", update);
-    return () => device.removeEventListener("change", update);
-  }, [device]);
   useEffect(() => {
     const { data } = db.auth.onAuthStateChange((_event, session) =>
       setUser(session?.user ?? null),
     );
     return () => data.subscription.unsubscribe();
   }, []);
-  if (mobile)
+  if (manager && phone)
     return (
-      <div className="mobile">
-        <Monitor size={42} />
-        <h1>Keshwani Computers</h1>Use Quote Maker on desktop only.
+      <div className="desktop-only">
+        <Monitor />
+        <h1>Manage builds on desktop</h1>
+        <a href="/">Open Quote Maker</a>
       </div>
     );
   if (manager)

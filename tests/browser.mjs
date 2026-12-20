@@ -111,11 +111,12 @@ try {
   await p.setViewportSize({ width: 1024, height: 650 });
   await p.screenshot({ path: path + "zoom.png" });
   await p.setViewportSize({ width: 390, height: 850 });
-  assert.equal(await p.locator(".app").isVisible(), false);
-  await p.locator(".mobile").waitFor();
+  await p.locator(".pocket .p-customer").waitFor();
+  assert.match(await p.locator(".p-customer").innerText(), /Second customer/);
+  assert.equal(await p.locator('a[href="/manage"]').count(), 0);
   assert.deepEqual(errors, []);
   console.log(
-    "PASS: keyboard, totals, undo, manual rows, history, print, build creation, offline reload, mobile guard",
+    "PASS: keyboard, totals, undo, manual rows, history, print, build creation, offline reload, phone handoff",
   );
   if (process.env.TEST_EMAIL) {
     const login = async (page) => {

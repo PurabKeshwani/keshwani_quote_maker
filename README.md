@@ -9,6 +9,12 @@ Open **Open Quote Maker.cmd** on Windows. Keep the server window running while u
 3. Set the shop phone, address, logo, terms and default charges in **Shop settings**. New quotes take the default charges. Saved quotations keep the settings they had when saved.
 4. Review the original prices and sheet notes before issuing quotes. The initial 78 builds came from the supplied HTML. No Google Sheets connection is required. Old browser data under `kc_quote_desk_v1` imports once on the same origin. Browsers isolate file URLs and other domains. The original standalone HTML is retained.
 
+## On a phone
+
+Open the same site or add it to the home screen. **Builds** opens the saved configuration list. Pick a build and tap a row to change its rate, name or quantity. **Next item** applies the change and moves down. **Add row** also accepts pasted spreadsheet cells in description, quantity, rate order. Tap the total to adjust charges or GST. Use **Add customer** for the phone number, preparer, quote date and note.
+
+**Save** records the quote in History. **Preview** opens WhatsApp, Copy text, Print and a PDF generated on the device. The PDF button opens the system share sheet on browsers that can share files and downloads the file elsewhere. Save separately to keep a copy in History. **More** opens sync and shop settings. A phone can use the shop builds and save personal copies. Shared catalogue management at `/manage` stays on desktop.
+
 ## Counter workflow
 
 - **Ctrl K** finds a build. Use arrows and Enter. Switch builds before saving to compare configurations while keeping customer details. Undo restores the previous configuration.
@@ -37,10 +43,10 @@ For a new Supabase project, link the CLI and run `npx supabase db push`. The mig
 
 The function uses Groq `openai/gpt-oss-20b` with JSON output. All manager AI actions share an application limit of two requests per minute and 35 per day. Provider limits also apply. Manual editing remains available.
 
-Run `npm test` for build and quotation tests. For browser tests, install Chromium with `npx playwright install chromium`, start the production preview, then run `npm run test:browser`. CHROME_PATH can point to an existing executable. TEST_EMAIL and TEST_PASSWORD enable a live restore check. Only use a disposable new account because the test writes fixture data. tests/rls.sql exercises authorization in a rolled-back transaction with an administrator connection.
+Run `npm test` for build and quotation tests. For browser tests, install Chromium with `npx playwright install chromium`, start the production preview, then run `npm run test:browser`. Run `node tests/mobile.mjs` with APP_URL set to the local preview for touch and PDF tests. CHROME_PATH can point to an existing executable. TEST_EMAIL and TEST_PASSWORD enable a live restore check. Only use a disposable new account because the test writes fixture data. tests/rls.sql exercises authorization in a rolled-back transaction with an administrator connection.
 
 For manager checks, supply `MANAGER_PIN` in the test environment and run `node tests/manage.mjs`. Opt in to two live Groq calls with `TEST_AI=1`. The separate `node --env-file=.env tests/live-manager.mjs` check creates temporary records in the configured project, checks standalone rows and illustrations, then removes the records.
 
 ## Design notes
 
-Framed sheet (seed 1070036643) uses IBM Plex Sans, a pale green frame, a K mark and small PC illustrations to make the build list easy to scan. The main question is how much this configuration costs. The selected build price, editable lines and running total share one calculation. History answers which quotation to reopen. Preview shows what the customer receives. The narrow-screen view asks the user to switch to desktop. The only shadow is on an open dialog.
+Framed sheet (seed 1070036643) uses IBM Plex Sans, a pale green frame, a K mark and small PC illustrations to make the build list easy to scan. The main question is how much this configuration costs. The selected build price, editable lines and running total share one calculation. History answers which quotation to reopen. Preview shows what the customer receives. Mobile uses Framed sheet (seed 335908346) with the same illustration next to the current quote and a fixed total above the tab bar. The row editor answers how a change affects the amount. Builds and History reopen a configuration or customer quote. More contains personal and shop settings. The only shadow is on an open dialog.

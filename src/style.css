@@ -145,7 +145,6 @@ i {
   scrollbar-width: thin;
   scrollbar-color: #c9d6d3 transparent;
 }
-.mobile,
 #print {
   display: none;
 }
@@ -979,31 +978,6 @@ form p {
     font-size: 24px;
   }
 }
-@media screen and (max-width: 800px),
-  screen and (pointer: coarse) and (max-width: 1024px) {
-  .app,
-  .center {
-    display: none;
-  }
-  .mobile {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100dvh;
-    flex-direction: column;
-    gap: 10px;
-    color: var(--muted);
-  }
-  .mobile h1 {
-    font-size: 21px;
-    color: var(--text);
-  }
-  .mobile svg {
-    width: 40px;
-    height: 40px;
-    color: var(--accent);
-  }
-}
 @page {
   size: A4;
   margin: 15mm;
@@ -1015,7 +989,6 @@ form p {
     print-color-adjust: exact;
   }
   .app,
-  .mobile,
   .center,
   dialog,
   dialog::backdrop {

@@ -25,6 +25,8 @@ export function Catalog({ children }: { children: ReactNode }) {
   useEffect(() => {
     let stopped = false,
       loading = false;
+    let retries = 0;
+    let retry: number | undefined;
     async function refresh() {
       if (loading) return;
       loading = true;
@@ -45,7 +47,9 @@ export function Catalog({ children }: { children: ReactNode }) {
         }
         if (!stopped) setFailure(false);
       } catch {
-        if (!stopped) setFailure(true);
+        if (!stopped && !local && navigator.onLine && retries++ === 0) {
+          retry = window.setTimeout(refresh, 350);
+        } else if (!stopped) setFailure(true);
       } finally {
         loading = false;
       }
@@ -55,6 +59,7 @@ export function Catalog({ children }: { children: ReactNode }) {
     window.addEventListener("focus", refresh);
     return () => {
       stopped = true;
+      clearTimeout(retry);
       window.removeEventListener("focus", refresh);
       window.removeEventListener("online", refresh);
     };
